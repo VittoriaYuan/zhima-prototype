@@ -4,8 +4,9 @@
 
 ## 怎么看
 
-1. 下载或克隆本仓库后，用浏览器直接打开 `zhima-prototype.html`
-2. 或打开 GitHub Pages 在线预览（若已开启）：见仓库 **Settings → Pages**，或仓库首页说明里的预览链接
+- **在线预览**：https://vittoriayuan.github.io/zhima-prototype/
+- **仓库地址**：https://github.com/VittoriaYuan/zhima-prototype
+- 本地：用浏览器直接打开 `zhima-prototype.html`（或 `index.html`）
 
 底部切换条可切换四个页面：
 

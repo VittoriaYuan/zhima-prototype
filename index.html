@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>芝麻开花 · 网页版原型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4F67C2}a:hover{color:#3B52A8}
+#lw-body::placeholder{color:#C4C8D4;opacity:1}
+input.thin{-webkit-appearance:none;appearance:none;height:18px;background:transparent;margin:0;cursor:pointer}
+input.thin:focus{outline:none}
+input.thin::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:#DADDE8}
+input.thin::-moz-range-track{height:2px;border-radius:2px;background:#DADDE8}
+input.thin::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:#FFFFFF;border:1.5px solid #8A90A4;box-shadow:0 1px 3px rgba(30,34,53,0.15)}
+input.thin::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#FFFFFF;border:1.5px solid #8A90A4}
+input.thin-a::-webkit-slider-thumb{border-color:#E8817F}input.thin-a::-moz-range-thumb{border-color:#E8817F}
+input.thin-b::-webkit-slider-thumb{border-color:#6F86D9}input.thin-b::-moz-range-thumb{border-color:#6F86D9}
+input.thin-c::-webkit-slider-thumb{border-color:#D99A5B}input.thin-c::-moz-range-thumb{border-color:#D99A5B}
+input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(111,134,217,0.3)}
+
+body{background:#EEF0F6}
+#app{padding-bottom:72px}
+#switcher{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(27,34,54,0.92);box-shadow:0 10px 30px rgba(27,34,54,0.25);font-family:'PingFang SC','Noto Sans SC',sans-serif}
+#switcher button{font-family:inherit;font-size:13px;height:34px;padding:0 14px;border-radius:999px;border:none;background:transparent;color:#C9CEE0;cursor:pointer}
+#switcher button:hover{color:#FFFFFF}
+#switcher button[aria-current="page"]{background:#FFFFFF;color:#1B2236;font-weight:500}
+#switcher button:focus-visible{outline:2px solid #B9C3F2;outline-offset:2px}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="switcher" aria-label="原型页面"></nav>
+<template id="tpl-Web">
+
+<div style="min-height: 960px; box-sizing: border-box; background: radial-gradient(60% 50% at 0% 0%, #FBE3E3 0%, rgba(251,227,227,0) 70%), radial-gradient(60% 50% at 100% 0%, #E2E6FA 0%, rgba(226,230,250,0) 70%), #EEF0F6; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #1E2235; display: flex; flex-direction: column;">
+
+  <header style="height: 64px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 24px; background: rgba(255,255,255,0.72); border-bottom: 1px solid rgba(255,255,255,0.9);">
+    <div style="display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;"><span style="font-size: 22px; font-weight: 700; letter-spacing: 2px">芝麻开花</span>
+      <span style="font-size: 13px; color: rgb(107, 112, 133)"><br></span>
+    </div>
+    
+    <div style="flex-grow: 1;"></div>
+    <button type="button" style="font-family: inherit; flex-shrink: 0; height: 40px; padding: 0 18px 0 14px; border-radius: 999px; border: 1.5px solid #B9C3F2; background: #F3F5FE; color: #4F67C2; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"></path><path d="M15 12h.01"></path></svg>我的咨询室</button>
+    <button type="button" aria-label="通知" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center; position: relative;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+      <span aria-hidden="true" style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #E8817F;"></span>
+    </button>
+    <button type="button" aria-label="账户" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: none; background: #1B2236; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+    </button>
+  </header>
+
+  <div style="flex-grow: 1; display: flex; flex-wrap: wrap; align-items: stretch;">
+
+    <nav aria-label="主导航" style="flex: 1 1 248px; max-width: 280px; box-sizing: border-box; padding: 20px 16px; display: flex; flex-direction: column; gap: 6px;">
+      <a href="WebWrite.dc.html" style="text-decoration: none; height: 52px; border-radius: 12px; background: #1B2236; color: #FFFFFF; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span>写新日记</span></a>
+
+      <a href="#" aria-current="page" style="text-decoration: none; color: #1E2235; height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span style="flex-grow: 1;">全部日记</span><span style="font-size: 12px; color: #6B7085;">126</span></a>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span style="flex-grow: 1;">想带进咨询室</span><span style="font-size: 12px; color: #6B7085;">3</span></a>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span style="flex-grow: 1;">Anna 的留言</span><span style="font-size: 11px; color: #FFFFFF; background: #E8817F; border-radius: 999px; padding: 1px 7px;">1 新</span></a>
+
+      <div style="height: 1px; background: rgba(30,34,53,0.08); margin: 10px 4px;"></div>
+
+      <div style="color: #1E2235; height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"></path></svg><span style="flex-grow: 1;">日日变更好</span></div>
+      <a href="WebHappy.dc.html" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span style="flex-grow: 1;">记录*洞察*练习</span></a>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg><span style="flex-grow: 1;">人生脚本</span></a>
+
+      <div style="flex-grow: 1; min-height: 16px;"></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+        <div style="background: rgba(255,255,255,0.7); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 12px; color: #6B7085;">本月写下</span><span style="font-size: 20px; font-weight: 700;">18 篇</span></div>
+        <div style="background: rgba(255,255,255,0.7); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 12px; color: #6B7085;">累计</span><span style="font-size: 20px; font-weight: 700;">126 篇</span></div>
+      </div>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 40px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 14px; margin-top: 6px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></svg>设置与隐私</a>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 40px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 14px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg>最近删除</a>
+    </nav>
+
+    <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 20px 20px 20px 4px; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch;">
+
+      <main style="flex: 999 1 480px; min-width: 0; background: rgba(255,255,255,0.86); border: 1px solid #FFFFFF; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box;">
+       <sc-if value="{{listMode}}" hint-placeholder-val="{{ true }}">
+       <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; order: 2; margin-top: 6px;">
+          <h1 style="margin: 0; font-size: 18px; font-weight: 700; flex-grow: 1;">全部日记</h1>
+          <button type="button" aria-label="筛选" style="width: 40px; height: 40px; border-radius: 10px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4Z"></path></svg></button>
+          <div role="group" aria-label="视图" style="display: flex; background: #F1F2F7; border-radius: 10px; padding: 3px;">
+            <button type="button" aria-pressed="true" aria-label="列表" style="width: 36px; height: 34px; border-radius: 8px; border: none; background: #FFFFFF; color: #1E2235; display: flex; align-items: center; justify-content: center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></button>
+            <button type="button" aria-pressed="false" aria-label="日历" style="width: 36px; height: 34px; border-radius: 8px; border: none; background: transparent; color: #6B7085; display: flex; align-items: center; justify-content: center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></button>
+            <button type="button" aria-pressed="false" aria-label="卡片" style="width: 36px; height: 34px; border-radius: 8px; border: none; background: transparent; color: #6B7085; display: flex; align-items: center; justify-content: center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></button>
+          </div>
+        </div>
+
+        <section aria-labelledby="qr-title" style="order: 1; background: linear-gradient(135deg, #FBEFF2 0%, #F3F1FB 100%); border: 1.5px solid #E8C3CF; border-radius: 18px; padding: 12px 20px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 18px rgba(111,134,217,0.08);">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <h2 id="qr-title" style="margin: 0; font-size: 15px; font-weight: 700;">简单记录</h2>
+            <div role="img" aria-label="{{qStepLabel}}" style="display: flex; gap: 6px;">
+              <sc-for list="{{qDots}}" as="d" hint-placeholder-count="4"><span style="width: {{d.w}}; height: 6px; border-radius: 3px; background: {{d.bg}};"></span></sc-for>
+            </div>
+            <span style="flex-grow: 1;"></span>
+            <sc-if value="{{qShowDirect}}" hint-placeholder-val="{{ true }}">
+              <a href="WebWrite.dc.html" style="text-decoration: none; height: 36px; padding: 0 12px; color: #4F67C2; font-size: 13px; display: flex; align-items: center; gap: 4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg><span>写长日记</span></a>
+            </sc-if>
+            <sc-if value="{{qShowClose}}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{qReset}}" aria-label="放弃这条记录" style="width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,0.7); color: #3D4258; display: flex; align-items: center; justify-content: center;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{qIs0}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 700;"><span style="font-size: 13px; font-weight: 400; color: #6B7085; margin-right: 8px;">晚上好</span>今天感觉怎么样？</h3>
+              <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
+                <sc-for list="{{qFaces}}" as="f" hint-placeholder-count="6">
+                  <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" aria-label="{{f.label}}" style="font-family: inherit; width: 72px; padding: 4px 0 4px; border-radius: 14px; border: 2px solid {{f.ring}}; background: {{f.bg}}; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;">
+                    <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="{{f.shape}}" fill="{{f.color}}"></path><path d="{{f.face}}" fill="none" stroke="#1E2235" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <span style="font-size: 12px; color: #3D4258;">{{f.label}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{qIs1}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
+                <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><path d="{{qFaceShape}}" fill="{{qFaceColor}}"></path><path d="{{qFacePath}}" fill="none" stroke="#1E2235" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <h3 style="margin: 0; font-size: 17px; font-weight: 700;">{{qWordsPrompt}}</h3>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px;">
+                <sc-for list="{{qWords}}" as="w" hint-placeholder-count="12">
+                  <button type="button" onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="font-family: inherit; height: 44px; border-radius: 12px; border: 1.5px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}}; font-size: 15px; cursor: pointer;">{{w.label}}</button>
+                </sc-for>
+                <button type="button" style="font-family: inherit; height: 44px; border-radius: 12px; border: 1.5px solid #FFFFFF; background: #FFFFFF; color: #6B7085; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>自定义</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{qIs2}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 700; text-align: center;">什么事情影响了你？</h3>
+              <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px;">
+                <sc-for list="{{qTopics}}" as="t" hint-placeholder-count="13">
+                  <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="font-family: inherit; height: 68px; border-radius: 12px; border: 1.5px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{qIs3}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <h3 style="margin: 0; font-size: 17px; font-weight: 700; text-align: center;">当时发生了什么？</h3>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                <sc-if value="{{qHasFace}}" hint-placeholder-val="{{ true }}">
+                  <svg width="28" height="28" viewBox="0 0 64 64" role="img" aria-label="{{qFaceLabel}}"><path d="{{qFaceShape}}" fill="{{qFaceColor}}"></path><path d="{{qFacePath}}" fill="none" stroke="#1E2235" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </sc-if>
+                <sc-for list="{{qSummary}}" as="s" hint-placeholder-count="3">
+                  <span style="font-size: 13px; background: {{s.bg}}; color: {{s.fg}}; border-radius: 999px; padding: 4px 12px;">{{s.label}}</span>
+                </sc-for>
+              </div>
+              <div style="background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 16px; padding: 16px 18px 10px; display: flex; flex-direction: column; gap: 6px;">
+                <label for="web-quick" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">当时发生了什么</label>
+                <textarea id="web-quick" rows="6" maxlength="800" value="{{qText}}" onChange="{{qOnText}}" placeholder="记录一些事情的细节和你的感受" style="min-height: 120px; resize: vertical; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; line-height: 1.8; color: #1E2235; padding: 0;"></textarea>
+                <span style="align-self: flex-end; font-size: 12px; color: #9AA0B4;"><span style="color: #1E2235;">{{qCount}}</span>/800</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px;">
+          <button type="button" aria-label="添加图片" style="width: 40px; height: 40px; border-radius: 10px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m21 16-5-5-8 8"></path></svg></button>
+          <button type="button" aria-label="语音输入" style="width: 56px; height: 40px; border-radius: 999px; border: none; background: #EEF1FD; color: #4F67C2; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+          <span style="flex-grow: 1;"></span>
+          <button type="button" aria-pressed="false" style="font-family: inherit; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #E4E7F0; background: #FFFFFF; color: #1E2235; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8817F" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg>想带进咨询室</button>
+          <button type="button" onClick="{{qFinish}}" style="font-family: inherit; height: 44px; padding: 0 28px; border-radius: 12px; border: none; background: #1B2236; color: #FFFFFF; font-size: 15px; font-weight: 500;">完成</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{qIs4}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 0 4px;">
+              <span style="width: 48px; height: 48px; border-radius: 50%; background: #1B2236; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></span>
+              <h3 style="margin: 0; font-size: 18px; font-weight: 700;">已保存</h3>
+              <p style="margin: 0; font-size: 14px; color: #6B7085;">只有你能看到。Anna 也许会在之后给你留言。</p>
+              <button type="button" onClick="{{qReset}}" style="font-family: inherit; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #E4E7F0; background: #FFFFFF; color: #1E2235; font-size: 14px;">再记一条</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{qShowNav}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <sc-if value="{{qShowBack}}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{qBack}}" style="font-family: inherit; height: 44px; padding: 0 14px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 4px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>上一步</button>
+              </sc-if>
+              <span style="flex-grow: 1;"></span>
+              <sc-if value="{{qShowSkip}}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{qSkip}}" style="font-family: inherit; height: 44px; padding: 0 14px; border: none; background: transparent; color: #6B7085; font-size: 14px;">跳过</button>
+              </sc-if>
+              <button type="button" onClick="{{qNext}}" aria-disabled="{{qNextDisabled}}" aria-label="继续" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: {{qNextBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+            </div>
+          </sc-if>
+        </section>
+
+        <div style="overflow-x: auto; order: 3;">
+          <div role="table" aria-label="日记列表" style="min-width: 620px; display: flex; flex-direction: column;">
+            <div role="row" style="display: grid; grid-template-columns: 132px 84px minmax(0, 1fr) 64px 36px; gap: 12px; padding: 0 12px 10px; border-bottom: 1px solid #ECEEF4; font-size: 13px; color: #6B7085;">
+              <span role="columnheader">时间 ↓</span><span role="columnheader">心情</span><span role="columnheader">内容</span><span role="columnheader" style="text-align: right;">字数</span><span role="columnheader"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">标记</span></span>
+            </div>
+            <sc-for list="{{entries}}" as="e" hint-placeholder-count="10">
+              <button type="button" onClick="{{e.pick}}" aria-pressed="{{e.pressed}}" style="font-family: inherit; text-align: left; border: none; border-bottom: 1px solid #F1F2F7; background: {{e.rowBg}}; border-radius: 10px; display: grid; grid-template-columns: 132px 84px minmax(0, 1fr) 64px 36px; gap: 12px; align-items: center; padding: 0 12px; min-height: 56px; color: #1E2235; cursor: pointer;">
+                <span style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">{{e.day}}</span><span style="font-size: 12px; color: #6B7085;">{{e.time}}</span></span>
+                <span style="justify-self: start; font-size: 13px; background: {{e.bg}}; color: {{e.fg}}; border-radius: 999px; padding: 3px 10px;">{{e.mood}}</span>
+                <span style="font-size: 14px; color: {{e.textColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.preview}}</span>
+                <span style="font-size: 13px; color: #6B7085; text-align: right;">{{e.words}}</span>
+                <span style="display: flex; justify-content: center;">
+                  <sc-if value="{{e.marked}}" hint-placeholder-val="{{ false }}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#E8817F" stroke="#E8817F" stroke-width="1.6" stroke-linejoin="round" role="img" aria-label="已标记"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg>
+                  </sc-if>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+       </div>
+       </sc-if>
+
+       <sc-if value="{{editMode}}" hint-placeholder-val="{{ false }}">
+        <article aria-label="编辑日记" style="display: flex; flex-direction: column; gap: 18px; min-height: 760px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #ECEEF4; padding-bottom: 14px;">
+            <button type="button" onClick="{{backToList}}" style="font-family: inherit; height: 40px; padding: 0 12px 0 6px; border-radius: 10px; border: none; background: transparent; color: #1E2235; font-size: 14px; display: flex; align-items: center; gap: 4px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>全部日记</button>
+            <span style="flex-grow: 1;"></span>
+            <span style="font-size: 12px; color: #6B7085; margin-right: 6px;">{{edPos}}</span>
+            <button type="button" onClick="{{goPrev}}" aria-disabled="{{prevDisabled}}" style="font-family: inherit; height: 40px; padding: 0 14px 0 8px; border-radius: 10px; border: 1px solid #E4E7F0; background: #FFFFFF; color: {{prevColor}}; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg><span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3;"><span>上一篇</span><span style="font-size: 11px; color: #6B7085;">{{prevLabel}}</span></span></button>
+            <button type="button" onClick="{{goNext}}" aria-disabled="{{nextDisabled}}" style="font-family: inherit; height: 40px; padding: 0 8px 0 14px; border-radius: 10px; border: 1px solid #E4E7F0; background: #FFFFFF; color: {{nextColor}}; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+              <span style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3;"><span>下一篇</span><span style="font-size: 11px; color: #6B7085;">{{nextLabel}}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <h1 style="margin: 0; font-size: 22px; font-weight: 700;">{{selDay}}</h1>
+            <span style="font-size: 14px; color: #6B7085;">{{selTime}}</span>
+            <span style="font-size: 13px; background: {{selBg}}; color: {{selFg}}; border-radius: 999px; padding: 3px 12px; font-weight: 500;">{{selMood}}</span>
+            <span style="flex-grow: 1;"></span>
+            <button type="button" style="font-family: inherit; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{markBorder}}; background: {{markBg}}; color: {{markFg}}; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="{{markFill}}" stroke="#E8817F" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg>{{markLabel}}</button>
+          </div>
+
+          <label for="ed-text" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">日记内容</label>
+          <textarea id="ed-text" value="{{edText}}" onChange="{{edOnText}}" placeholder="这一次只记了心情。想补充几句吗？" style="flex-grow: 1; min-height: 300px; resize: vertical; border: none; outline: none; background: transparent; font-family: inherit; font-size: 17px; line-height: 2; color: #1E2235; padding: 0;"></textarea>
+
+          <sc-if value="{{selPhoto}}" hint-placeholder-val="{{ false }}">
+            <div role="img" aria-label="附带的照片" style="width: 220px; height: 140px; border-radius: 14px; background: linear-gradient(135deg, #F7D6D5, #D5DBF6); display: flex; align-items: center; justify-content: center; color: #6B7085; font-size: 12px; gap: 6px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m21 16-5-5-8 8"></path></svg>回家路上拍的照片</div>
+          </sc-if>
+
+          <sc-if value="{{selHasAnna}}" hint-placeholder-val="{{ false }}">
+            <div style="background: #F6F7FB; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
+              <div style="display: flex; flex-direction: column; gap: 4px;">
+                <span style="font-size: 13px; font-weight: 700;">Anna 给这篇的留言</span>
+                <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #3D4258;">{{selAnna}}</p>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid #ECEEF4; padding-top: 14px;">
+            <span style="font-size: 12px; color: #6B7085;">{{edCount}} 字 · 已自动保存</span>
+            <span style="flex-grow: 1;"></span>
+            <button type="button" style="font-family: inherit; height: 40px; padding: 0 14px; border-radius: 10px; border: none; background: transparent; color: #6B7085; font-size: 14px;">删除</button>
+            <button type="button" onClick="{{backToList}}" style="font-family: inherit; height: 40px; padding: 0 24px; border-radius: 10px; border: none; background: #1B2236; color: #FFFFFF; font-size: 14px; font-weight: 500;">完成</button>
+          </div>
+        </article>
+       </sc-if>
+      </main>
+
+      <aside aria-label="Anna 写作伙伴" style="flex: 1 1 300px; max-width: 400px; min-width: 0; display: flex; flex-direction: column;">
+        <section style="flex-grow: 1; min-height: 640px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button type="button" aria-label="对话记录" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+            <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+            <span style="font-size: 12px; color: #6B7085; flex-grow: 1;">写作伙伴</span>
+            <button type="button" aria-label="切换为浮窗" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M14 5v14"></path></svg></button>
+            <button type="button" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+
+          <div style="flex-grow: 1;"></div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 6px;">
+            <p style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.35; background: linear-gradient(90deg, #E07A9A, #6F86D9); -webkit-background-clip: text; background-clip: text; color: transparent;">问我</p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #6B7085;"><br></p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <sc-for list="{{annaAsks}}" as="q" hint-placeholder-count="4">
+              <button type="button" style="font-family: inherit; text-align: left; min-height: 44px; padding: 8px 10px; border: none; border-radius: 12px; background: transparent; color: #1E2235; font-size: 14px; line-height: 1.5; display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7085" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 6v4a4 4 0 0 0 4 4h12M16 10l4 4-4 4"></path></svg><span>{{q}}</span></button>
+            </sc-for>
+          </div>
+
+          <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px;">
+            <label for="anna-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
+            <textarea id="anna-ask" rows="2" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #1E2235; padding: 0;"></textarea>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <button type="button" aria-label="添加图片或文件" style="width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              <button type="button" style="font-family: inherit; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
+              <span style="flex-grow: 1;"></span>
+              <button type="button" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #E4E6EE; color: #6B7085; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+            </div>
+          </div>
+          <p style="margin: 0; text-align: center; font-size: 11px; color: #6B7085;">Anna 只读你写过的内容 · 回答可能不准确</p>
+        </section>
+      </aside>
+
+    </div>
+  </div>
+</div>
+</template>
+<template id="tpl-WebWrite">
+
+<div style="min-height: 1000px; box-sizing: border-box; background: radial-gradient(60% 40% at 0% 0%, #FBE3E3 0%, rgba(251,227,227,0) 70%), radial-gradient(60% 40% at 100% 0%, #E2E6FA 0%, rgba(226,230,250,0) 70%), #EEF0F6; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #1E2235; display: flex; flex-direction: column;">
+
+  <header style="min-height: 64px; box-sizing: border-box; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: rgba(255,255,255,0.72); border-bottom: 1px solid rgba(255,255,255,0.9); position: relative;">
+    <div style="display: flex; border: 1px solid #FFFFFF; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.85);">
+      <a href="Web.dc.html" aria-label="返回全部日记" style="width: 44px; height: 38px; display: flex; align-items: center; justify-content: center; color: #1E2235; border-right: 1px solid #E4E7F0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <button type="button" aria-label="最近的日记" style="width: 30px; height: 38px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="currentColor"></path></svg></button>
+    </div>
+    <a href="WebWrite.dc.html" aria-label="写一篇新日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #1E2235;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+
+    <span style="font-size: 17px; font-weight: 700; margin-left: 8px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{titleOrDefault}}</span>
+    <button type="button" onClick="{{toggleMark}}" aria-pressed="{{markPressed}}" aria-label="{{markLabel}}" title="{{markLabel}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="{{markFill}}" stroke="{{markStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg></button>
+    <span style="font-size: 13px; color: #6B7085; display: flex; align-items: center; gap: 6px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F67C2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>自动保存中 · 只有你能看到</span>
+
+    <span style="flex-grow: 1;"></span>
+
+    <button type="button" aria-label="历史版本" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); color: #3D4258; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path><path d="M12 7v5l3 2"></path></svg></button>
+    <button type="button" onClick="{{toggleAnna}}" aria-pressed="{{annaPressed}}" style="font-family: inherit; height: 40px; padding: 0 14px 0 6px; border-radius: 999px; border: 1.5px solid {{annaBorder}}; background: {{annaBg}}; color: {{annaFg}}; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+      <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>{{annaLabel}}</button>
+    <button type="button" onClick="{{toggleShare}}" aria-expanded="{{shareExpanded}}" style="font-family: inherit; height: 40px; padding: 0 20px; border-radius: 999px; border: none; background: #1B2236; color: #FFFFFF; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>分享</button>
+    <button type="button" aria-label="更多" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); color: #3D4258; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="18" cy="12" r="1.6"></circle></svg></button>
+
+    <sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="分享这篇日记" style="position: absolute; top: 60px; right: 72px; z-index: 5; width: 320px; background: #FFFFFF; border: 1px solid #E6E8EF; border-radius: 16px; padding: 16px; box-shadow: 0 16px 40px rgba(27,34,54,0.14); display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 15px; font-weight: 700;">分享这篇日记</span>
+          <button type="button" onClick="{{toggleShare}}" aria-label="关闭" style="width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: #6B7085; display: flex; align-items: center; justify-content: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #6B7085; background: #F6F7FB; border-radius: 10px; padding: 8px 10px;">日记默认只有你能看到。分享出去的内容，拿到的人就能阅读，请想好再分享。</p>
+        <button type="button" style="font-family: inherit; text-align: left; min-height: 48px; padding: 0 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 14px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 32px; height: 32px; border-radius: 8px; background: #FCE8EE; color: #9E3B5C; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m21 16-5-5-8 8"></path></svg></span>
+          <span style="display: flex; flex-direction: column;"><span>生成分享图片</span><span style="font-size: 12px; color: #6B7085;">可以只选其中一段</span></span></button>
+        <button type="button" style="font-family: inherit; text-align: left; min-height: 48px; padding: 0 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 14px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 32px; height: 32px; border-radius: 8px; background: #EEF1FD; color: #3B52A8; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span>
+          <span style="display: flex; flex-direction: column;"><span>复制只读链接</span><span style="font-size: 12px; color: #6B7085;">7 天后失效，随时可以关闭</span></span></button>
+        <button type="button" style="font-family: inherit; text-align: left; min-height: 48px; padding: 0 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 14px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 32px; height: 32px; border-radius: 8px; background: #FBEEDD; color: #8A5520; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></span>
+          <span style="display: flex; flex-direction: column;"><span>导出为 PDF 或 Word</span><span style="font-size: 12px; color: #6B7085;">保存到自己的电脑</span></span></button>
+      </div>
+    </sc-if>
+  </header>
+
+  <div role="toolbar" aria-label="编辑工具" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; margin: 14px auto 0; max-width: 1180px; padding: 6px 14px; background: rgba(255,255,255,0.8); border: 1px solid #FFFFFF; border-radius: 14px; box-shadow: 0 4px 14px rgba(111,134,217,0.08); color: #3D4258; font-size: 14px;">
+    <sc-for list="{{tbA}}" as="b" hint-placeholder-count="4">
+      <button type="button" aria-label="{{b.label}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.d}}"></path></svg></button>
+    </sc-for>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">正文<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">字体<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">16<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <button type="button" aria-label="加粗" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: inherit; font-size: 16px; font-weight: 700;">B</button>
+    <button type="button" aria-label="斜体" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: Georgia, serif; font-size: 17px; font-style: italic;">I</button>
+    <button type="button" aria-label="下划线" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: inherit; font-size: 16px; text-decoration: underline;">U</button>
+    <button type="button" aria-label="删除线" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: inherit; font-size: 16px; text-decoration: line-through;">S</button>
+    <button type="button" aria-label="文字颜色" style="width: 44px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: inherit; font-size: 15px;">A<span style="width: 16px; height: 3px; border-radius: 2px; background: #1E2235;"></span></button>
+    <button type="button" aria-label="高亮" style="width: 44px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-5 5v3h3l5-5M14 4l6 6-7 7-6-6Z"></path></svg><span style="width: 16px; height: 3px; border-radius: 2px; background: #F6D46B;"></span></button>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <sc-for list="{{tbB}}" as="b" hint-placeholder-count="6">
+      <button type="button" aria-label="{{b.label}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.d}}"></path></svg></button>
+    </sc-for>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">插入<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <button type="button" style="font-family: inherit; height: 34px; padding: 0 12px; border-radius: 999px; border: none; background: #EEF1FD; color: #4F67C2; font-size: 13px; display: flex; align-items: center; gap: 4px; margin-left: 4px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>说出来</button>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; gap: 20px; padding: 16px 20px 24px; box-sizing: border-box; align-items: flex-start; position: relative;">
+    <button type="button" aria-label="目录" style="position: absolute; left: 0; top: 16px; width: 48px; height: 44px; border-radius: 0 22px 22px 0; border: none; background: rgba(255,255,255,0.9); color: #1E2235; box-shadow: 0 4px 14px rgba(111,134,217,0.14); display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+
+    <main style="flex: 999 1 600px; min-width: 0; display: flex; justify-content: center; position: relative;">
+      <article aria-label="长日记" style="width: 100%; max-width: 860px; min-height: 900px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 20px; padding: 64px 96px 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(111,134,217,0.10);">
+        <span style="font-size: 13px; color: #8A90A4;">11月19日 周四 · 23:41</span>
+        <div style="border-bottom: 1px solid #E6E8EF; padding-bottom: 14px;">
+          <label for="lw-title" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">标题</label>
+          <input id="lw-title" type="text" value="{{title}}" onChange="{{onTitle}}" placeholder="无标题" style="width: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 38px; font-weight: 700; color: #1E2235; padding: 0;">
+        </div>
+        <label for="lw-body" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">正文</label>
+        <textarea id="lw-body" value="{{body}}" onChange="{{onBody}}" placeholder="你在想什么？" style="flex-grow: 1; min-height: 600px; resize: vertical; border: none; outline: none; background: transparent; font-family: inherit; font-size: 17px; line-height: 2.1; color: #3D4258; padding: 0;"></textarea>
+        <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid #F1F2F7; padding-top: 12px; font-size: 12px; color: #8A90A4;"><span><br></span>
+        </div>
+      </article>
+      <sc-if value="{{showResume}}" hint-placeholder-val="{{ true }}">
+        <button type="button" style="font-family: inherit; position: absolute; right: -20px; top: 150px; height: 44px; padding: 0 14px 0 18px; border-radius: 22px 0 0 22px; border: none; background: rgba(255,255,255,0.9); color: #4F67C2; font-size: 13px; box-shadow: 0 4px 14px rgba(111,134,217,0.14); display: flex; align-items: center; gap: 6px;">上次写到这里<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{showAnna}}" hint-placeholder-val="{{ false }}">
+      <aside aria-label="Anna 写作伴侣" style="flex: 0 1 360px; min-width: 280px; position: sticky; top: 16px; margin-top: 16px;">
+        <section style="height: 760px; box-sizing: border-box; background: rgba(255,255,255,0.92); border: 1px solid #FFFFFF; border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(111,134,217,0.14);">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-left: 6px;">A</span>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+            <span style="font-size: 12px; color: #6B7085; flex-grow: 1;">写作伙伴</span>
+            <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+
+          <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px;">
+            <div style="align-self: flex-end; max-width: 85%; background: #F3F1FB; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px; line-height: 1.7;">我写不下去了，问我一个问题吧</div>
+            <div style="display: flex; gap: 10px; align-items: flex-start;">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2);"></span>
+              <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #1E2235;">你写到「需要有人看见我做了什么」。如果那个人此刻就在你面前，你最想让 TA 看见的是哪一件事？</p>
+            </div>
+            <div style="display: flex; gap: 6px; padding-left: 34px;">
+              <button type="button" style="font-family: inherit; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #FFFFFF; color: #3D4258; font-size: 12px;">换一个问题</button>
+              <button type="button" style="font-family: inherit; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #FFFFFF; color: #3D4258; font-size: 12px;">插入到正文</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #F1F2F7; padding-top: 8px;">
+            <sc-for list="{{asks}}" as="q" hint-placeholder-count="3">
+              <button type="button" style="font-family: inherit; text-align: left; min-height: 40px; padding: 6px 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 13px; line-height: 1.5; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7085" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 6v4a4 4 0 0 0 4 4h12M16 10l4 4-4 4"></path></svg>{{q}}</button>
+            </sc-for>
+          </div>
+
+          <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 10px 10px 8px 16px; display: flex; flex-direction: column; gap: 6px;">
+            <label for="lw-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
+            <textarea id="lw-ask" rows="2" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #1E2235; padding: 0;"></textarea>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <button type="button" style="font-family: inherit; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
+              <span style="flex-grow: 1;"></span>
+              <button type="button" aria-label="发送" style="width: 38px; height: 38px; border-radius: 50%; border: none; background: #E4E6EE; color: #6B7085; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+            </div>
+          </div>
+          <p style="margin: 0; text-align: center; font-size: 11px; color: #6B7085;">Anna 只读你写过的内容 · 回答可能不准确</p>
+        </section>
+      </aside>
+    </sc-if>
+  </div>
+</div>
+</template>
+<template id="tpl-WebWriteAnna">
+
+<div style="min-height: 1000px; box-sizing: border-box; background: radial-gradient(60% 40% at 0% 0%, #FBE3E3 0%, rgba(251,227,227,0) 70%), radial-gradient(60% 40% at 100% 0%, #E2E6FA 0%, rgba(226,230,250,0) 70%), #EEF0F6; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #1E2235; display: flex; flex-direction: column;">
+
+  <header style="min-height: 64px; box-sizing: border-box; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: rgba(255,255,255,0.72); border-bottom: 1px solid rgba(255,255,255,0.9); position: relative;">
+    <div style="display: flex; border: 1px solid #FFFFFF; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.85);">
+      <a href="Web.dc.html" aria-label="返回全部日记" style="width: 44px; height: 38px; display: flex; align-items: center; justify-content: center; color: #1E2235; border-right: 1px solid #E4E7F0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <button type="button" aria-label="最近的日记" style="width: 30px; height: 38px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="currentColor"></path></svg></button>
+    </div>
+    <a href="WebWrite.dc.html" aria-label="写一篇新日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #1E2235;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+
+    <span style="font-size: 17px; font-weight: 700; margin-left: 8px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{titleOrDefault}}</span>
+    <button type="button" onClick="{{toggleMark}}" aria-pressed="{{markPressed}}" aria-label="{{markLabel}}" title="{{markLabel}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="{{markFill}}" stroke="{{markStroke}}" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg></button>
+    <span style="font-size: 13px; color: #6B7085; display: flex; align-items: center; gap: 6px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F67C2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>自动保存中 · 只有你能看到</span>
+
+    <span style="flex-grow: 1;"></span>
+
+    <button type="button" aria-label="历史版本" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); color: #3D4258; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path><path d="M12 7v5l3 2"></path></svg></button>
+    <button type="button" onClick="{{toggleAnna}}" aria-pressed="{{annaPressed}}" aria-label="{{annaAria}}" title="{{annaAria}}" style="font-family: inherit; height: 40px; min-width: 40px; box-sizing: border-box; padding: {{annaPad}}; border-radius: 999px; border: 1.5px solid {{annaBorder}}; background: {{annaBg}}; color: {{annaFg}}; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: {{annaGap}};"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>{{annaLabel}}</button>
+    <button type="button" onClick="{{toggleShare}}" aria-expanded="{{shareExpanded}}" style="font-family: inherit; height: 40px; padding: 0 20px; border-radius: 999px; border: none; background: #1B2236; color: #FFFFFF; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"></path></svg>分享</button>
+    <button type="button" aria-label="更多" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); color: #3D4258; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="18" cy="12" r="1.6"></circle></svg></button>
+
+    <sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="分享这篇日记" style="position: absolute; top: 60px; right: 72px; z-index: 5; width: 320px; background: #FFFFFF; border: 1px solid #E6E8EF; border-radius: 16px; padding: 16px; box-shadow: 0 16px 40px rgba(27,34,54,0.14); display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span style="font-size: 15px; font-weight: 700;">分享这篇日记</span>
+          <button type="button" onClick="{{toggleShare}}" aria-label="关闭" style="width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; color: #6B7085; display: flex; align-items: center; justify-content: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #6B7085; background: #F6F7FB; border-radius: 10px; padding: 8px 10px;">日记默认只有你能看到。分享出去的内容，拿到的人就能阅读，请想好再分享。</p>
+        <button type="button" style="font-family: inherit; text-align: left; min-height: 48px; padding: 0 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 14px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 32px; height: 32px; border-radius: 8px; background: #FCE8EE; color: #9E3B5C; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="m21 16-5-5-8 8"></path></svg></span>
+          <span style="display: flex; flex-direction: column;"><span>生成分享图片</span><span style="font-size: 12px; color: #6B7085;">可以只选其中一段</span></span></button>
+        <button type="button" style="font-family: inherit; text-align: left; min-height: 48px; padding: 0 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 14px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 32px; height: 32px; border-radius: 8px; background: #EEF1FD; color: #3B52A8; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span>
+          <span style="display: flex; flex-direction: column;"><span>复制只读链接</span><span style="font-size: 12px; color: #6B7085;">7 天后失效，随时可以关闭</span></span></button>
+        <button type="button" style="font-family: inherit; text-align: left; min-height: 48px; padding: 0 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 14px; display: flex; align-items: center; gap: 12px;">
+          <span style="width: 32px; height: 32px; border-radius: 8px; background: #FBEEDD; color: #8A5520; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></span>
+          <span style="display: flex; flex-direction: column;"><span>导出为 PDF 或 Word</span><span style="font-size: 12px; color: #6B7085;">保存到自己的电脑</span></span></button>
+      </div>
+    </sc-if>
+  </header>
+
+  <div role="toolbar" aria-label="编辑工具" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; margin: 14px auto 0; max-width: 1180px; padding: 6px 14px; background: rgba(255,255,255,0.8); border: 1px solid #FFFFFF; border-radius: 14px; box-shadow: 0 4px 14px rgba(111,134,217,0.08); color: #3D4258; font-size: 14px;">
+    <sc-for list="{{tbA}}" as="b" hint-placeholder-count="4">
+      <button type="button" aria-label="{{b.label}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.d}}"></path></svg></button>
+    </sc-for>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">正文<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">字体<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">16<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <button type="button" aria-label="加粗" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: inherit; font-size: 16px; font-weight: 700;">B</button>
+    <button type="button" aria-label="斜体" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: Georgia, serif; font-size: 17px; font-style: italic;">I</button>
+    <button type="button" aria-label="下划线" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: inherit; font-size: 16px; text-decoration: underline;">U</button>
+    <button type="button" aria-label="删除线" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-family: inherit; font-size: 16px; text-decoration: line-through;">S</button>
+    <button type="button" aria-label="文字颜色" style="width: 44px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: inherit; font-size: 15px;">A<span style="width: 16px; height: 3px; border-radius: 2px; background: #1E2235;"></span></button>
+    <button type="button" aria-label="高亮" style="width: 44px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-5 5v3h3l5-5M14 4l6 6-7 7-6-6Z"></path></svg><span style="width: 16px; height: 3px; border-radius: 2px; background: #F6D46B;"></span></button>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <sc-for list="{{tbB}}" as="b" hint-placeholder-count="6">
+      <button type="button" aria-label="{{b.label}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.d}}"></path></svg></button>
+    </sc-for>
+    <span style="width: 1px; height: 22px; background: #D9DCE5; margin: 0 6px;"></span>
+    <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">插入<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
+    <button type="button" style="font-family: inherit; height: 34px; padding: 0 12px; border-radius: 999px; border: none; background: #EEF1FD; color: #4F67C2; font-size: 13px; display: flex; align-items: center; gap: 4px; margin-left: 4px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>说出来</button>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; gap: 8px; padding: 16px 20px 24px; box-sizing: border-box; align-items: stretch; position: relative;">
+    <button type="button" aria-label="目录" style="position: absolute; left: 0; top: 16px; width: 48px; height: 44px; border-radius: 0 22px 22px 0; border: none; background: rgba(255,255,255,0.9); color: #1E2235; box-shadow: 0 4px 14px rgba(111,134,217,0.14); display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+
+    <main style="flex: 999 1 600px; min-width: 0; display: flex; justify-content: {{mainJustify}}; position: relative;">
+      <article aria-label="长日记" style="width: 100%; max-width: {{paperMax}}; min-height: 900px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 20px; padding: 64px 96px 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(111,134,217,0.10);">
+        <span style="font-size: 13px; color: #8A90A4;">11月19日 周四 · 23:41</span>
+        <div style="border-bottom: 1px solid #E6E8EF; padding-bottom: 14px;">
+          <label for="lw-title" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">标题</label>
+          <input id="lw-title" type="text" value="{{title}}" onChange="{{onTitle}}" placeholder="无标题" style="width: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 38px; font-weight: 700; color: #1E2235; padding: 0;">
+        </div>
+        <label for="lw-body" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">正文</label>
+        <textarea id="lw-body" value="{{body}}" onChange="{{onBody}}" placeholder="你在想什么？" style="flex-grow: 1; min-height: 600px; resize: vertical; border: none; outline: none; background: transparent; font-family: inherit; font-size: 17px; line-height: 2.1; color: #3D4258; padding: 0;"></textarea>
+        <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid #F1F2F7; padding-top: 12px; font-size: 12px; color: #8A90A4;"><span><br></span>
+        </div>
+      </article>
+      <sc-if value="{{showResume}}" hint-placeholder-val="{{ true }}">
+        <button type="button" style="font-family: inherit; position: absolute; right: -20px; top: 150px; height: 44px; padding: 0 14px 0 18px; border-radius: 22px 0 0 22px; border: none; background: rgba(255,255,255,0.9); color: #4F67C2; font-size: 13px; box-shadow: 0 4px 14px rgba(111,134,217,0.14); display: flex; align-items: center; gap: 6px;">上次写到这里<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{showAnna}}" hint-placeholder-val="{{ false }}">
+      <aside aria-label="Anna 写作伴侣" style="flex: 0 1 360px; min-width: 280px; display: flex">
+        <section style="flex-grow: 1; min-height: 900px; box-sizing: border-box; background: #F3F5FE; border: 1px solid #E2E6FA; border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(111,134,217,0.14);">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-left: 6px;">A</span>
+            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+            <span style="font-size: 12px; color: #6B7085; flex-grow: 1;">写作伴侣</span>
+            <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+
+          
+
+          <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px;">
+            
+            
+            <div style="display: flex; gap: 6px; padding-left: 34px;">
+              
+              
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #F1F2F7; padding-top: 8px;">
+            <sc-for list="{{asks}}" as="q" hint-placeholder-count="3">
+              <button type="button" style="font-family: inherit; text-align: left; min-height: 40px; padding: 6px 10px; border: none; border-radius: 10px; background: transparent; color: #1E2235; font-size: 13px; line-height: 1.5; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7085" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 6v4a4 4 0 0 0 4 4h12M16 10l4 4-4 4"></path></svg><span>{{q.text}}</span></button>
+            </sc-for>
+          </div>
+
+          <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 10px 10px 8px 16px; display: flex; flex-direction: column; gap: 6px;">
+            <label for="lw-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
+            <textarea id="lw-ask" rows="2" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #1E2235; padding: 0;"></textarea>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <button type="button" style="font-family: inherit; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
+              <span style="flex-grow: 1;"></span>
+              <button type="button" aria-label="发送" style="width: 38px; height: 38px; border-radius: 50%; border: none; background: #E4E6EE; color: #6B7085; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+            </div>
+          </div>
+          <p style="margin: 0; text-align: center; font-size: 11px; color: #6B7085;">Anna 只读你写过的内容 · 回答可能不准确</p>
+        </section>
+      </aside>
+    </sc-if>
+  </div>
+</div>
+</template>
+<template id="tpl-WebHappy">
+
+<div style="min-height: 1200px; box-sizing: border-box; background: radial-gradient(60% 40% at 0% 0%, #FBE3E3 0%, rgba(251,227,227,0) 70%), radial-gradient(60% 40% at 100% 0%, #E2E6FA 0%, rgba(226,230,250,0) 70%), #EEF0F6; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #1E2235; display: flex; flex-direction: column;">
+
+  <header style="height: 64px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 24px; background: rgba(255,255,255,0.72); border-bottom: 1px solid rgba(255,255,255,0.9);">
+    <div style="display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;">
+      <span style="font-size: 22px; font-weight: 700; letter-spacing: 2px;">芝麻开花</span>
+      <span style="font-size: 13px; color: #6B7085;">心情日记</span>
+    </div>
+    <label style="flex: 0 1 360px; min-width: 0; height: 40px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid #E4E7F0; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #6B7085;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">搜索</span>
+      <input type="search" placeholder="搜索日记、人、心情" style="flex-grow: 1; min-width: 0; border: none; outline: none; background: transparent; font-family: inherit; font-size: 14px; color: #1E2235;">
+    </label>
+    <div style="flex-grow: 1;"></div>
+    <button type="button" style="font-family: inherit; flex-shrink: 0; height: 40px; padding: 0 18px 0 14px; border-radius: 999px; border: 1.5px solid #B9C3F2; background: #F3F5FE; color: #4F67C2; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"></path><path d="M15 12h.01"></path></svg>我的咨询室</button>
+    <button type="button" aria-label="账户" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: none; background: #1B2236; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></button>
+  </header>
+
+  <div style="flex-grow: 1; display: flex; flex-wrap: wrap; align-items: stretch;">
+
+    <nav aria-label="主导航" style="flex: 1 1 248px; max-width: 280px; box-sizing: border-box; padding: 20px 16px; display: flex; flex-direction: column; gap: 6px;">
+      <a href="WebWrite.dc.html" style="text-decoration: none; height: 52px; border-radius: 12px; background: #1B2236; color: #FFFFFF; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>写新日记</a>
+      <a href="Web.dc.html" style="text-decoration: none; color: #1E2235; height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span style="flex-grow: 1;">全部日记</span><span style="font-size: 12px; color: #6B7085;">126</span></a>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span style="flex-grow: 1;">想带进咨询室</span><span style="font-size: 12px; color: #6B7085;">3</span></a>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span style="flex-grow: 1;">Anna 的留言</span><span style="font-size: 11px; color: #FFFFFF; background: #E8817F; border-radius: 999px; padding: 1px 7px;">1 新</span></a>
+      <div style="height: 1px; background: rgba(30,34,53,0.08); margin: 10px 4px;"></div>
+      <div style="color: #1E2235; height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"></path></svg><span style="flex-grow: 1;">日日变更好</span></div>
+      <a href="WebHappy.dc.html" aria-current="page" style="text-decoration: none; color: #3B52A8; height: 44px; padding: 0 12px; border-radius: 10px; background: #E6EAFB; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span style="flex-grow: 1;">回顾和计划</span></a>
+      <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg><span style="flex-grow: 1;">人生脚本</span></a>
+    </nav>
+
+    <div style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 20px 20px 24px 4px; display: flex; flex-direction: column; gap: 18px;">
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px;">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px;">
+          <h1 style="margin: 0; font-size: 30px; font-weight: 700;">日日变更好</h1>
+          <p style="margin: 0; max-width: 720px; font-size: 14px; line-height: 1.8; color: #6B7085;">有研究把能改善生活的活动分成三类：愉快的（Pleasant）、带来掌控感的（Mastery）、有意义的（Meaningful）。我们的目标是在你的生活中增加更多这样的活动，减少消耗你的人和事。这需要你记录一段时间，然后我们可以从中看一看，你的生活可以怎样变得更轻松愉悦。</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.85); border: 1px solid #FFFFFF; border-radius: 12px; padding: 4px;">
+          <button type="button" aria-label="上一周" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+          <span style="font-size: 14px; font-weight: 500; padding: 0 6px;">本周 · 11月16日 – 22日</span>
+          <button type="button" aria-label="下一周" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #A6ABBD; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;">
+        <div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+
+          <section aria-labelledby="h-rec" style="background: rgba(255,255,255,0.9); border: 1px solid #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: baseline; gap: 10px;">
+              <h2 id="h-rec" style="margin: 0; font-size: 18px; font-weight: 700; flex-grow: 1;">记录</h2>
+              <button type="button" onClick="{{toggleCal}}" style="font-family: inherit; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #DADDE8; background: #FFFFFF; color: #3D4258; font-size: 13px; display: flex; align-items: center; gap: 6px; align-self: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{calLabel}}</button>
+              
+            </div>
+
+            <sc-if value="{{cal}}" hint-placeholder-val="{{ false }}">
+              <div style="border: 1px solid #ECEEF4; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-size: 15px; font-weight: 700; flex-grow: 1;">2026年11月</span>
+                  <span style="font-size: 12px; color: #6B7085;">本月 {{calTotal}} 段相处</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: #8A90A4; text-align: center;">
+                  <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;">
+                  <sc-for list="{{cells}}" as="c" hint-placeholder-count="42">
+                    <button type="button" onClick="{{c.pick}}" style="font-family: inherit; min-width: 0; height: 58px; border: none; border-radius: 10px; background: {{c.bg}}; color: {{c.fg}}; opacity: {{c.op}}; padding: 6px 6px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; cursor: pointer;">
+                      <span style="font-size: 13px; font-weight: 600;">{{c.num}}</span>
+                      <span style="font-size: 11px; color: {{c.sub}}; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.txt}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+                <div style="border-top: 1px solid #F1F2F7; padding-top: 10px; display: flex; flex-direction: column; gap: 6px;">
+                  <span style="font-size: 13px; font-weight: 600;">{{calTitle}}</span>
+                  <sc-for list="{{calRows}}" as="r" hint-placeholder-count="2">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; background: #F6F7FB; border-radius: 10px; padding: 7px 12px;"><span style="font-weight: 500;">{{r.who}}</span><span style="color: #3D4258; flex-grow: 1;">· {{r.what}}</span><span style="font-size: 11px; color: #9E3B5C;">{{r.tag}}</span></div>
+                  </sc-for>
+                  <sc-if value="{{calEmpty}}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 13px; color: #8A90A4;">这一天还没有记录。</span>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{hasAsk}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; gap: 10px; align-items: flex-start;">
+                <span aria-hidden="true" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
+                <div style="background: #F3F5FE; border-radius: 4px 16px 16px 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; max-width: 520px;">
+                  <p style="margin: 0; font-size: 14px; line-height: 1.7;">{{askText}}</p>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" onClick="{{askYes}}" style="font-family: inherit; height: 32px; padding: 0 14px; border-radius: 999px; border: none; background: #1B2236; color: #FFFFFF; font-size: 13px;">帮我添加</button>
+                    <button type="button" onClick="{{askNo}}" style="font-family: inherit; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #DADDE8; background: #FFFFFF; color: #3D4258; font-size: 13px;">不用了</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{askDone}}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; font-size: 13px; color: #6B7085; display: flex; align-items: center; gap: 8px;"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2);"></span>这周日记里提到的，都帮你整理好了。</p>
+            </sc-if>
+
+            <div style="display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 6px; overflow-x: auto; border-top: 1px solid #F1F2F7; padding-top: 10px;">
+              <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+                <div style="min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 6px; border-radius: 12px; background: {{d.colBg}}; opacity: {{d.op}};">
+                  <span style="display: flex; align-items: baseline; gap: 6px; padding: 0 4px 6px;"><span style="font-size: 14px; font-weight: {{d.fw}};">{{d.name}}</span><span style="font-size: 11px; color: #8A90A4;">{{d.date}}</span></span>
+                  <sc-if value="{{d.s0}}" hint-placeholder-val="{{ true }}">
+                    <span style="display: flex; flex-direction: column; gap: 2px; background: #F6F7FB; border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.4;">
+                      <span style="font-weight: 500;">{{d.w0}}</span><span style="color: #3D4258;">{{d.t0}}</span>
+                      <span style="font-size: 11px; color: #9E3B5C;">{{d.f0}}</span>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{d.s1}}" hint-placeholder-val="{{ false }}">
+                    <span style="display: flex; flex-direction: column; gap: 2px; background: #F6F7FB; border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.4;">
+                      <span style="font-weight: 500;">{{d.w1}}</span><span style="color: #3D4258;">{{d.t1}}</span>
+                      <span style="font-size: 11px; color: #9E3B5C;">{{d.f1}}</span>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{d.s2}}" hint-placeholder-val="{{ false }}">
+                    <span style="display: flex; flex-direction: column; gap: 2px; background: #F6F7FB; border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.4;">
+                      <span style="font-weight: 500;">{{d.w2}}</span><span style="color: #3D4258;">{{d.t2}}</span>
+                      <span style="font-size: 11px; color: #9E3B5C;">{{d.f2}}</span>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{d.canAdd}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" onClick="{{d.add}}" style="font-family: inherit; width: 100%; height: 32px; padding: 0 6px; border-radius: 10px; border: 1px dashed #C9CDDB; background: transparent; color: #6B7085; font-size: 13px;">+ 添加</button>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{adding}}" hint-placeholder-val="{{ false }}">
+                    <div style="background: #F6F7FB; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;">
+                      <span style="font-size: 14px; font-weight: 600;">{{addTitle}}</span>
+                      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B7085;">见了谁<input type="text" placeholder="比如：小雨、自己" style="height: 38px; border-radius: 10px; border: 1px solid #E4E7F0; background: #FFFFFF; padding: 0 10px; font-family: inherit; font-size: 14px; color: #1E2235;"></label>
+                        <label style="flex: 2 1 200px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B7085;">做了什么<input type="text" placeholder="比如：一起吃饭" style="height: 38px; border-radius: 10px; border: 1px solid #E4E7F0; background: #FFFFFF; padding: 0 10px; font-family: inherit; font-size: 14px; color: #1E2235;"></label>
+                      </div>
+                      <div style="display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 12px; padding: 10px 14px;">
+                        <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                          <span style="width: 60px; flex-shrink: 0; color: #9E3B39;">高兴</span>
+                          <span style="font-size: 11px; color: #A6ABBD; width: 22px; text-align: right;">-10</span>
+                          <input class="thin thin-a" type="range" min="-10" max="10" step="1" value="{{ra}}" onChange="{{onA}}" aria-label="高兴" style="flex-grow: 1; min-width: 0;">
+                          <span style="font-size: 11px; color: #A6ABBD; width: 16px;">10</span>
+                          <span style="width: 30px; text-align: right; font-size: 14px; font-weight: 600; color: #9E3B39;">{{va}}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                          <span style="width: 60px; flex-shrink: 0; color: #3B52A8;">有成长</span>
+                          <span style="font-size: 11px; color: #A6ABBD; width: 22px; text-align: right;">-10</span>
+                          <input class="thin thin-b" type="range" min="-10" max="10" step="1" value="{{rb}}" onChange="{{onB}}" aria-label="有成长" style="flex-grow: 1; min-width: 0;">
+                          <span style="font-size: 11px; color: #A6ABBD; width: 16px;">10</span>
+                          <span style="width: 30px; text-align: right; font-size: 14px; font-weight: 600; color: #3B52A8;">{{vb}}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                          <span style="width: 60px; flex-shrink: 0; color: #8A5520;">感到被爱</span>
+                          <span style="font-size: 11px; color: #A6ABBD; width: 22px; text-align: right;">-10</span>
+                          <input class="thin thin-c" type="range" min="-10" max="10" step="1" value="{{rc}}" onChange="{{onC}}" aria-label="感到被爱" style="flex-grow: 1; min-width: 0;">
+                          <span style="font-size: 11px; color: #A6ABBD; width: 16px;">10</span>
+                          <span style="width: 30px; text-align: right; font-size: 14px; font-weight: 600; color: #8A5520;">{{vc}}</span>
+                        </div>
+                      </div>
+                      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                        <button type="button" onClick="{{cancelAdd}}" style="font-family: inherit; height: 34px; padding: 0 12px; border: none; background: transparent; color: #6B7085; font-size: 13px;">取消</button>
+                        <button type="button" onClick="{{cancelAdd}}" style="font-family: inherit; height: 34px; padding: 0 16px; border-radius: 999px; border: none; background: #1B2236; color: #FFFFFF; font-size: 13px;">保存</button>
+                      </div>
+                    </div>
+            </sc-if>
+          </section>
+
+          <section aria-labelledby="h-ins" style="background: rgba(255,255,255,0.9); border: 1px solid #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: baseline; gap: 10px;">
+              <h2 id="h-ins" style="margin: 0; font-size: 18px; font-weight: 700; flex-grow: 1;">洞察</h2>
+              <button type="button" onClick="{{summarize}}" style="font-family: inherit; align-self: center; height: 32px; padding: 0 14px 0 5px; border-radius: 999px; border: 1.5px solid #B9C3F2; background: #F3F5FE; color: #4F67C2; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer;"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>{{sumLabel}}</button>
+            </div>
+            <p style="margin: 0; font-size: 15px; line-height: 1.9; color: #3D4258;">这周到现在，你记下了 {{recCount}} 段相处。和小雨在一起的两个晚上，高兴和被爱都在 8 分以上；去游泳的那天，「有成长」是这周最高的。和领导有关的两次，三项都偏低，尤其是被爱。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <div style="flex: 1 1 240px; background: #FBF4F6; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;">
+                <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 700;">让你变好的人和事</h3>
+                <sc-for list="{{good}}" as="g" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(30,34,53,0.06);">
+                    <span style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">{{g.name}}</span><span style="font-size: 12px; color: #6B7085;">{{g.meta}}</span></span>
+                    <span style="font-size: 17px; font-weight: 700;">{{g.score}}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="flex: 1 1 240px; background: #F4F5F8; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;">
+                <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 700;">本周的消耗</h3>
+                <sc-for list="{{drain}}" as="g" hint-placeholder-count="2">
+                  <div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(30,34,53,0.06);">
+                    <span style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">{{g.name}}</span><span style="font-size: 12px; color: #6B7085;">{{g.meta}}</span></span>
+                    <span style="font-size: 17px; font-weight: 700;">{{g.score}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside aria-label="给下周的建议" style="flex: 1 1 300px; max-width: 380px; min-width: 0;">
+          <section style="background: #1B2236; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #F7C9C7, #B9C3F2); color: #1B2236; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
+              <h2 style="margin: 0; font-size: 16px; font-weight: 700;">给下周的几个建议</h2>
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">和小雨在一起的时候，你的三项分数都很高。下周也许可以给这样的时间多留一点位置。</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">工作上的会议让你很消耗。遇到类似的场合之前，可以想想怎么提前照顾一下自己。</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">一个人去运动的那天，你觉得自己在成长。这样的时刻，也值得再有。</p>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+              <h3 style="margin: 0; font-size: 14px; font-weight: 700;">我的下周计划</h3>
+              <sc-for list="{{plans}}" as="p" hint-placeholder-count="1">
+                <div style="font-size: 14px; line-height: 1.6; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 12px;">{{p.text}}</div>
+              </sc-for>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <label for="plan-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">添加下周计划</label>
+                <input id="plan-input" type="text" value="{{draft}}" onChange="{{onDraft}}" placeholder="写下你想给下周的一件事" style="flex-grow: 1; min-width: 0; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); padding: 0 12px; font-family: inherit; font-size: 14px; color: #FFFFFF;">
+                <button type="button" onClick="{{addPlan}}" aria-label="添加计划" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; border: none; background: #FFFFFF; color: #1B2236; display: flex; align-items: center; justify-content: center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+<script>
+
+var DC_PAGES = {};
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    var p = typeof patch === 'function' ? patch(this.state) : patch;
+    this.state = Object.assign({}, this.state, p);
+    dcRender();
+  }
+}
+
+
+DC_PAGES["Web"] = class extends DCLogic {
+constructor(props) { super(props); this.state = { sel: 0, mode: 'list', drafts: {}, qStep: 0, qFace: -1, qWords: [], qTopics: [], qText: '' }; }
+quickVals() {
+var self = this; var st = this.state;
+function wavy(n, R, a) { var d = ''; for (var i = 0; i <= 120; i++) { var t = i / 120 * Math.PI * 2; var r = R + a * Math.cos(n * t); d += (i ? 'L' : 'M') + (32 + r * Math.cos(t)).toFixed(1) + ' ' + (32 + r * Math.sin(t)).toFixed(1); } return d + 'Z'; }
+function star(n, R, r) { var d = ''; for (var i = 0; i < n * 2; i++) { var t = i / (n * 2) * Math.PI * 2 - Math.PI / 2; var rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (32 + rr * Math.cos(t)).toFixed(1) + ' ' + (32 + rr * Math.sin(t)).toFixed(1); } return d + 'Z'; }
+var FACES = [
+  { label: '很开心', color: '#EDA3B8', shape: wavy(9, 25, 4), face: 'M22 25q4-4 8 0M34 25q4-4 8 0M21 33h22a11 11 0 0 1-22 0Z', v: 1 },
+  { label: '不错', color: '#EBC46F', shape: star(12, 29, 24), face: 'M26 27v2M38 27v2M24 37q8 6 16 0', v: 1 },
+  { label: '一般', color: '#93C9B5', shape: wavy(1, 26, 0), face: 'M26 28v2M38 28v2M27 40h10', v: 0 },
+  { label: '有点低落', color: '#86C3DC', shape: wavy(5, 26, 1.5), face: 'M22 28q4 2 8 0M34 28q4 2 8 0M24 40h16', v: -1 },
+  { label: '生气', color: '#F29482', shape: star(9, 30, 21), face: 'M23 25l6 3M41 25l-6 3M26 31v2M38 31v2M25 42q7-6 14 0', v: -1 },
+  { label: '很难受', color: '#9497DB', shape: star(11, 29, 24), face: 'M22 25l6 3-6 3M42 25l-6 3 6 3M24 40q4-3 8 0t8 0', v: -1 }
+];
+var WORDS = {
+  '1': ['感恩', '兴奋', '有动力', '有灵感', '自信', '成就感', '有爱', '满足', '放松', '平静', '温暖', '勇敢', '不确定'],
+  '0': ['平静', '放松', '还好', '有点累', '无聊', '迷茫', '平淡', '安稳', '不确定'],
+  '-1': ['焦虑', '难过', '委屈', '生气', '疲惫', '孤独', '失望', '不安', '压力大', '无力', '烦躁', '内疚', '不确定']
+};
+var TOPICS = [
+  ['自我', 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 20a7 7 0 0 1 14 0'],
+  ['工作', 'M4 8h16v11H4ZM9 8V5h6v3'],
+  ['亲密关系', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z'],
+  ['婚姻', 'M7 4h10l4 5-9 11L3 9ZM3 9h18'],
+  ['家人', 'M4 11l8-7 8 7v9H4ZM10 20v-5h4v5'],
+  ['人际关系', 'M7 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM7 11l10-4M7 13l10 4'],
+  ['睡眠', 'M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10Z'],
+  ['饮食', 'M4 17h16M6 17a6 6 0 0 1 12 0M12 9V7'],
+  ['身体健康', 'M5 19C5 10 11 5 19 5c0 8-5 14-14 14ZM5 19l7-7'],
+  ['兴趣爱好', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v8M14 15a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z'],
+  ['社会新闻', 'M8 4h11v16H6a2 2 0 0 1-2-2v-6h4ZM8 4v14M11 9h5M11 13h5'],
+  ['子女养育', 'M2 9l10-4 10 4-10 4ZM6 11v5c3 2 9 2 12 0v-5'],
+  ['自定义', 'M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z']
+];
+var step = st.qStep; var fi = st.qFace; var f = fi >= 0 ? FACES[fi] : null;
+var SEL = { bg: '#FCE8EE', fg: '#9E3B5C', border: '#E8A0B4' }; var OFF = { bg: '#FFFFFF', fg: '#3D4258', border: '#FFFFFF' };
+function toggle(key, val) { var arr = st[key].slice(); var k = arr.indexOf(val); if (k >= 0) arr.splice(k, 1); else arr.push(val); var o = {}; o[key] = arr; self.setState(o); }
+var canNext = step === 0 ? fi >= 0 : step === 1 ? st.qWords.length > 0 : step === 2 ? st.qTopics.length > 0 : false;
+var summary = st.qWords.map(function (w) { return { label: w, bg: '#FCE8EE', fg: '#9E3B5C' }; }).concat(st.qTopics.map(function (t) { return { label: t, bg: '#EEF1FD', fg: '#3B52A8' }; }));
+return {
+  qIs0: step === 0, qIs1: step === 1, qIs2: step === 2, qIs3: step === 3, qIs4: step === 4,
+  qStepLabel: step < 4 ? '第 ' + (step + 1) + ' 步，共 4 步' : '已完成',
+  qDots: [0, 1, 2, 3].map(function (i) { return { w: i === step ? '20px' : '6px', bg: i <= step || step === 4 ? '#1B2236' : 'rgba(30,34,53,0.15)' }; }),
+  qShowDirect: step < 3, qShowClose: step > 0 && step < 4,
+  qDirect: function () { self.setState({ qStep: 3 }); },
+  qReset: function () { self.setState({ qStep: 0, qFace: -1, qWords: [], qTopics: [], qText: '' }); },
+  qFaces: FACES.map(function (x, i) { var on = i === fi; return { label: x.label, color: x.color, shape: x.shape, face: x.face, pressed: on ? 'true' : 'false', ring: on ? '#E8A0B4' : 'transparent', bg: on ? '#FFFFFF' : 'transparent', pick: function () { self.setState({ qFace: i, qWords: [] }); } }; }),
+  qHasFace: !!f, qFaceShape: f ? f.shape : '', qFaceColor: f ? f.color : 'none', qFacePath: f ? f.face : '', qFaceLabel: f ? f.label : '',
+  qWordsPrompt: !f ? '怎么描述你的心情呢？' : f.v > 0 ? '不错哦，怎么描述你的心情呢？' : f.v < 0 ? '辛苦了，怎么描述你的心情呢？' : '嗯，怎么描述你此刻的心情呢？',
+  qWords: (WORDS[String(f ? f.v : 0)]).map(function (w) { var on = st.qWords.indexOf(w) >= 0; var c = on ? SEL : OFF; return { label: w, pressed: on ? 'true' : 'false', bg: c.bg, fg: c.fg, border: c.border, pick: function () { toggle('qWords', w); } }; }),
+  qTopics: TOPICS.map(function (t) { var on = st.qTopics.indexOf(t[0]) >= 0; var c = on ? SEL : OFF; return { label: t[0], icon: t[1], pressed: on ? 'true' : 'false', bg: c.bg, fg: on ? c.fg : '#6B7085', border: c.border, pick: function () { if (t[0] !== '自定义') toggle('qTopics', t[0]); } }; }),
+  qSummary: summary,
+  qText: st.qText, qCount: st.qText.length,
+  qOnText: function (e) { self.setState({ qText: String(e.target.value).slice(0, 800) }); },
+  qFinish: function () { self.setState({ qStep: 4 }); },
+  qShowNav: step < 3, qShowBack: step > 0 && step < 3, qShowSkip: step === 1 || step === 2,
+  qNextDisabled: canNext ? 'false' : 'true', qNextBg: canNext ? '#1B2236' : '#A3A6B3',
+  qNext: function () { if (canNext) self.setState({ qStep: step + 1 }); },
+  qBack: function () { self.setState({ qStep: Math.max(0, step - 1) }); },
+  qSkip: function () { self.setState({ qStep: step + 1 }); }
+};
+}
+renderVals() {
+var M = {
+  '平静': { bg: '#E3F0E8', fg: '#2E5A44', dot: '#BFDCCB' },
+  '开心': { bg: '#FBEEDD', fg: '#8A5520', dot: '#F2CF9C' },
+  '疲惫': { bg: '#E6EEFB', fg: '#33507F', dot: '#A9C3EE' },
+  '委屈': { bg: '#FCE8E7', fg: '#9E3B39', dot: '#F3B7B5' },
+  '焦虑': { bg: '#ECEBFA', fg: '#4A4594', dot: '#C3C9F2' }
+};
+var raw = [
+  { day: '11月13日 周五', time: '23:12', mood: '委屈', text: '今天又被领导当众批评了，明明不是我的错，回家路上一直想哭，觉得自己好没用。\n方案我改了三遍，他根本没看。', marked: true, photo: true,
+    anna: '被当众批评，心里又委屈，今天真的很不容易。你写到「方案我改了三遍」，你对自己付出了什么，心里是清楚的。',
+    people: [{ who: '和 领导', did: '周会上讨论方案', a: 2, b: 4, c: 1 }, { who: '和 小雨', did: '晚饭、散步', a: 8, b: 6, c: 9 }] },
+  { day: '11月13日 周五', time: '08:10', mood: '疲惫', text: '', marked: false, photo: false, anna: '', people: [] },
+  { day: '11月12日 周四', time: '22:40', mood: '委屈', text: '最难受的不是被批评，是所有人都在看着我。', marked: true, photo: false, anna: '', people: [] },
+  { day: '11月11日 周三', time: '23:05', mood: '开心', text: '和小雨吃完饭沿河走了一圈，好久没这么放松了。', marked: false, photo: false,
+    anna: '和小雨在一起的晚上，你写得很轻快。记住这种放松的感觉。', people: [{ who: '和 小雨', did: '吃饭、沿河散步', a: 9, b: 5, c: 9 }] },
+  { day: '11月10日 周二', time: '00:20', mood: '焦虑', text: '又睡不着。明天还有周会，脑子里一直在排练要说的话。', marked: false, photo: false, anna: '', people: [] },
+  { day: '11月9日 周一', time: '21:30', mood: '疲惫', text: '我妈又打电话问我什么时候回家……', marked: true, photo: false, anna: '', people: [{ who: '和 妈妈', did: '电话', a: 4, b: 3, c: 6 }] },
+  { day: '11月7日 周六', time: '10:15', mood: '开心', text: '去游泳，游了一千米，比上次多了两百。', marked: false, photo: false, anna: '', people: [{ who: '自己待着', did: '游泳', a: 8, b: 8, c: 6 }] },
+  { day: '11月5日 周四', time: '22:50', mood: '平静', text: '今天什么都没发生，也挺好。', marked: false, photo: false, anna: '', people: [] },
+  { day: '11月4日 周三', time: '23:30', mood: '焦虑', text: '项目又延期了，不知道怎么跟团队说。', marked: false, photo: false, anna: '', people: [] },
+  { day: '11月3日 周二', time: '22:10', mood: '委屈', text: '开会的时候被打断了三次。', marked: false, photo: false, anna: '', people: [] }
+];
+var self = this;
+var sel = this.state.sel;
+var entries = raw.map(function (r, i) {
+  var m = M[r.mood];
+  var len = r.text.replace(/\s/g, '').length;
+  return {
+    day: r.day, time: r.time, mood: r.mood, bg: m.bg, fg: m.fg,
+    preview: r.text ? r.text.replace(/\n/g, ' ') : '只记了心情',
+    textColor: r.text ? '#1E2235' : '#9AA0B4',
+    words: len ? len + ' 字' : '—',
+    marked: r.marked,
+    pressed: i === sel ? 'true' : 'false',
+    rowBg: i === sel ? '#EEF1FD' : 'transparent',
+    pick: function () { self.setState({ sel: i, mode: 'edit' }); }
+  };
+});
+var s = raw[sel]; var sm = M[s.mood];
+var drafts = this.state.drafts; var edText = drafts[sel] != null ? drafts[sel] : s.text;
+var hasPrev = sel < raw.length - 1; var hasNext = sel > 0;
+var ed = {
+  listMode: this.state.mode === 'list', editMode: this.state.mode === 'edit',
+  backToList: function () { self.setState({ mode: 'list' }); },
+  selDay: s.day, selTime: s.time,
+  edText: edText, edCount: edText.replace(/\s/g, '').length,
+  edOnText: function (e) { var d = Object.assign({}, self.state.drafts); d[sel] = String(e.target.value); self.setState({ drafts: d }); },
+  edPos: '第 ' + (sel + 1) + ' 篇 / 共 ' + raw.length + ' 篇',
+  prevLabel: hasPrev ? raw[sel + 1].day.replace(/ .*/, '') + ' ' + raw[sel + 1].time : '没有了', nextLabel: hasNext ? raw[sel - 1].day.replace(/ .*/, '') + ' ' + raw[sel - 1].time : '已是最新',
+  prevDisabled: hasPrev ? 'false' : 'true', nextDisabled: hasNext ? 'false' : 'true',
+  prevColor: hasPrev ? '#1E2235' : '#A6ABBD', nextColor: hasNext ? '#1E2235' : '#A6ABBD',
+  goPrev: function () { if (hasPrev) self.setState({ sel: sel + 1 }); },
+  goNext: function () { if (hasNext) self.setState({ sel: sel - 1 }); }
+};
+var moodCounts = { '平静': 21, '开心': 30, '疲惫': 28, '委屈': 25, '焦虑': 22 };
+return Object.assign(this.quickVals(), ed, {
+  annaAsks: ['这周我写过哪些和工作有关的事？', '马克吐温最早的作品是什么？', '又委屈又生气的感觉，可以怎么形容？', '我上次去干洗店是什么时候？'],
+  entries: entries,
+  moods: Object.keys(M).map(function (k) { return { name: k, dot: M[k].dot, n: moodCounts[k] }; }),
+  people: [
+    { name: '小雨', initial: '雨', bg: '#FCE8E7', fg: '#9E3B39', n: 12 },
+    { name: '妈妈', initial: '妈', bg: '#FBEEDD', fg: '#8A5520', n: 9 },
+    { name: '领导', initial: '领', bg: '#ECEEF4', fg: '#3D4258', n: 7 }
+  ],
+  selMood: s.mood, selBg: sm.bg, selFg: sm.fg,
+  selWhen: s.day + ' · ' + s.time,
+  selText: s.text || '这一次只记了心情，没有写文字。',
+  selTextColor: s.text ? '#1E2235' : '#6B7085',
+  selPhoto: s.photo,
+  selHasAnna: !!s.anna, selAnna: s.anna,
+  selPeople: s.people, selNoPeople: s.people.length === 0,
+  markLabel: s.marked ? '已标记 · 想带进咨询室' : '标记为想带进咨询室',
+  markBg: s.marked ? '#FCE8E7' : '#FFFFFF',
+  markFg: s.marked ? '#9E3B39' : '#1E2235',
+  markBorder: s.marked ? '#F3B7B5' : '#E4E7F0',
+  markFill: s.marked ? '#E8817F' : 'none'
+});
+}
+};
+
+DC_PAGES["WebWrite"] = class extends DCLogic {
+constructor(props) {
+  super(props);
+  this.state = {
+    anna: false, share: false, marked: true,
+    title: '周会之后',
+    body: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。\n\n散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。\n\n晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。\n\n也许不是需要他的认可，是需要有人看见我做了什么。'
+  };
+}
+renderVals() {
+var self = this; var st = this.state;
+var count = st.body.replace(/\s/g, '').length;
+return {
+  title: st.title, titleOrDefault: st.title || '无标题', body: st.body, count: count, minutes: Math.max(1, Math.round(count / 300)),
+  onTitle: function (e) { self.setState({ title: String(e.target.value) }); },
+  onBody: function (e) { self.setState({ body: String(e.target.value) }); },
+  showAnna: st.anna, showResume: !st.anna,
+  toggleAnna: function () { self.setState({ anna: !self.state.anna }); },
+  annaPressed: st.anna ? 'true' : 'false', annaLabel: st.anna ? 'Anna 在这儿' : '召唤 Anna',
+  annaBg: st.anna ? '#1B2236' : '#F3F5FE', annaFg: st.anna ? '#FFFFFF' : '#4F67C2', annaBorder: st.anna ? '#1B2236' : '#B9C3F2',
+  shareOpen: st.share, shareExpanded: st.share ? 'true' : 'false',
+  toggleShare: function () { self.setState({ share: !self.state.share }); },
+  toggleMark: function () { self.setState({ marked: !self.state.marked }); },
+  markPressed: st.marked ? 'true' : 'false', markLabel: st.marked ? '已标记：想带进咨询室' : '标记为想带进咨询室',
+  markFill: st.marked ? '#E8817F' : 'none', markStroke: st.marked ? '#E8817F' : '#3D4258',
+  tbA: [
+    { label: '撤销', d: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3' },
+    { label: '重做', d: 'm15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h3' },
+    { label: '格式刷', d: 'M5 4h12v5H5ZM17 6h2v5h-8v3M11 14v6' },
+    { label: '清除格式', d: 'm7 21-4-4L14 6l6 6-8 8ZM9 11l6 6M13 21h8' }
+  ],
+  tbB: [
+    { label: '有序列表', d: 'M10 6h11M10 12h11M10 18h11M4 4v4M3 18h3l-3 3h3' },
+    { label: '无序列表', d: 'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01' },
+    { label: '待办', d: 'M4 4h16v16H4ZM8 12l3 3 5-6' },
+    { label: '引用', d: 'M4 6v12M9 8h11M9 12h11M9 16h7' },
+    { label: '对齐', d: 'M4 6h16M4 10h10M4 14h16M4 18h10' },
+    { label: '行距', d: 'M11 6h10M11 12h10M11 18h10M5 4v16M3 6l2-2 2 2M3 18l2 2 2-2' }
+  ],
+  asks: ['帮我回忆这件事之前还发生过什么', '我想换个角度看看这段话', '帮我找一个更准确的词']
+};
+}
+};
+
+DC_PAGES["WebWriteAnna"] = class extends DCLogic {
+constructor(props) {
+  super(props);
+  this.state = {
+    anna: true, share: false, marked: true,
+    title: '周会之后',
+    body: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。\n\n散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。\n\n晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。\n\n也许不是需要他的认可，是需要有人看见我做了什么。'
+  };
+}
+renderVals() {
+var self = this; var st = this.state;
+var count = st.body.replace(/\s/g, '').length;
+return {
+  title: st.title, titleOrDefault: st.title || '无标题', body: st.body, count: count, minutes: Math.max(1, Math.round(count / 300)),
+  onTitle: function (e) { self.setState({ title: String(e.target.value) }); },
+  onBody: function (e) { self.setState({ body: String(e.target.value) }); },
+  showAnna: st.anna, showResume: !st.anna, paperMax: st.anna ? '780px' : '860px',
+  toggleAnna: function () { self.setState({ anna: !self.state.anna }); },
+  annaPressed: st.anna ? 'true' : 'false', annaLabel: st.anna ? '' : '召唤 Anna', annaAria: st.anna ? 'Anna 已在旁边，点击收起' : '召唤 Anna',
+  annaPad: st.anna ? '0' : '0 14px 0 6px', annaGap: st.anna ? '0' : '8px', mainJustify: st.anna ? 'flex-end' : 'center',
+  annaBg: st.anna ? '#1B2236' : '#F3F5FE', annaFg: st.anna ? '#FFFFFF' : '#4F67C2', annaBorder: st.anna ? '#1B2236' : '#B9C3F2',
+  shareOpen: st.share, shareExpanded: st.share ? 'true' : 'false',
+  toggleShare: function () { self.setState({ share: !self.state.share }); },
+  toggleMark: function () { self.setState({ marked: !self.state.marked }); },
+  markPressed: st.marked ? 'true' : 'false', markLabel: st.marked ? '已标记：想带进咨询室' : '标记为想带进咨询室',
+  markFill: st.marked ? '#E8817F' : 'none', markStroke: st.marked ? '#E8817F' : '#3D4258',
+  tbA: [
+    { label: '撤销', d: 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3' },
+    { label: '重做', d: 'm15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h3' },
+    { label: '格式刷', d: 'M5 4h12v5H5ZM17 6h2v5h-8v3M11 14v6' },
+    { label: '清除格式', d: 'm7 21-4-4L14 6l6 6-8 8ZM9 11l6 6M13 21h8' }
+  ],
+  tbB: [
+    { label: '有序列表', d: 'M10 6h11M10 12h11M10 18h11M4 4v4M3 18h3l-3 3h3' },
+    { label: '无序列表', d: 'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01' },
+    { label: '待办', d: 'M4 4h16v16H4ZM8 12l3 3 5-6' },
+    { label: '引用', d: 'M4 6v12M9 8h11M9 12h11M9 16h7' },
+    { label: '对齐', d: 'M4 6h16M4 10h10M4 14h16M4 18h10' },
+    { label: '行距', d: 'M11 6h10M11 12h10M11 18h10M5 4v16M3 6l2-2 2 2M3 18l2 2 2-2' }
+  ],
+  asks: [{ text: '帮我回忆这件事之前还发生过什么' }, { text: '我想换个角度看看这段话' }, { text: '帮我找一个更准确的词' }]
+};
+}
+};
+
+DC_PAGES["WebHappy"] = class extends DCLogic {
+constructor(props) {
+  super(props);
+  this.state = { added: {}, skipped: {}, adding: null, cal: false, calSel: 20, score: { a: 0, b: 0, c: 0 }, plans: ['周末回一趟家，陪妈妈吃顿饭'], draft: '' };
+}
+renderVals() {
+var self = this; var st = this.state;
+var ASKS = [
+  { id: 'q1', day: 3, text: '你在 11月19日的日记中提到你去做了美容，要我帮你添加上吗？', item: { who: '自己', what: '做美容', a: 7, b: 3, c: 6, fromDiary: true } },
+  { id: 'q2', day: 3, text: '你在 11月19日的日记里提到晚上和小雨一起吃饭，要我帮你添加上吗？', item: { who: '小雨', what: '一起吃晚饭', a: 8, b: 6, c: 9, fromDiary: true } }
+];
+var DAYS = [
+  { name: '周一', date: '11/16', items: [{ who: '小雨', what: '饭后散步', a: 8, b: 6, c: 9 }] },
+  { name: '周二', date: '11/17', items: [{ who: '妈妈', what: '打电话', a: 4, b: 3, c: 6 }] },
+  { name: '周三', date: '11/18', items: [{ who: '自己', what: '去游泳', a: 8, b: 8, c: 6 }, { who: '领导', what: '一对一沟通', a: 3, b: 5, c: 2 }] },
+  { name: '周四', date: '11/19', items: [{ who: '领导', what: '周会', a: 2, b: 4, c: 1 }] },
+  { name: '周五', date: '11/20', items: [], today: true },
+  { name: '周六', date: '11/21', items: [], future: true },
+  { name: '周日', date: '11/22', items: [], future: true }
+];
+function fmt(n) { return n > 0 ? '+' + n : String(n); }
+function setScore(k, e) { var s = Object.assign({}, self.state.score); s[k] = Number(e.target.value); self.setState({ score: s }); }
+var pending = ASKS.filter(function (q) { return !st.added[q.id] && !st.skipped[q.id]; });
+var ask = pending[0];
+var count = 0;
+var days = DAYS.map(function (d, i) {
+  var items = d.items.slice();
+  ASKS.forEach(function (q) { if (st.added[q.id] && q.day === i) items.push(q.item); });
+  count += items.length;
+  var row = {
+    name: d.today ? '今天' : d.name, date: d.date, fw: d.today ? '700' : '500', op: d.future ? '0.45' : '1',
+    canAdd: !d.future && st.adding !== i, colBg: d.today ? '#F3F5FE' : 'transparent',
+    add: function () { self.setState({ adding: i, score: { a: 0, b: 0, c: 0 } }); },
+    ra: String(st.score.a), rb: String(st.score.b), rc: String(st.score.c),
+    va: fmt(st.score.a), vb: fmt(st.score.b), vc: fmt(st.score.c),
+    onA: function (e) { setScore('a', e); }, onB: function (e) { setScore('b', e); }, onC: function (e) { setScore('c', e); },
+    cancel: function () { self.setState({ adding: null }); }
+  };
+  for (var k = 0; k < 3; k++) {
+    var it = items[k];
+    row['s' + k] = !!it;
+    row['w' + k] = it ? it.who : '';
+    row['t' + k] = it ? it.what : '';
+    row['a' + k] = it ? String(it.a) : '';
+    row['b' + k] = it ? String(it.b) : '';
+    row['c' + k] = it ? String(it.c) : '';
+    row['f' + k] = it && it.fromDiary ? '来自日记' : '';
+  }
+  return row;
+});
+var MONTH = { 1: [['小雨', '看电影']], 3: [['妈妈', '视频通话']], 4: [['自己', '练瑜伽']], 6: [['同事阿杰', '一起午饭']], 7: [['小雨', '逛市集'], ['自己', '读完一本书']], 9: [['领导', '项目评审']], 10: [['自己', '去游泳']], 12: [['小雨', '在家做饭']], 13: [['老朋友们', '聚餐']], 14: [['妈妈', '回家吃饭']], 15: [['自己', '睡到自然醒']] };
+var byDate = {};
+Object.keys(MONTH).forEach(function (k) { byDate[k] = MONTH[k].map(function (p) { return { who: p[0], what: p[1], fromDiary: false }; }); });
+DAYS.forEach(function (d, i) {
+  var list = d.items.slice();
+  ASKS.forEach(function (q) { if (st.added[q.id] && q.day === i) list.push(q.item); });
+  byDate[16 + i] = list;
+});
+var WK = ['一', '二', '三', '四', '五', '六', '日'];
+var OFFSET = 6;
+var cells = []; var calTotal = 0;
+for (var n = 0; n < 42; n++) {
+  var dn = n - OFFSET + 1;
+  if (dn < 1 || dn > 30) { cells.push({ num: '', txt: '', bg: 'transparent', fg: '#1E2235', sub: '#6B7085', op: '1', pick: function () {} }); continue; }
+  var list = byDate[dn] || [];
+  calTotal += list.length;
+  var names = list.map(function (x) { return x.who; });
+  var txt = names.slice(0, 2).join('、') + (names.length > 2 ? ' 等' : '');
+  var sel = st.calSel === dn;
+  cells.push({
+    num: String(dn), txt: txt,
+    bg: sel ? '#1B2236' : (dn === 20 ? '#E6EAFB' : (list.length ? '#F6F7FB' : 'transparent')),
+    fg: sel ? '#FFFFFF' : '#1E2235', sub: sel ? '#C9CEE0' : '#6B7085',
+    op: dn > 20 ? '0.45' : '1',
+    pick: (function (x) { return function () { self.setState({ calSel: x }); }; })(dn)
+  });
+}
+var selList = byDate[st.calSel] || [];
+return {
+  cal: !!st.cal, calLabel: st.cal ? '收起月历' : '月历',
+  toggleCal: function () { self.setState({ cal: !self.state.cal }); },
+  cells: cells, calTotal: calTotal,
+  calTitle: '11月' + st.calSel + '日 · 周' + WK[(OFFSET + st.calSel - 1) % 7] + (st.calSel === 20 ? '（今天）' : ''),
+  calRows: selList.map(function (x) { return { who: x.who, what: x.what, tag: x.fromDiary ? '来自日记' : '' }; }),
+  calEmpty: selList.length === 0,
+  hasAsk: !!ask, askDone: !ask, askText: ask ? ask.text : '',
+  askYes: function () { if (ask) { var a = Object.assign({}, st.added); a[ask.id] = true; self.setState({ added: a }); } },
+  askNo: function () { if (ask) { var s = Object.assign({}, st.skipped); s[ask.id] = true; self.setState({ skipped: s }); } },
+  days: days, recCount: count,
+  adding: st.adding !== null && st.adding !== undefined,
+  addTitle: (st.adding !== null && st.adding !== undefined) ? '给' + DAYS[st.adding].name + '（' + DAYS[st.adding].date + '）添加一段相处' : '',
+  ra: String(st.score.a), rb: String(st.score.b), rc: String(st.score.c),
+  va: fmt(st.score.a), vb: fmt(st.score.b), vc: fmt(st.score.c),
+  onA: function (e) { setScore('a', e); }, onB: function (e) { setScore('b', e); }, onC: function (e) { setScore('c', e); },
+  cancelAdd: function () { self.setState({ adding: null }); },
+  sumLabel: st.summed ? '已更新 · 刚刚' : '帮我总结',
+  summarize: function () { self.setState({ summed: true }); },
+  good: [{ name: '小雨 · 吃饭、散步', meta: '见了 2 次 · 被爱 9.0', score: '8.0' }, { name: '自己去游泳', meta: '周三 · 有成长 8', score: '7.3' }],
+  drain: [{ name: '领导 · 周会和一对一', meta: '2 次 · 被爱 1.5', score: '2.8' }, { name: '和妈妈打电话', meta: '周二 · 有成长 3', score: '4.3' }],
+  plans: st.plans.map(function (t) { return { text: t }; }), draft: st.draft,
+  onDraft: function (e) { self.setState({ draft: String(e.target.value) }); },
+  addPlan: function () { var t = self.state.draft.trim(); if (t) self.setState({ plans: self.state.plans.concat([t]), draft: '' }); }
+};
+}
+};
+
+(function () {
+  var NAMES = [["Web", "全部日记"], ["WebWrite", "写长日记"], ["WebWriteAnna", "召唤 Anna"], ["WebHappy", "日日变更好"]];
+  var instances = {};
+  var current = null;
+  var mount = document.getElementById('app');
+
+  function lookup(path, scope, vals) {
+    var parts = path.split('.');
+    var head = parts[0];
+    var v = (scope && Object.prototype.hasOwnProperty.call(scope, head)) ? scope[head] : (vals ? vals[head] : undefined);
+    for (var i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  function single(str) { var m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return m ? m[1] : null; }
+  function literal(p) { if (p === 'true') return true; if (p === 'false') return false; return undefined; }
+  function resolve(p, scope, vals) { var l = literal(p); return l !== undefined ? l : lookup(p, scope, vals); }
+  function fill(str, scope, vals) {
+    return str.replace(HOLE, function (_, p) { var v = resolve(p, scope, vals); return v == null ? '' : String(v); });
+  }
+
+  function renderChildren(src, parent, scope, vals) {
+    for (var c = src.firstChild; c; c = c.nextSibling) renderNode(c, parent, scope, vals);
+  }
+
+  function renderNode(node, parent, scope, vals) {
+    if (node.nodeType === 3) { parent.appendChild(document.createTextNode(fill(node.nodeValue, scope, vals))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var list = resolve(single(node.getAttribute('list')) || '', scope, vals) || [];
+      var as = node.getAttribute('as') || 'item';
+      for (var i = 0; i < list.length; i++) {
+        var s = Object.assign({}, scope); s[as] = list[i];
+        renderChildren(node, parent, s, vals);
+      }
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (resolve(single(node.getAttribute('value')) || '', scope, vals)) renderChildren(node, parent, scope, vals);
+      return;
+    }
+    var el = node.cloneNode(false);
+    var setValue = null;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var attr = node.attributes[a];
+      var name = attr.name;
+      if (name.indexOf('hint-') === 0) { el.removeAttribute(name); continue; }
+      if (/^on[a-z]+$/.test(name)) {
+        el.removeAttribute(name);
+        var fp = single(attr.value);
+        var fn = fp ? resolve(fp, scope, vals) : null;
+        if (typeof fn === 'function') {
+          var ev = name.slice(2);
+          if (ev === 'change' && /^(input|textarea)$/.test(tag)) ev = 'input';
+          el.addEventListener(ev, fn);
+        }
+        continue;
+      }
+      if (attr.value.indexOf('{{') !== -1) {
+        var v = fill(attr.value, scope, vals);
+        if (name === 'value' && /^(input|textarea)$/.test(tag)) { setValue = v; el.removeAttribute('value'); continue; }
+        el.setAttribute(name, v);
+      } else if (name === 'value' && tag === 'textarea') {
+        setValue = attr.value; el.removeAttribute('value');
+      }
+    }
+    if (tag === 'template') { parent.appendChild(el); return; }
+    renderChildren(node, el, scope, vals);
+    if (setValue !== null) el.value = setValue;
+    parent.appendChild(el);
+  }
+
+  function pathOf(el, root) {
+    var path = [];
+    while (el && el !== root) { var p = el.parentNode; if (!p) return null; path.unshift(Array.prototype.indexOf.call(p.childNodes, el)); el = p; }
+    return el === root ? path : null;
+  }
+  function byPath(root, path) {
+    var el = root;
+    for (var i = 0; i < path.length; i++) { if (!el || !el.childNodes[path[i]]) return null; el = el.childNodes[path[i]]; }
+    return el;
+  }
+
+  window.dcRender = function () {
+    if (!current) return;
+    var inst = instances[current];
+    var vals = inst.renderVals ? inst.renderVals() : {};
+    var active = document.activeElement, path = null, sel = null;
+    if (active && mount.contains(active)) {
+      path = pathOf(active, mount);
+      try { sel = [active.selectionStart, active.selectionEnd]; } catch (e) { sel = null; }
+    }
+    var scrollY = window.scrollY;
+    var frag = document.createDocumentFragment();
+    renderChildren(document.getElementById('tpl-' + current).content, frag, {}, vals);
+    mount.replaceChildren(frag);
+    if (path) {
+      var again = byPath(mount, path);
+      if (again && again.focus) {
+        again.focus({ preventScroll: true });
+        if (sel && sel[0] != null) { try { again.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
+      }
+    }
+    window.scrollTo(0, scrollY);
+    document.querySelectorAll('#switcher button').forEach(function (b) {
+      b.setAttribute('aria-current', b.dataset.page === current ? 'page' : 'false');
+    });
+  };
+
+  function show(name) {
+    if (!DC_PAGES[name]) name = NAMES[0][0];
+    if (!instances[name]) instances[name] = new DC_PAGES[name]({});
+    current = name;
+    document.title = '芝麻开花 · ' + NAMES.filter(function (n) { return n[0] === name; })[0][1];
+    dcRender();
+    window.scrollTo(0, 0);
+  }
+
+  mount.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var m = /^([A-Za-z0-9_]+)\.dc\.html$/.exec(href || '');
+    if (m) { e.preventDefault(); location.hash = m[1]; }
+    else if (href === '#') { e.preventDefault(); }
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+
+  var sw = document.getElementById('switcher');
+  NAMES.forEach(function (n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.page = n[0]; b.textContent = n[1];
+    b.addEventListener('click', function () { location.hash = n[0]; });
+    sw.appendChild(b);
+  });
+
+  show(location.hash.slice(1) || NAMES[0][0]);
+})();
+
+</script>
+</body>
+</html>
