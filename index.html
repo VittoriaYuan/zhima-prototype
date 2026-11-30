@@ -28,11 +28,14 @@ body{background:var(--jd-bk04);color:var(--jd-bk01);overflow:hidden}
 .page-body{flex:1;min-height:0;display:flex;align-items:stretch;overflow:hidden}
 .page-center{flex:1;min-width:0;height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:20px 20px 24px 4px;display:flex;flex-direction:column;gap:16px}
 .page-topbar{flex-shrink:0;height:64px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:12px;background:transparent}
-.anna-panel{flex:0 0 360px;max-width:400px;min-width:280px;height:100%;box-sizing:border-box;padding:16px 16px 16px 0;display:flex;flex-direction:column}
+.anna-panel{flex:0 0 360px;max-width:400px;min-width:280px;height:100%;box-sizing:border-box;padding:20px 16px 16px 0;display:flex;flex-direction:column}
 .anna-panel>section{flex:1;min-height:0!important;height:auto!important;max-height:100%;overflow:hidden}
 .happy-side{flex:0 0 340px;max-width:380px;min-width:280px;height:100%;box-sizing:border-box;padding:20px 20px 24px 0;display:flex;flex-direction:column;min-height:0}
-.happy-side>aside{flex:1;min-height:0;display:flex;flex-direction:column}
-.happy-side>aside>section{flex:1;min-height:0;overflow:hidden}
+.happy-side>.happy-stack{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(23,29,51,0.12)}
+.happy-side>.happy-stack>.happy-suggest,
+.happy-side>.happy-stack>.happy-anna{min-height:0;display:flex;flex-direction:column}
+.happy-side>.happy-stack>.happy-suggest>section,
+.happy-side>.happy-stack>.happy-anna>section{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 a{color:var(--jd-bl02)}a:hover{color:var(--jd-bl01)}
 #lw-body::placeholder{color:var(--jd-bk03-70);opacity:1}
 .lw-editor{flex-grow:1;min-height:600px;outline:none;background:transparent;font-family:inherit;font-size:17px;line-height:2.1;color:#3D4258;padding:0;white-space:pre-wrap;word-break:break-word}
@@ -87,10 +90,12 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .anna-summon .anna-unread-dot{position:absolute;top:-1px;right:-1px;width:8px;height:8px;border-radius:50%;background:var(--jd-re01);border:1.5px solid var(--jd-db01);box-sizing:border-box;pointer-events:none}
 .anna-summon .anna-unread-dot[hidden]{display:none!important}
 
-#dbg{position:fixed;right:20px;bottom:20px;z-index:60;font-family:'PingFang SC','Noto Sans SC',sans-serif}
-#dbg-toggle{width:52px;height:52px;border-radius:50%;border:none;background:var(--jd-pk01);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.5px;cursor:pointer;box-shadow:0 10px 24px rgba(229,144,151,.45)}
+#dbg{position:fixed;right:20px;bottom:20px;z-index:60;font-family:'PingFang SC','Noto Sans SC',sans-serif;touch-action:none}
+#dbg-toggle{width:52px;height:52px;border-radius:50%;border:none;background:var(--jd-pk01);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.5px;cursor:grab;box-shadow:0 10px 24px rgba(229,144,151,.45);user-select:none;-webkit-user-select:none}
 #dbg-toggle:hover{filter:brightness(1.05)}
+#dbg-toggle:active,#dbg.dragging #dbg-toggle{cursor:grabbing}
 #dbg-panel{display:none;position:absolute;right:0;bottom:60px;width:240px;padding:12px;border-radius:14px;background:rgba(23,29,51,.96);color:var(--jd-bk05);box-shadow:0 12px 32px rgba(23,29,51,.35)}
+#dbg.panel-below #dbg-panel{bottom:auto;top:60px}
 #dbg.open #dbg-panel{display:flex;flex-direction:column;gap:8px}
 #dbg-panel strong{font-size:13px;font-weight:700}
 #dbg-panel p{margin:0;font-size:11px;line-height:1.5;color:#A8B0C4}
@@ -111,9 +116,9 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 #side-menu-toggle:hover{background:#fff;filter:brightness(1.02)}
 #side-menu-toggle[hidden]{display:none!important}
 #side-menu-toggle:focus-visible{outline:2px solid var(--jd-bl01);outline-offset:2px}
-.side-nav{flex:0 0 280px;max-width:280px;height:100%;box-sizing:border-box;padding:16px 16px 20px;display:flex;flex-direction:column;gap:6px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:max-width .22s ease,padding .22s ease,flex-basis .22s ease;background:transparent}
+.side-nav{flex:0 0 280px;max-width:280px;height:100%;box-sizing:border-box;padding:20px 16px 20px;display:flex;flex-direction:column;gap:6px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:max-width .22s ease,padding .22s ease,flex-basis .22s ease;background:transparent}
 .side-nav .side-nav-label{white-space:nowrap;overflow:hidden;text-overflow:clip}
-body.side-nav-collapsed .side-nav{flex:0 0 72px!important;max-width:72px!important;min-width:72px!important;width:72px!important;padding:16px 0 20px!important;align-items:center}
+body.side-nav-collapsed .side-nav{flex:0 0 72px!important;max-width:72px!important;min-width:72px!important;width:72px!important;padding:20px 0 20px!important;align-items:center}
 body.side-nav-collapsed .side-nav>a,
 body.side-nav-collapsed .side-nav>.side-nav-item{justify-content:center!important;align-items:center!important;padding:0!important;gap:0!important;width:40px!important;height:40px!important;min-height:40px!important;margin-left:auto;margin-right:auto;box-sizing:border-box}
 body.side-nav-collapsed .side-nav>a.side-nav-write,
@@ -127,8 +132,8 @@ body.side-nav-expanding .side-nav .side-nav-extra{display:none!important}
 body.side-nav-collapsed .side-nav>.side-nav-divider{width:24px;margin:8px auto}
 .side-nav-spacer{flex-grow:1;min-height:16px;width:100%}
 body.side-nav-collapsed .side-nav-spacer{display:block!important;flex:1 1 auto;min-height:12px;width:100%}
-body.side-nav-collapsed .side-nav>a.side-nav-trash{margin-top:0!important;margin-bottom:0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;align-self:center}
-body.side-nav-collapsed .side-nav>a.side-nav-trash .side-nav-trash-row{display:flex!important;align-items:center;justify-content:center;width:auto;padding:0;gap:0;margin:0}
+body.side-nav-collapsed .side-nav>a.side-nav-trash{margin-top:0!important;margin-bottom:0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;align-self:center;gap:0!important;padding:0!important}
+body.side-nav-collapsed .side-nav>a.side-nav-trash .side-nav-trash-copy{display:none!important}
 .side-nav-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}
 .side-nav-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 10px;border-radius:12px;background:rgba(255,255,255,.9);text-decoration:none;color:var(--jd-bk01);box-sizing:border-box;min-height:76px;overflow:hidden}
 .side-nav-card:hover{background:#fff}
@@ -184,21 +189,29 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
       <span class="side-nav-label side-nav-card-desc">记录·洞察·练习</span></a>
     <a href="WebScript.dc.html" class="side-nav-card" data-nav="WebScript" title="人生脚本">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg>
-      <span class="side-nav-label side-nav-card-title">人生脚本</span></a>
+      <span class="side-nav-label side-nav-card-title">人生脚本</span>
+      <span class="side-nav-label side-nav-card-desc">展开你的人生故事</span></a>
   </div>
   <div class="side-nav-spacer" aria-hidden="true"></div>
   <div class="side-nav-extra side-nav-divider" style="height: 1px; background: var(--jd-bk00-08); margin: 4px 4px 10px;"></div>
-  <div class="side-nav-extra" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 4px 4px;">
-    <div style="display: flex; flex-direction: column; gap: 2px;">
-      <span style="font-size: 12px; color: var(--jd-bk02);">本月写下</span><span style="font-size: 20px; font-weight: 700;">{{monthCountLabel}}</span></div>
-    <div style="display: flex; flex-direction: column; gap: 2px;">
-      <span style="font-size: 12px; color: var(--jd-bk02);">累计</span><span style="font-size: 20px; font-weight: 700;">{{totalCountLabel}}</span></div>
+  <div class="side-nav-extra" style="display: flex; align-items: center; padding: 0 4px 4px;">
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;">
+      <span style="font-size: 12px; color: var(--jd-bk02); line-height: 1.3;">本月写下</span>
+      <span style="font-size: 20px; font-weight: 700; line-height: 1.2;">{{monthCountLabel}}</span>
+    </div>
+    <span aria-hidden="true" style="flex: 0 0 auto; width: 1px; height: 28px; background: var(--jd-bk00-08); margin: 0 4px;"></span>
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;">
+      <span style="font-size: 12px; color: var(--jd-bk02); line-height: 1.3;">累计</span>
+      <span style="font-size: 20px; font-weight: 700; line-height: 1.2;">{{totalCountLabel}}</span>
+    </div>
   </div>
   <div class="side-nav-extra side-nav-divider" style="height: 1px; background: var(--jd-bk00-08); margin: 8px 4px;"></div>
-  <a href="Web.dc.html" class="js-trash-list side-nav-trash" title="最近删除" style="text-decoration: none; color: var(--jd-bk01); min-height: 40px; padding: 8px 12px; border-radius: 10px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; font-size: 14px; flex-shrink: 0; box-sizing: border-box; margin-top: 0;">
-    <span class="side-nav-trash-row" style="display: flex; align-items: center; gap: 12px; width: 100%;">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg><span class="side-nav-label">最近删除</span></span>
-    <span class="side-nav-label" style="font-size: 11px; color: var(--jd-bk02); line-height: 1.3; padding-left: 30px;">已删除日记仅保留7天</span></a>
+  <a href="Web.dc.html" class="js-trash-list side-nav-trash" title="最近删除" style="text-decoration: none; color: var(--jd-bk01); min-height: 40px; padding: 8px 12px; border-radius: 10px; display: flex; flex-direction: row; align-items: center; gap: 12px; font-size: 14px; flex-shrink: 0; box-sizing: border-box; margin-top: 0;">
+    <svg class="side-nav-trash-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg>
+    <span class="side-nav-trash-copy side-nav-label" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-width: 0;">
+      <span style="line-height: 1.3;">最近删除</span>
+      <span style="font-size: 11px; color: var(--jd-bk02); line-height: 1.3;">已删除日记仅保留7天</span>
+    </span></a>
 </nav>
 </template>
 <template id="tpl-PageTopbar">
@@ -568,18 +581,8 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
 
           <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px;">
             <label for="anna-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
-            <textarea id="anna-ask" rows="2" value="{{annaDraft}}" onChange="{{onAnnaDraft}}" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
+            <textarea id="anna-ask" rows="2" value="{{annaDraft}}" onChange="{{onAnnaDraft}}" onKeyDown="{{onAnnaKeyDown}}" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
             <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-              <button type="button" onClick="{{quoteDiary}}" style="font-family: inherit; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
-              <sc-if value="{{annaHasAttach}}" hint-placeholder-val="{{ false }}">
-                <span style="max-width: 160px; height: 28px; padding: 0 8px 0 10px; border-radius: 999px; background: #EEF3FC; color: #4A6FBF; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
-                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{annaAttachName}}</span>
-                  <button type="button" onClick="{{clearAnnaAttach}}" aria-label="移除引用" style="width: 18px; height: 18px; border: none; border-radius: 50%; background: transparent; color: #4A6FBF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
-                  </button>
-                </span>
-              </sc-if>
               <span style="flex-grow: 1;"></span>
               <button type="button" onClick="{{sendAnna}}" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: {{annaSendBg}}; color: {{annaSendFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
@@ -673,7 +676,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   </div>
 
   <div class="page-body">
-    <div class="page-center" style="padding: 16px 20px 24px; position: relative;">
+    <div class="page-center" style="padding: 20px 20px 24px; position: relative;">
       <main style="width: 100%; display: flex; justify-content: center; position: relative;">
         <article aria-label="长日记" style="width: 100%; max-width: 860px; min-height: 900px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 20px; padding: 64px 96px 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(111,134,217,0.10);">
           <span style="font-size: 13px; color: #8A90A4;">{{createdLabel}}</span>
@@ -726,18 +729,8 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
           </sc-if>
           <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px;">
             <label for="lw-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
-            <textarea id="lw-ask" rows="2" value="{{annaDraft}}" onChange="{{onAnnaDraft}}" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
+            <textarea id="lw-ask" rows="2" value="{{annaDraft}}" onChange="{{onAnnaDraft}}" onKeyDown="{{onAnnaKeyDown}}" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
             <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-              <button type="button" onClick="{{quoteDiary}}" style="font-family: inherit; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
-              <sc-if value="{{annaHasAttach}}" hint-placeholder-val="{{ false }}">
-                <span style="max-width: 160px; height: 28px; padding: 0 8px 0 10px; border-radius: 999px; background: #EEF3FC; color: #4A6FBF; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
-                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{annaAttachName}}</span>
-                  <button type="button" onClick="{{clearAnnaAttach}}" aria-label="移除引用" style="width: 18px; height: 18px; border: none; border-radius: 50%; background: transparent; color: #4A6FBF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
-                  </button>
-                </span>
-              </sc-if>
               <span style="flex-grow: 1;"></span>
               <button type="button" onClick="{{sendAnna}}" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: {{annaSendBg}}; color: {{annaSendFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
@@ -817,7 +810,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
     <button type="button" style="font-family: inherit; height: 36px; padding: 0 8px; border-radius: 8px; border: none; background: transparent; color: #3D4258; font-size: 14px; display: flex; align-items: center; gap: 6px;">插入<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="#8A90A4"></path></svg></button>
   </div>
 
-  <div style="flex-grow: 1; display: flex; gap: 8px; padding: 16px 20px 24px; box-sizing: border-box; align-items: stretch; position: relative;">
+  <div style="flex-grow: 1; display: flex; gap: 8px; padding: 20px 20px 24px; box-sizing: border-box; align-items: stretch; position: relative;">
     <main style="flex: 999 1 600px; min-width: 0; display: flex; justify-content: {{mainJustify}}; position: relative;">
       <article aria-label="长日记" style="width: 100%; max-width: {{paperMax}}; min-height: 900px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 20px; padding: 64px 96px 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(111,134,217,0.10);">
         <span style="font-size: 13px; color: #8A90A4;">{{createdLabel}}</span>
@@ -865,8 +858,6 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
             <label for="lw-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
             <textarea id="lw-ask" rows="2" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
             <div style="display: flex; align-items: center; gap: 4px;">
-              <button type="button" style="font-family: inherit; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
               <span style="flex-grow: 1;"></span>
               <button type="button" aria-label="发送" style="width: 38px; height: 38px; border-radius: 50%; border: none; background: #E4E6EE; color: #808080; display: flex; align-items: center; justify-content: center;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
@@ -1043,74 +1034,102 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
     </div>
 
     <div class="happy-side">
-      <aside aria-label="给下周的建议">
-        <section style="box-sizing: border-box; background: #171D33; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; height: 100%;">
-          <div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px;">
-            <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #EDB4C0, #A8C0EB); color: #171D33; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
-            <h2 style="margin: 0; font-size: 16px; font-weight: 700;">给下周的几个建议</h2>
-          </div>
-          <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; -webkit-overflow-scrolling: touch;">
-            <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">和小雨在一起的时候，你的三项分数都很高。下周也许可以给这样的时间多留一点位置。</p>
-            <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">工作上的会议让你很消耗。遇到类似的场合之前，可以想想怎么提前照顾一下自己。</p>
-            <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">一个人去运动的那天，你觉得自己在成长。这样的时刻，也值得再有。</p>
-          </div>
-          <div style="flex-shrink: 0; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-            <h3 style="margin: 0; font-size: 14px; font-weight: 700;">我的下周计划</h3>
-            <sc-for list="{{plans}}" as="p" hint-placeholder-count="1">
-              <div style="font-size: 14px; line-height: 1.6; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 10px 8px 12px; display: flex; align-items: flex-start; gap: 8px;">
-                <span style="flex: 1; min-width: 0;">{{p.text}}</span>
-                <button type="button" onClick="{{p.remove}}" aria-label="删除这项计划" style="flex-shrink: 0; width: 28px; height: 28px; margin: -2px -2px 0 0; border: none; border-radius: 8px; background: transparent; color: rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg>
-                </button>
+      <div class="happy-stack">
+        <aside class="happy-suggest" aria-label="给下周的建议" style="flex: {{suggestFlex}};">
+          <section style="box-sizing: border-box; background: #171D33; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="flex-shrink: 0; display: flex; align-items: center; gap: 10px;">
+              <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #EDB4C0;">给下周的几个建议</h2>
+            </div>
+            <sc-if value="{{showSuggestBody}}" hint-placeholder-val="{{ true }}">
+              <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; -webkit-overflow-scrolling: touch;">
+                <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">和小雨在一起的时候，你的三项分数都很高。下周也许可以给这样的时间多留一点位置。</p>
+                <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">工作上的会议让你很消耗。遇到类似的场合之前，可以想想怎么提前照顾一下自己。</p>
+                <p style="margin: 0; font-size: 14px; line-height: 1.9; color: #DDE1EE;">一个人去运动的那天，你觉得自己在成长。这样的时刻，也值得再有。</p>
               </div>
-            </sc-for>
-            <div style="display: flex; gap: 8px; align-items: center;">
-              <label for="plan-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">添加下周计划</label>
-              <input id="plan-input" type="text" value="{{draft}}" onChange="{{onDraft}}" placeholder="写下你想给下周的一件事" style="flex-grow: 1; min-width: 0; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); padding: 0 12px; font-family: inherit; font-size: 14px; color: #FFFFFF;">
-              <button type="button" onClick="{{addPlan}}" aria-label="添加计划" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; border: none; background: #FFFFFF; color: #171D33; display: flex; align-items: center; justify-content: center;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
-            </div>
-          </div>
-        </section>
-      </aside>
-    </div>
+              <div style="flex-shrink: 0; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <h3 style="margin: 0; font-size: 14px; font-weight: 700; background: linear-gradient(90deg, #EDB4C0, #A8C0EB); -webkit-background-clip: text; background-clip: text; color: transparent;">下周幸福清单</h3>
+                <sc-for list="{{plans}}" as="p" hint-placeholder-count="1">
+                  <div style="font-size: 14px; line-height: 1.6; background: rgba(237,180,192,0.18); border-radius: 10px; padding: 8px 10px 8px 12px; display: flex; align-items: flex-start; gap: 8px;">
+                    <span aria-hidden="true" style="flex-shrink: 0; min-width: 1.1em; color: var(--jd-pk01); font-weight: 700; font-variant-numeric: tabular-nums;">{{p.n}}</span>
+                    <span style="flex: 1; min-width: 0;">{{p.text}}</span>
+                    <button type="button" onClick="{{p.remove}}" aria-label="删除这项计划" style="flex-shrink: 0; width: 28px; height: 28px; margin: -2px -2px 0 0; border: none; border-radius: 8px; background: transparent; color: rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg>
+                    </button>
+                  </div>
+                </sc-for>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <label for="plan-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">添加下周计划</label>
+                  <input id="plan-input" type="text" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onPlanKeyDown}}" placeholder="写下你想给下周的一件事，回车添加" style="flex-grow: 1; min-width: 0; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); padding: 0 12px; font-family: inherit; font-size: 14px; color: #FFFFFF;">
+                </div>
+              </div>
+            </sc-if>
+          </section>
+        </aside>
 
-    <sc-if value="{{showAnna}}" hint-placeholder-val="{{ true }}">
-      <aside class="anna-panel" aria-label="Anna 写作伙伴">
-        <section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #EDB4C0, #A8C0EB); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-left: 6px;">A</span>
-            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
-            <span style="font-size: 12px; color: #808080; flex-grow: 1;">写作伙伴</span>
-            <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
-          </div>
-          <div style="flex-grow: 1;"></div>
-          <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 6px;">
-            <p style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.35; background: linear-gradient(90deg, #E07A9A, #6F86D9); -webkit-background-clip: text; background-clip: text; color: transparent;">问我</p>
-            <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #808080;"><br></p>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 2px;">
-            <sc-for list="{{annaAsks}}" as="q" hint-placeholder-count="4">
-              <button type="button" style="font-family: inherit; text-align: left; min-height: 44px; padding: 8px 10px; border: none; border-radius: 12px; background: transparent; color: #191919; font-size: 14px; line-height: 1.5; display: flex; align-items: center; gap: 12px; cursor: pointer;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 6v4a4 4 0 0 0 4 4h12M16 10l4 4-4 4"></path></svg><span>{{q}}</span></button>
-            </sc-for>
-          </div>
-          <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px;">
-            <label for="happy-anna-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
-            <textarea id="happy-anna-ask" rows="2" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
-            <div style="display: flex; align-items: center; gap: 4px;">
-              <button type="button" style="font-family: inherit; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
-              <span style="flex-grow: 1;"></span>
-              <button type="button" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #E4E6EE; color: #808080; display: flex; align-items: center; justify-content: center;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
-            </div>
-          </div>
-          <p style="margin: 0; text-align: center; font-size: 11px; color: #808080;">Anna 只读你写过的内容 · 回答可能不准确</p>
-        </section>
-      </aside>
-    </sc-if>
+        <aside class="happy-anna" aria-label="Anna 写作伙伴" style="flex: {{chatFlex}};">
+          <section style="box-sizing: border-box; background: #FFFFFF; padding: {{annaPad}}; display: flex; flex-direction: column; gap: {{annaGap}};">
+            <sc-if value="{{chatExpanded}}" hint-placeholder-val="{{ false }}">
+              <div style="flex-shrink: 0; display: flex; align-items: center; gap: 6px;">
+                <span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #EDB4C0, #A8C0EB); color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-left: 6px;">A</span>
+                <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+                <span style="font-size: 12px; color: #808080; flex-grow: 1;">写作伙伴</span>
+                <button type="button" onClick="{{toggleChatExpand}}" aria-expanded="true" aria-label="收起对话" title="收起对话" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F6F7FB; color: #3D4258; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              </div>
+              <sc-if value="{{hasAnnaChat}}" hint-placeholder-val="{{ false }}">
+                <div style="flex: 1; min-height: 80px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 6px;">
+                  <sc-for list="{{annaMessages}}" as="m" hint-placeholder-count="2">
+                    <div style="display: flex; gap: 8px; align-items: flex-start; {{m.rowStyle}}">
+                      <sc-if value="{{m.isAnna}}" hint-placeholder-val="{{ true }}">
+                        <span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #EDB4C0, #A8C0EB); color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
+                      </sc-if>
+                      <div style="max-width: 88%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 10px 12px; font-size: 14px; line-height: 1.65;">{{m.text}}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{showAnnaPrompts}}" hint-placeholder-val="{{ true }}">
+                <div style="flex-grow: 1;"></div>
+                <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 6px;">
+                  <p style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.35; background: linear-gradient(90deg, #E07A9A, #6F86D9); -webkit-background-clip: text; background-clip: text; color: transparent;">问我</p>
+                  <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #808080;"><br></p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <sc-for list="{{annaAsks}}" as="q" hint-placeholder-count="4">
+                    <button type="button" onClick="{{q.pick}}" style="font-family: inherit; text-align: left; min-height: 44px; padding: 8px 10px; border: none; border-radius: 12px; background: transparent; color: #191919; font-size: 14px; line-height: 1.5; display: flex; align-items: center; gap: 12px; cursor: pointer;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M4 6v4a4 4 0 0 0 4 4h12M16 10l4 4-4 4"></path></svg><span>{{q.label}}</span></button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </sc-if>
+            <sc-if value="{{showChatExpandBtn}}" hint-placeholder-val="{{ true }}">
+              <div style="flex-shrink: 0; display: flex; align-items: center; gap: 8px;">
+                <div style="flex: 1; min-width: 0; border: 1px solid #DADDE8; border-radius: 999px; padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; box-sizing: border-box;">
+                  <label for="happy-anna-ask-mini" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
+                  <textarea id="happy-anna-ask-mini" rows="1" value="{{annaDraft}}" onChange="{{onAnnaDraft}}" onKeyDown="{{onAnnaKeyDown}}" placeholder="问问 Anna" style="flex: 1; min-width: 0; border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.5; color: #191919; padding: 0; min-height: 22px;"></textarea>
+                  <button type="button" onClick="{{sendAnna}}" aria-label="发送" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: none; background: {{annaSendBg}}; color: {{annaSendFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+                </div>
+                <button type="button" onClick="{{toggleChatExpand}}" aria-expanded="false" aria-label="向上展开对话" title="向上展开对话" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #E4E7F0; background: #FFFFFF; color: #3D4258; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button>
+              </div>
+            </sc-if>
+            <sc-if value="{{chatExpanded}}" hint-placeholder-val="{{ false }}">
+              <div style="flex-shrink: 0; border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF;">
+                <label for="happy-anna-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
+                <textarea id="happy-anna-ask" rows="2" value="{{annaDraft}}" onChange="{{onAnnaDraft}}" onKeyDown="{{onAnnaKeyDown}}" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
+                <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                  <span style="flex-grow: 1;"></span>
+                  <button type="button" onClick="{{sendAnna}}" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: {{annaSendBg}}; color: {{annaSendFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+                </div>
+              </div>
+              <p style="margin: 0; text-align: center; font-size: 11px; color: #808080;">Anna 只读你写过的内容 · 回答可能不准确</p>
+            </sc-if>
+          </section>
+        </aside>
+      </div>
+    </div>
   </div>
 </div>
 </template>
@@ -1120,48 +1139,28 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   <div data-page-topbar></div>
   <div class="page-body">
     <div data-side-nav-slot></div>
-    <div class="page-center" style="overflow: hidden; padding: 12px 20px 20px 4px;">
+    <div class="page-center" style="overflow: hidden; padding: 20px 20px 24px 4px;">
       <section aria-label="人生脚本对话" style="flex: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 24px; box-shadow: 0 10px 30px rgba(111,134,217,0.10); display: flex; flex-direction: column; overflow: hidden;">
         <header style="flex-shrink: 0; padding: 18px 22px; border-bottom: 1px solid #F1F2F7; display: flex; align-items: center; gap: 12px;">
-          <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #EDB4C0, #A8C0EB); color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
           <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1;">
             <h1 style="margin: 0; font-size: 18px; font-weight: 700;">人生脚本</h1>
-            <p style="margin: 0; font-size: 13px; color: #808080;">和 Anna 一起梳理你的人生脚本</p>
+            <p style="margin: 0; font-size: 13px; color: #808080;">一起展开你的人生故事</p>
           </div>
         </header>
 
         <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 22px; display: flex; flex-direction: column; gap: 16px; background: linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 40%);">
           <sc-for list="{{messages}}" as="m" hint-placeholder-count="3">
             <div style="display: flex; gap: 10px; align-items: flex-start; {{m.rowStyle}}">
-              <sc-if value="{{m.isAnna}}" hint-placeholder-val="{{ true }}">
-                <span aria-hidden="true" style="flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #EDB4C0, #A8C0EB); color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">A</span>
-              </sc-if>
               <div style="max-width: 78%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 12px 14px; font-size: 15px; line-height: 1.7;">{{m.text}}</div>
             </div>
-          </sc-for>
-        </div>
-
-        <div style="flex-shrink: 0; padding: 0 22px 12px; display: flex; flex-wrap: wrap; gap: 8px;">
-          <sc-for list="{{prompts}}" as="p" hint-placeholder-count="4">
-            <button type="button" onClick="{{p.pick}}" style="font-family: inherit; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #E4E7F0; background: #FFFFFF; color: #3D4258; font-size: 13px; cursor: pointer;">{{p.label}}</button>
           </sc-for>
         </div>
 
         <div style="flex-shrink: 0; padding: 12px 22px 18px;">
           <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF;">
             <label for="script-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">和 Anna 聊聊人生脚本</label>
-            <textarea id="script-ask" rows="2" value="{{draft}}" onChange="{{onDraft}}" placeholder="和 Anna 聊聊你的人生脚本…" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
+            <textarea id="script-ask" rows="2" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKeyDown}}" placeholder="和 Anna 聊聊你的人生脚本…" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
             <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-              <button type="button" onClick="{{quoteDiary}}" style="font-family: inherit; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #E4E7F0; background: #F6F7FB; color: #3D4258; font-size: 12px; display: flex; align-items: center; gap: 4px; cursor: pointer;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11l5 5v9H4Z"></path><path d="M15 5v5h5"></path></svg>引用日记</button>
-              <sc-if value="{{annaHasAttach}}" hint-placeholder-val="{{ false }}">
-                <span style="max-width: 160px; height: 28px; padding: 0 8px 0 10px; border-radius: 999px; background: #EEF3FC; color: #4A6FBF; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
-                  <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{annaAttachName}}</span>
-                  <button type="button" onClick="{{clearAnnaAttach}}" aria-label="移除引用" style="width: 18px; height: 18px; border: none; border-radius: 50%; background: transparent; color: #4A6FBF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
-                  </button>
-                </span>
-              </sc-if>
               <span style="flex-grow: 1;"></span>
               <button type="button" onClick="{{send}}" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: {{sendBg}}; color: {{sendFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
@@ -2546,38 +2545,21 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfWeb, [
 function mockAnnaReply(q) {
   return '关于「' + q + '」，我结合你写过的内容想了想：那些反复出现的情绪和场景，往往指向同一件事。你可以再补一点细节，我们一起看清楚。';
 }
-function pickWordDocument(onPick) {
-  var input = document.createElement('input');
-  input.type = 'file';
-  input.accept = '.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-  input.onchange = function () {
-    var file = input.files && input.files[0];
-    if (!file) return;
-    var name = file.name || '文档.docx';
-    var ok = /\.docx?$/i.test(name) || /msword|wordprocessingml/.test(file.type || '');
-    if (!ok) {
-      window.alert('请选择 Word 文档（.doc 或 .docx）。');
-      return;
-    }
-    onPick({ name: name, file: file });
-  };
-  input.click();
-}
 function annaPanelVals(self, prompts) {
   var st = self.state;
   function send(text) {
     text = String(text || '').trim();
-    var attach = self.state.annaAttach || '';
-    if (!text && !attach) return;
-    if (attach) text = text ? (text + '\n【已引用：' + attach + '】') : ('【已引用：' + attach + '】');
+    if (!text) return;
     var next = (self.state.annaChat || []).concat([
       { role: 'user', text: text },
       { role: 'anna', text: mockAnnaReply(text) }
     ]);
-    self.setState({ annaChat: next, annaDraft: '', annaAttach: '' });
+    var patch = { annaChat: next, annaDraft: '' };
+    if (Object.prototype.hasOwnProperty.call(self.state, 'chatExpanded')) patch.chatExpanded = true;
+    self.setState(patch);
   }
   var chat = st.annaChat || [];
-  var canSend = String(st.annaDraft || '').trim().length > 0 || !!st.annaAttach;
+  var canSend = String(st.annaDraft || '').trim().length > 0;
   return {
     hasAnnaChat: chat.length > 0,
     showAnnaPrompts: chat.length === 0,
@@ -2597,15 +2579,13 @@ function annaPanelVals(self, prompts) {
     }),
     annaDraft: st.annaDraft || '',
     onAnnaDraft: function (e) { self.setState({ annaDraft: String(e.target.value) }); },
-    sendAnna: function () { send(self.state.annaDraft); },
-    quoteDiary: function () {
-      pickWordDocument(function (doc) {
-        self.setState({ annaAttach: doc.name });
-      });
+    onAnnaKeyDown: function (e) {
+      if (!e || e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.isComposing || imeComposing) return;
+      e.preventDefault();
+      send(e.target && e.target.value != null ? e.target.value : self.state.annaDraft);
     },
-    annaHasAttach: !!st.annaAttach,
-    annaAttachName: st.annaAttach || '',
-    clearAnnaAttach: function () { self.setState({ annaAttach: '' }); },
+    sendAnna: function () { send(self.state.annaDraft); },
     annaSendBg: canSend ? '#171D33' : '#E4E6EE',
     annaSendFg: canSend ? '#FFFFFF' : '#808080'
   };
@@ -2890,7 +2870,11 @@ return Object.assign(base, writeExportVals(self), {
 DC_PAGES["WebHappy"] = class extends DCLogic {
 constructor(props) {
   super(props);
-  this.state = { anna: false, added: {}, skipped: {}, adding: null, weekOffset: 0, monthOffset: 0, cal: false, calSel: 30, score: { a: 0, b: 0, c: 0 }, plans: ['周末回一趟家，陪妈妈吃顿饭'], draft: '' };
+  this.state = {
+    annaChat: [], annaDraft: '', chatExpanded: false,
+    added: {}, skipped: {}, adding: null, weekOffset: 0, monthOffset: 0, cal: false, calSel: 30,
+    score: { a: 0, b: 0, c: 0 }, plans: ['周末回一趟家，陪妈妈吃顿饭'], draft: ''
+  };
 }
 renderVals() {
 var self = this; var st = this.state;
@@ -3142,6 +3126,7 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
   drain: [{ name: '领导 · 周会和一对一', meta: '2 次 · 被爱 1.5', score: '2.8' }, { name: '和妈妈打电话', meta: '周二 · 有成长 3', score: '4.3' }],
   plans: st.plans.map(function (t, i) {
     return {
+      n: String(i + 1) + '.',
       text: t,
       remove: function () {
         self.setState({ plans: self.state.plans.filter(function (_, j) { return j !== i; }) });
@@ -3149,10 +3134,31 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
     };
   }), draft: st.draft,
   onDraft: function (e) { self.setState({ draft: String(e.target.value) }); },
-  addPlan: function () { var t = self.state.draft.trim(); if (t) self.setState({ plans: self.state.plans.concat([t]), draft: '' }); },
-  showAnna: false,
-  toggleAnna: function () {},
-  annaAsks: []
+  addPlan: function (text) {
+    var t = String(text != null ? text : self.state.draft).trim();
+    if (t) self.setState({ plans: self.state.plans.concat([t]), draft: '' });
+  },
+  onPlanKeyDown: function (e) {
+    if (!e || e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.isComposing || imeComposing) return;
+    e.preventDefault();
+    var t = String(e.target && e.target.value != null ? e.target.value : self.state.draft).trim();
+    if (t) self.setState({ plans: self.state.plans.concat([t]), draft: '' });
+  }
+}, annaPanelVals(self, [
+  '这周哪段相处最让我开心？',
+  '我可以怎么减少消耗？',
+  '帮我把建议变成可执行的小事',
+  '下周幸福清单还可以加什么？'
+]), {
+  chatExpanded: !!st.chatExpanded,
+  showChatExpandBtn: !st.chatExpanded,
+  showSuggestBody: !st.chatExpanded,
+  suggestFlex: st.chatExpanded ? '0 0 auto' : '1 1 0',
+  chatFlex: st.chatExpanded ? '1 1 0' : '0 0 auto',
+  annaPad: st.chatExpanded ? '12px 14px' : '8px 10px 10px',
+  annaGap: st.chatExpanded ? '14px' : '0',
+  toggleChatExpand: function () { self.setState({ chatExpanded: !self.state.chatExpanded }); }
 });
 }
 };
@@ -3162,7 +3168,6 @@ constructor(props) {
   super(props);
   this.state = {
     draft: '',
-    annaAttach: '',
     messages: [
       { role: 'anna', text: '你好。人生脚本，是我们从小慢慢写下、又常常在不知不觉中复演的人生剧本。想从哪里开始聊？' },
       { role: 'anna', text: '你可以讲一件最近反复出现的处境，或者一个你对自己常有的期待。我们一起看看，背后是不是有一条旧的脚本。' }
@@ -3172,17 +3177,15 @@ constructor(props) {
 renderVals() {
 var self = this; var st = this.state;
 var stats = entryStats(ProtoStore.getEntries());
-var canSend = String(st.draft || '').trim().length > 0 || !!st.annaAttach;
+var canSend = String(st.draft || '').trim().length > 0;
 function pushUser(text) {
   text = String(text || '').trim();
-  var attach = self.state.annaAttach || '';
-  if (!text && !attach) return;
-  if (attach) text = text ? (text + '\n【已引用：' + attach + '】') : ('【已引用：' + attach + '】');
+  if (!text) return;
   var next = (self.state.messages || []).concat([
     { role: 'user', text: text },
     { role: 'anna', text: '我听到了。这个模式里，你好像在对某个人、或对某个「应该」负责。你愿意多说一点：这件事最早让你熟悉的感觉，是从什么时候开始的吗？' }
   ]);
-  self.setState({ messages: next, draft: '', annaAttach: '' });
+  self.setState({ messages: next, draft: '' });
 }
 return Object.assign({}, stats, {
   messages: st.messages.map(function (m) {
@@ -3191,27 +3194,19 @@ return Object.assign({}, stats, {
       text: m.text,
       isAnna: isAnna,
       rowStyle: isAnna ? '' : 'justify-content: flex-end;',
-      bubbleBg: isAnna ? '#F6F7FB' : '#171D33',
+      bubbleBg: isAnna ? '#FCEEF2' : '#171D33',
       bubbleFg: isAnna ? '#191919' : '#FFFFFF',
       radius: isAnna ? '4px 16px 16px 16px' : '16px 4px 16px 16px'
     };
   }),
-  prompts: [
-    { label: '我好像总在迎合别人', pick: function () { pushUser('我好像总在迎合别人'); } },
-    { label: '原生家庭对我有什么影响？', pick: function () { pushUser('原生家庭对我有什么影响？'); } },
-    { label: '帮我找出反复出现的脚本', pick: function () { pushUser('帮我找出反复出现的脚本'); } },
-    { label: '我想改写其中一个角色', pick: function () { pushUser('我想改写其中一个角色'); } }
-  ],
   draft: st.draft || '',
   onDraft: function (e) { self.setState({ draft: String(e.target.value) }); },
-  quoteDiary: function () {
-    pickWordDocument(function (doc) {
-      self.setState({ annaAttach: doc.name });
-    });
+  onKeyDown: function (e) {
+    if (!e || e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.isComposing || imeComposing) return;
+    e.preventDefault();
+    pushUser(e.target && e.target.value != null ? e.target.value : self.state.draft);
   },
-  annaHasAttach: !!st.annaAttach,
-  annaAttachName: st.annaAttach || '',
-  clearAnnaAttach: function () { self.setState({ annaAttach: '' }); },
   send: function () {
     pushUser(self.state.draft);
   },
@@ -3631,9 +3626,83 @@ return Object.assign({}, stats, {
   var dbgToggle = document.getElementById('dbg-toggle');
   var dbgClear = document.getElementById('dbg-clear');
   var dbgSeed = document.getElementById('dbg-seed');
-  dbgToggle.addEventListener('click', function () {
+  var DBG_POS_KEY = 'proto-dbg-pos';
+  var dbgDrag = { active: false, moved: false, sx: 0, sy: 0, left: 0, top: 0 };
+  function clampDbgPos(left, top) {
+    var w = dbg.offsetWidth || 52;
+    var h = dbg.offsetHeight || 52;
+    var maxL = Math.max(0, window.innerWidth - w);
+    var maxT = Math.max(0, window.innerHeight - h);
+    return {
+      left: Math.max(0, Math.min(maxL, left)),
+      top: Math.max(0, Math.min(maxT, top))
+    };
+  }
+  function applyDbgPos(left, top) {
+    var pos = clampDbgPos(left, top);
+    dbg.style.left = pos.left + 'px';
+    dbg.style.top = pos.top + 'px';
+    dbg.style.right = 'auto';
+    dbg.style.bottom = 'auto';
+    dbg.classList.toggle('panel-below', pos.top < 220);
+    return pos;
+  }
+  function syncDbgPanelSide() {
+    var top = dbg.getBoundingClientRect().top;
+    dbg.classList.toggle('panel-below', top < 220);
+  }
+  try {
+    var savedDbg = JSON.parse(localStorage.getItem(DBG_POS_KEY) || 'null');
+    if (savedDbg && typeof savedDbg.left === 'number' && typeof savedDbg.top === 'number') {
+      applyDbgPos(savedDbg.left, savedDbg.top);
+    }
+  } catch (errDbg) {}
+  dbgToggle.addEventListener('pointerdown', function (e) {
+    if (e.button != null && e.button !== 0) return;
+    var rect = dbg.getBoundingClientRect();
+    dbgDrag.active = true;
+    dbgDrag.moved = false;
+    dbgDrag.sx = e.clientX;
+    dbgDrag.sy = e.clientY;
+    dbgDrag.left = rect.left;
+    dbgDrag.top = rect.top;
+    dbg.classList.add('dragging');
+    try { dbgToggle.setPointerCapture(e.pointerId); } catch (errCap) {}
+  });
+  dbgToggle.addEventListener('pointermove', function (e) {
+    if (!dbgDrag.active) return;
+    var dx = e.clientX - dbgDrag.sx;
+    var dy = e.clientY - dbgDrag.sy;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dbgDrag.moved = true;
+    if (dbgDrag.moved) applyDbgPos(dbgDrag.left + dx, dbgDrag.top + dy);
+  });
+  function endDbgDrag(e) {
+    if (!dbgDrag.active) return;
+    dbgDrag.active = false;
+    dbg.classList.remove('dragging');
+    try { if (e && e.pointerId != null) dbgToggle.releasePointerCapture(e.pointerId); } catch (errRel) {}
+    if (dbgDrag.moved) {
+      var rect = dbg.getBoundingClientRect();
+      var pos = applyDbgPos(rect.left, rect.top);
+      try { localStorage.setItem(DBG_POS_KEY, JSON.stringify(pos)); } catch (errSave) {}
+    }
+  }
+  dbgToggle.addEventListener('pointerup', endDbgDrag);
+  dbgToggle.addEventListener('pointercancel', endDbgDrag);
+  dbgToggle.addEventListener('click', function (e) {
+    if (dbgDrag.moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      dbgDrag.moved = false;
+      return;
+    }
     var open = dbg.classList.toggle('open');
     dbgToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) syncDbgPanelSide();
+  });
+  window.addEventListener('resize', function () {
+    var rect = dbg.getBoundingClientRect();
+    if (dbg.style.left) applyDbgPos(rect.left, rect.top);
   });
   function hardReload(hash) {
     Object.keys(instances).forEach(function (k) { delete instances[k]; });
