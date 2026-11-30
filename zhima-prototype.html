@@ -3551,8 +3551,12 @@ return Object.assign({}, stats, {
     document.body.classList.remove('side-nav-expanding');
     if (sideNavExpandTimer) { clearTimeout(sideNavExpandTimer); sideNavExpandTimer = null; }
   }
+  function isSideNavCollapsed() {
+    var stored = localStorage.getItem(SIDE_NAV_KEY);
+    return stored === null || stored === '1';
+  }
   function syncSideNavToggle() {
-    var collapsed = localStorage.getItem(SIDE_NAV_KEY) === '1';
+    var collapsed = isSideNavCollapsed();
     document.body.classList.toggle('side-nav-collapsed', collapsed);
     if (collapsed) clearSideNavExpanding();
     var btn = document.getElementById('side-menu-toggle');
@@ -3561,7 +3565,7 @@ return Object.assign({}, stats, {
     btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     btn.setAttribute('aria-label', collapsed ? '展开菜单' : '收起菜单');
   }
-  if (localStorage.getItem(SIDE_NAV_KEY) === '1') {
+  if (isSideNavCollapsed()) {
     document.body.classList.add('side-nav-collapsed');
   }
   document.getElementById('side-menu-toggle').addEventListener('click', function () {
