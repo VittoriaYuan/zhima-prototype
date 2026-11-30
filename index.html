@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>芝麻开花 · 网页版原型</title>
+<title>简单日记 · 网页版原型</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -30,17 +30,38 @@ body{background:#EEF0F6}
 #switcher button[aria-current="page"]{background:#FFFFFF;color:#1B2236;font-weight:500}
 #switcher button:focus-visible{outline:2px solid #B9C3F2;outline-offset:2px}
 
+#dbg{position:fixed;right:20px;bottom:76px;z-index:60;font-family:'PingFang SC','Noto Sans SC',sans-serif}
+#dbg-toggle{width:52px;height:52px;border-radius:50%;border:none;background:#E8817F;color:#fff;font-size:12px;font-weight:700;letter-spacing:0.5px;cursor:pointer;box-shadow:0 10px 24px rgba(232,129,127,0.45)}
+#dbg-toggle:hover{filter:brightness(1.05)}
+#dbg-panel{display:none;position:absolute;right:0;bottom:60px;width:240px;padding:12px;border-radius:14px;background:rgba(27,34,54,0.96);color:#EEF0F6;box-shadow:0 12px 32px rgba(27,34,54,0.35)}
+#dbg.open #dbg-panel{display:flex;flex-direction:column;gap:8px}
+#dbg-panel strong{font-size:13px;font-weight:700}
+#dbg-panel p{margin:0;font-size:11px;line-height:1.5;color:#A8B0C4}
+#dbg-panel button{font-family:inherit;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.08);color:#fff;font-size:13px;cursor:pointer;text-align:left;padding:0 12px}
+#dbg-panel button:hover{background:rgba(255,255,255,0.14)}
+#dbg-panel button.danger{background:#9E3B39;border-color:#9E3B39}
+
 </style>
 </head>
 <body>
 <div id="app"></div>
 <nav id="switcher" aria-label="原型页面"></nav>
+<div id="dbg">
+  <div id="dbg-panel" role="dialog" aria-label="原型 Debug">
+    <strong>Debug · 状态流转</strong>
+    <p>心情日记与写新日记会写入浏览器本地（localStorage），刷新不丢。后续可继续加预设状态。</p>
+    <button type="button" id="dbg-clear" class="danger">清空所有数据</button>
+    <button type="button" id="dbg-seed">恢复示例数据</button>
+    <p>快捷键：Ctrl/⌘ + Shift + K 清空</p>
+  </div>
+  <button type="button" id="dbg-toggle" aria-expanded="false" aria-controls="dbg-panel">Debug</button>
+</div>
 <template id="tpl-Web">
 
 <div style="min-height: 960px; box-sizing: border-box; background: radial-gradient(60% 50% at 0% 0%, #FBE3E3 0%, rgba(251,227,227,0) 70%), radial-gradient(60% 50% at 100% 0%, #E2E6FA 0%, rgba(226,230,250,0) 70%), #EEF0F6; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #1E2235; display: flex; flex-direction: column;">
 
   <header style="height: 64px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 24px; background: rgba(255,255,255,0.72); border-bottom: 1px solid rgba(255,255,255,0.9);">
-    <div style="display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;"><span style="font-size: 22px; font-weight: 700; letter-spacing: 2px">芝麻开花</span>
+    <div style="display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;"><span style="font-size: 22px; font-weight: 700; letter-spacing: 2px">简单日记</span>
       <span style="font-size: 13px; color: rgb(107, 112, 133)"><br></span>
     </div>
     
@@ -63,11 +84,11 @@ body{background:#EEF0F6}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span>写新日记</span></a>
 
       <a href="#" aria-current="page" style="text-decoration: none; color: #1E2235; height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span style="flex-grow: 1;">全部日记</span><span style="font-size: 12px; color: #6B7085;">126</span></a>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span style="flex-grow: 1;">全部日记</span><span style="font-size: 12px; color: #6B7085;">{{totalCount}}</span></a>
       <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span style="flex-grow: 1;">想带进咨询室</span><span style="font-size: 12px; color: #6B7085;">3</span></a>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span style="flex-grow: 1;">想带进咨询室</span><span style="font-size: 12px; color: #6B7085;">{{markedCount}}</span></a>
       <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span style="flex-grow: 1;">Anna 的留言</span><span style="font-size: 11px; color: #FFFFFF; background: #E8817F; border-radius: 999px; padding: 1px 7px;">1 新</span></a>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span style="flex-grow: 1;">Anna 的留言</span><sc-if value="{{hasAnnaNew}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; color: #FFFFFF; background: #E8817F; border-radius: 999px; padding: 1px 7px;">{{annaNewLabel}}</span></sc-if></a>
 
       <div style="height: 1px; background: rgba(30,34,53,0.08); margin: 10px 4px;"></div>
 
@@ -81,13 +102,11 @@ body{background:#EEF0F6}
       <div style="flex-grow: 1; min-height: 16px;"></div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
         <div style="background: rgba(255,255,255,0.7); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px;">
-          <span style="font-size: 12px; color: #6B7085;">本月写下</span><span style="font-size: 20px; font-weight: 700;">18 篇</span></div>
+          <span style="font-size: 12px; color: #6B7085;">本月写下</span><span style="font-size: 20px; font-weight: 700;">{{monthCountLabel}}</span></div>
         <div style="background: rgba(255,255,255,0.7); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px;">
-          <span style="font-size: 12px; color: #6B7085;">累计</span><span style="font-size: 20px; font-weight: 700;">126 篇</span></div>
+          <span style="font-size: 12px; color: #6B7085;">累计</span><span style="font-size: 20px; font-weight: 700;">{{totalCountLabel}}</span></div>
       </div>
       <a href="#" style="text-decoration: none; color: #3D4258; height: 40px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 14px; margin-top: 6px;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></svg>设置与隐私</a>
-      <a href="#" style="text-decoration: none; color: #3D4258; height: 40px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 14px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg>最近删除</a>
     </nav>
 
@@ -112,7 +131,7 @@ body{background:#EEF0F6}
 
         <section aria-labelledby="qr-title" style="order: 1; background: linear-gradient(135deg, #FBEFF2 0%, #F3F1FB 100%); border: 1.5px solid #E8C3CF; border-radius: 18px; padding: 12px 20px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 18px rgba(111,134,217,0.08);">
           <div style="display: flex; align-items: center; gap: 14px;">
-            <h2 id="qr-title" style="margin: 0; font-size: 15px; font-weight: 700;">简单记录</h2>
+            <h2 id="qr-title" style="margin: 0; font-size: 15px; font-weight: 700;">心情日记</h2>
             <div role="img" aria-label="{{qStepLabel}}" style="display: flex; gap: 6px;">
               <sc-for list="{{qDots}}" as="d" hint-placeholder-count="4"><span style="width: {{d.w}}; height: 6px; border-radius: 3px; background: {{d.bg}};"></span></sc-for>
             </div>
@@ -224,6 +243,7 @@ body{background:#EEF0F6}
           </sc-if>
         </section>
 
+        <sc-if value="{{hasEntries}}" hint-placeholder-val="{{ true }}">
         <div style="overflow-x: auto; order: 3;">
           <div role="table" aria-label="日记列表" style="min-width: 620px; display: flex; flex-direction: column;">
             <div role="row" style="display: grid; grid-template-columns: 132px 84px minmax(0, 1fr) 64px 36px; gap: 12px; padding: 0 12px 10px; border-bottom: 1px solid #ECEEF4; font-size: 13px; color: #6B7085;">
@@ -244,6 +264,13 @@ body{background:#EEF0F6}
             </sc-for>
           </div>
         </div>
+        </sc-if>
+        <sc-if value="{{listEmpty}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="order: 3; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 40px 24px;">
+            <p style="margin: 0; font-size: 16px; font-weight: 600; color: #1E2235;">这里还没有你的记录</p>
+            <p style="margin: 0; max-width: 320px; font-size: 14px; line-height: 1.7; color: #6B7085;">记下此刻的心情，或写一篇长日记，关于你的故事就会从这里慢慢展开。</p>
+          </div>
+        </sc-if>
        </div>
        </sc-if>
 
@@ -644,7 +671,7 @@ body{background:#EEF0F6}
 
   <header style="height: 64px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 24px; background: rgba(255,255,255,0.72); border-bottom: 1px solid rgba(255,255,255,0.9);">
     <div style="display: flex; align-items: baseline; gap: 10px; flex-shrink: 0;">
-      <span style="font-size: 22px; font-weight: 700; letter-spacing: 2px;">芝麻开花</span>
+      <span style="font-size: 22px; font-weight: 700; letter-spacing: 2px;">简单日记</span>
       <span style="font-size: 13px; color: #6B7085;">心情日记</span>
     </div>
     <label style="flex: 0 1 360px; min-width: 0; height: 40px; box-sizing: border-box; border-radius: 10px; background: #FFFFFF; border: 1px solid #E4E7F0; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #6B7085;">
@@ -665,11 +692,11 @@ body{background:#EEF0F6}
       <a href="WebWrite.dc.html" style="text-decoration: none; height: 52px; border-radius: 12px; background: #1B2236; color: #FFFFFF; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>写新日记</a>
       <a href="Web.dc.html" style="text-decoration: none; color: #1E2235; height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span style="flex-grow: 1;">全部日记</span><span style="font-size: 12px; color: #6B7085;">126</span></a>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span style="flex-grow: 1;">全部日记</span><span style="font-size: 12px; color: #6B7085;">{{totalCount}}</span></a>
       <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span style="flex-grow: 1;">想带进咨询室</span><span style="font-size: 12px; color: #6B7085;">3</span></a>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span style="flex-grow: 1;">想带进咨询室</span><span style="font-size: 12px; color: #6B7085;">{{markedCount}}</span></a>
       <a href="#" style="text-decoration: none; color: #3D4258; height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span style="flex-grow: 1;">Anna 的留言</span><span style="font-size: 11px; color: #FFFFFF; background: #E8817F; border-radius: 999px; padding: 1px 7px;">1 新</span></a>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span style="flex-grow: 1;">Anna 的留言</span><sc-if value="{{hasAnnaNew}}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; color: #FFFFFF; background: #E8817F; border-radius: 999px; padding: 1px 7px;">{{annaNewLabel}}</span></sc-if></a>
       <div style="height: 1px; background: rgba(30,34,53,0.08); margin: 10px 4px;"></div>
       <div style="color: #1E2235; height: 44px; padding: 0 12px; border-radius: 10px; background: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"></path></svg><span style="flex-grow: 1;">日日变更好</span></div>
@@ -883,9 +910,171 @@ class DCLogic {
   }
 }
 
+var STORE_KEY = 'jiandan-diary-proto-v1';
+var MOOD_STYLE = {
+  '平静': { bg: '#E3F0E8', fg: '#2E5A44', dot: '#BFDCCB' },
+  '开心': { bg: '#FBEEDD', fg: '#8A5520', dot: '#F2CF9C' },
+  '疲惫': { bg: '#E6EEFB', fg: '#33507F', dot: '#A9C3EE' },
+  '委屈': { bg: '#FCE8E7', fg: '#9E3B39', dot: '#F3B7B5' },
+  '焦虑': { bg: '#ECEBFA', fg: '#4A4594', dot: '#C3C9F2' },
+  '很开心': { bg: '#FBEEDD', fg: '#8A5520', dot: '#F2CF9C' },
+  '不错': { bg: '#FBEEDD', fg: '#8A5520', dot: '#F2CF9C' },
+  '一般': { bg: '#E3F0E8', fg: '#2E5A44', dot: '#BFDCCB' },
+  '有点低落': { bg: '#E6EEFB', fg: '#33507F', dot: '#A9C3EE' },
+  '生气': { bg: '#FCE8E7', fg: '#9E3B39', dot: '#F3B7B5' },
+  '很难受': { bg: '#ECEBFA', fg: '#4A4594', dot: '#C3C9F2' }
+};
+var FACE_TO_MOOD = { '很开心': '开心', '不错': '开心', '一般': '平静', '有点低落': '疲惫', '生气': '委屈', '很难受': '焦虑' };
+var SEED_ENTRIES = [
+  { id: 'seed-1', source: 'mood', day: '11月13日 周五', time: '23:12', mood: '委屈', title: '', text: '今天又被领导当众批评了，明明不是我的错，回家路上一直想哭，觉得自己好没用。\n方案我改了三遍，他根本没看。', marked: true, photo: true,
+    anna: '被当众批评，心里又委屈，今天真的很不容易。你写到「方案我改了三遍」，你对自己付出了什么，心里是清楚的。',
+    people: [{ who: '和 领导', did: '周会上讨论方案', a: 2, b: 4, c: 1 }, { who: '和 小雨', did: '晚饭、散步', a: 8, b: 6, c: 9 }] },
+  { id: 'seed-2', source: 'mood', day: '11月13日 周五', time: '08:10', mood: '疲惫', title: '', text: '', marked: false, photo: false, anna: '', people: [] },
+  { id: 'seed-3', source: 'mood', day: '11月12日 周四', time: '22:40', mood: '委屈', title: '', text: '最难受的不是被批评，是所有人都在看着我。', marked: true, photo: false, anna: '', people: [] },
+  { id: 'seed-4', source: 'mood', day: '11月11日 周三', time: '23:05', mood: '开心', title: '', text: '和小雨吃完饭沿河走了一圈，好久没这么放松了。', marked: false, photo: false,
+    anna: '和小雨在一起的晚上，你写得很轻快。记住这种放松的感觉。', people: [{ who: '和 小雨', did: '吃饭、沿河散步', a: 9, b: 5, c: 9 }] },
+  { id: 'seed-5', source: 'mood', day: '11月10日 周二', time: '00:20', mood: '焦虑', title: '', text: '又睡不着。明天还有周会，脑子里一直在排练要说的话。', marked: false, photo: false, anna: '', people: [] },
+  { id: 'seed-6', source: 'mood', day: '11月9日 周一', time: '21:30', mood: '疲惫', title: '', text: '我妈又打电话问我什么时候回家……', marked: true, photo: false, anna: '', people: [{ who: '和 妈妈', did: '电话', a: 4, b: 3, c: 6 }] },
+  { id: 'seed-7', source: 'mood', day: '11月7日 周六', time: '10:15', mood: '开心', title: '', text: '去游泳，游了一千米，比上次多了两百。', marked: false, photo: false, anna: '', people: [{ who: '自己待着', did: '游泳', a: 8, b: 8, c: 6 }] },
+  { id: 'seed-8', source: 'mood', day: '11月5日 周四', time: '22:50', mood: '平静', title: '', text: '今天什么都没发生，也挺好。', marked: false, photo: false, anna: '', people: [] },
+  { id: 'seed-9', source: 'mood', day: '11月4日 周三', time: '23:30', mood: '焦虑', title: '', text: '项目又延期了，不知道怎么跟团队说。', marked: false, photo: false, anna: '', people: [] },
+  { id: 'seed-10', source: 'mood', day: '11月3日 周二', time: '22:10', mood: '委屈', title: '', text: '开会的时候被打断了三次。', marked: false, photo: false, anna: '', people: [] }
+];
+var SEED_WRITE = {
+  id: 'write-draft',
+  title: '周会之后',
+  body: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。\n\n散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。\n\n晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。\n\n也许不是需要他的认可，是需要有人看见我做了什么。',
+  marked: true
+};
+function uid(prefix) { return (prefix || 'e') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+function nowStamp() {
+  var d = new Date();
+  var weeks = ['日', '一', '二', '三', '四', '五', '六'];
+  return {
+    day: (d.getMonth() + 1) + '月' + d.getDate() + '日 周' + weeks[d.getDay()],
+    time: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')
+  };
+}
+function moodMeta(mood) { return MOOD_STYLE[mood] || MOOD_STYLE['平静']; }
+function entryStats(entries) {
+  var list = entries || [];
+  var month = new Date().getMonth() + 1;
+  var monthCount = 0, markedCount = 0, annaCount = 0;
+  list.forEach(function (e) {
+    if (e.marked) markedCount++;
+    if (e.anna) annaCount++;
+    var m = /^(\d+)月/.exec(e.day || '');
+    if (m && Number(m[1]) === month) monthCount++;
+  });
+  return {
+    totalCount: list.length,
+    monthCount: monthCount,
+    markedCount: markedCount,
+    annaCount: annaCount,
+    totalCountLabel: list.length + ' 篇',
+    monthCountLabel: monthCount + ' 篇',
+    hasAnnaNew: annaCount > 0,
+    annaNewLabel: annaCount + ' 新'
+  };
+}
+function defaultStore() {
+  return {
+    entries: SEED_ENTRIES.map(function (e) {
+      return Object.assign({}, e, {
+        people: (e.people || []).map(function (p) { return Object.assign({}, p); })
+      });
+    }),
+    writeDraft: Object.assign({}, SEED_WRITE)
+  };
+}
+var ProtoStore = {
+  read: function () {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return defaultStore();
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.entries)) return defaultStore();
+      if (!data.writeDraft) data.writeDraft = Object.assign({}, SEED_WRITE);
+      return data;
+    } catch (e) { return defaultStore(); }
+  },
+  write: function (data) {
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  },
+  getEntries: function () { return this.read().entries.slice(); },
+  setEntries: function (entries) {
+    var data = this.read();
+    data.entries = entries;
+    this.write(data);
+  },
+  addEntry: function (entry) {
+    var data = this.read();
+    data.entries = [entry].concat(data.entries);
+    this.write(data);
+    return entry;
+  },
+  updateEntryAt: function (index, patch) {
+    var data = this.read();
+    if (!data.entries[index]) return;
+    data.entries[index] = Object.assign({}, data.entries[index], patch);
+    this.write(data);
+    return data.entries[index];
+  },
+  getWriteDraft: function () { return Object.assign({}, this.read().writeDraft); },
+  setWriteDraft: function (draft) {
+    var data = this.read();
+    data.writeDraft = Object.assign({}, data.writeDraft, draft);
+    this.write(data);
+    this.syncWriteToEntries(data);
+  },
+  syncWriteToEntries: function (data) {
+    data = data || this.read();
+    var draft = data.writeDraft || {};
+    var body = draft.body || '';
+    var title = draft.title || '';
+    if (!String(body).replace(/\s/g, '') && !String(title).replace(/\s/g, '')) return;
+    var stamp = nowStamp();
+    var idx = -1;
+    for (var i = 0; i < data.entries.length; i++) {
+      if (data.entries[i].id === draft.id) { idx = i; break; }
+    }
+    var entry = {
+      id: draft.id || uid('write'),
+      source: 'write',
+      day: stamp.day,
+      time: stamp.time,
+      mood: '平静',
+      title: title,
+      text: body,
+      marked: !!draft.marked,
+      photo: false,
+      anna: '',
+      people: []
+    };
+    if (idx >= 0) {
+      entry.day = data.entries[idx].day || entry.day;
+      entry.time = data.entries[idx].time || entry.time;
+      data.entries[idx] = Object.assign({}, data.entries[idx], entry);
+    } else {
+      draft.id = entry.id;
+      data.writeDraft = draft;
+      data.entries = [entry].concat(data.entries);
+    }
+    this.write(data);
+  },
+  clearAll: function () {
+    this.write({
+      entries: [],
+      writeDraft: { id: uid('write'), title: '', body: '', marked: false }
+    });
+  },
+  resetSeed: function () {
+    localStorage.removeItem(STORE_KEY);
+  }
+};
 
 DC_PAGES["Web"] = class extends DCLogic {
-constructor(props) { super(props); this.state = { sel: 0, mode: 'list', drafts: {}, qStep: 0, qFace: -1, qWords: [], qTopics: [], qText: '' }; }
+constructor(props) { super(props); this.state = { sel: 0, mode: 'list', qStep: 0, qFace: -1, qWords: [], qTopics: [], qText: '' }; }
 quickVals() {
 var self = this; var st = this.state;
 function wavy(n, R, a) { var d = ''; for (var i = 0; i <= 120; i++) { var t = i / 120 * Math.PI * 2; var r = R + a * Math.cos(n * t); d += (i ? 'L' : 'M') + (32 + r * Math.cos(t)).toFixed(1) + ' ' + (32 + r * Math.sin(t)).toFixed(1); } return d + 'Z'; }
@@ -938,7 +1127,20 @@ return {
   qSummary: summary,
   qText: st.qText, qCount: st.qText.length,
   qOnText: function (e) { self.setState({ qText: String(e.target.value).slice(0, 800) }); },
-  qFinish: function () { self.setState({ qStep: 4 }); },
+  qFinish: function () {
+    var face = fi >= 0 ? FACES[fi] : null;
+    var mood = face ? (FACE_TO_MOOD[face.label] || face.label) : '平静';
+    var bits = [].concat(st.qWords, st.qTopics);
+    var text = st.qText || '';
+    if (!text && bits.length) text = bits.join(' · ');
+    var stamp = nowStamp();
+    ProtoStore.addEntry({
+      id: uid('mood'), source: 'mood', day: stamp.day, time: stamp.time, mood: mood,
+      title: '', text: text, marked: false, photo: false, anna: '', people: [],
+      words: st.qWords.slice(), topics: st.qTopics.slice()
+    });
+    self.setState({ qStep: 4, sel: 0, mode: 'list' });
+  },
   qShowNav: step < 3, qShowBack: step > 0 && step < 3, qShowSkip: step === 1 || step === 2,
   qNextDisabled: canNext ? 'false' : 'true', qNextBg: canNext ? '#1B2236' : '#A3A6B3',
   qNext: function () { if (canNext) self.setState({ qStep: step + 1 }); },
@@ -947,37 +1149,20 @@ return {
 };
 }
 renderVals() {
-var M = {
-  '平静': { bg: '#E3F0E8', fg: '#2E5A44', dot: '#BFDCCB' },
-  '开心': { bg: '#FBEEDD', fg: '#8A5520', dot: '#F2CF9C' },
-  '疲惫': { bg: '#E6EEFB', fg: '#33507F', dot: '#A9C3EE' },
-  '委屈': { bg: '#FCE8E7', fg: '#9E3B39', dot: '#F3B7B5' },
-  '焦虑': { bg: '#ECEBFA', fg: '#4A4594', dot: '#C3C9F2' }
-};
-var raw = [
-  { day: '11月13日 周五', time: '23:12', mood: '委屈', text: '今天又被领导当众批评了，明明不是我的错，回家路上一直想哭，觉得自己好没用。\n方案我改了三遍，他根本没看。', marked: true, photo: true,
-    anna: '被当众批评，心里又委屈，今天真的很不容易。你写到「方案我改了三遍」，你对自己付出了什么，心里是清楚的。',
-    people: [{ who: '和 领导', did: '周会上讨论方案', a: 2, b: 4, c: 1 }, { who: '和 小雨', did: '晚饭、散步', a: 8, b: 6, c: 9 }] },
-  { day: '11月13日 周五', time: '08:10', mood: '疲惫', text: '', marked: false, photo: false, anna: '', people: [] },
-  { day: '11月12日 周四', time: '22:40', mood: '委屈', text: '最难受的不是被批评，是所有人都在看着我。', marked: true, photo: false, anna: '', people: [] },
-  { day: '11月11日 周三', time: '23:05', mood: '开心', text: '和小雨吃完饭沿河走了一圈，好久没这么放松了。', marked: false, photo: false,
-    anna: '和小雨在一起的晚上，你写得很轻快。记住这种放松的感觉。', people: [{ who: '和 小雨', did: '吃饭、沿河散步', a: 9, b: 5, c: 9 }] },
-  { day: '11月10日 周二', time: '00:20', mood: '焦虑', text: '又睡不着。明天还有周会，脑子里一直在排练要说的话。', marked: false, photo: false, anna: '', people: [] },
-  { day: '11月9日 周一', time: '21:30', mood: '疲惫', text: '我妈又打电话问我什么时候回家……', marked: true, photo: false, anna: '', people: [{ who: '和 妈妈', did: '电话', a: 4, b: 3, c: 6 }] },
-  { day: '11月7日 周六', time: '10:15', mood: '开心', text: '去游泳，游了一千米，比上次多了两百。', marked: false, photo: false, anna: '', people: [{ who: '自己待着', did: '游泳', a: 8, b: 8, c: 6 }] },
-  { day: '11月5日 周四', time: '22:50', mood: '平静', text: '今天什么都没发生，也挺好。', marked: false, photo: false, anna: '', people: [] },
-  { day: '11月4日 周三', time: '23:30', mood: '焦虑', text: '项目又延期了，不知道怎么跟团队说。', marked: false, photo: false, anna: '', people: [] },
-  { day: '11月3日 周二', time: '22:10', mood: '委屈', text: '开会的时候被打断了三次。', marked: false, photo: false, anna: '', people: [] }
-];
+var M = MOOD_STYLE;
+var raw = ProtoStore.getEntries();
 var self = this;
-var sel = this.state.sel;
+var sel = Math.min(this.state.sel, Math.max(0, raw.length - 1));
+if (sel !== this.state.sel && raw.length) this.state.sel = sel;
 var entries = raw.map(function (r, i) {
-  var m = M[r.mood];
-  var len = r.text.replace(/\s/g, '').length;
+  var m = moodMeta(r.mood);
+  var body = r.text || '';
+  var previewSrc = r.title ? (r.title + (body ? ' · ' + body : '')) : body;
+  var len = body.replace(/\s/g, '').length;
   return {
     day: r.day, time: r.time, mood: r.mood, bg: m.bg, fg: m.fg,
-    preview: r.text ? r.text.replace(/\n/g, ' ') : '只记了心情',
-    textColor: r.text ? '#1E2235' : '#9AA0B4',
+    preview: previewSrc ? previewSrc.replace(/\n/g, ' ') : '只记了心情',
+    textColor: previewSrc ? '#1E2235' : '#9AA0B4',
     words: len ? len + ' 字' : '—',
     marked: r.marked,
     pressed: i === sel ? 'true' : 'false',
@@ -985,39 +1170,49 @@ var entries = raw.map(function (r, i) {
     pick: function () { self.setState({ sel: i, mode: 'edit' }); }
   };
 });
-var s = raw[sel]; var sm = M[s.mood];
-var drafts = this.state.drafts; var edText = drafts[sel] != null ? drafts[sel] : s.text;
-var hasPrev = sel < raw.length - 1; var hasNext = sel > 0;
+var empty = { day: '暂无日记', time: '', mood: '平静', text: '', title: '', marked: false, photo: false, anna: '', people: [] };
+var s = raw[sel] || empty; var sm = moodMeta(s.mood);
+var edText = s.text || '';
+var hasPrev = raw.length > 0 && sel < raw.length - 1; var hasNext = raw.length > 0 && sel > 0;
 var ed = {
-  listMode: this.state.mode === 'list', editMode: this.state.mode === 'edit',
+  listMode: this.state.mode !== 'edit' || !raw.length, editMode: this.state.mode === 'edit' && !!raw.length,
   backToList: function () { self.setState({ mode: 'list' }); },
   selDay: s.day, selTime: s.time,
   edText: edText, edCount: edText.replace(/\s/g, '').length,
-  edOnText: function (e) { var d = Object.assign({}, self.state.drafts); d[sel] = String(e.target.value); self.setState({ drafts: d }); },
-  edPos: '第 ' + (sel + 1) + ' 篇 / 共 ' + raw.length + ' 篇',
+  edOnText: function (e) {
+    var text = String(e.target.value);
+    ProtoStore.updateEntryAt(sel, { text: text });
+    if (s.source === 'write') ProtoStore.setWriteDraft({ body: text });
+    self.setState({});
+  },
+  edPos: raw.length ? ('第 ' + (sel + 1) + ' 篇 / 共 ' + raw.length + ' 篇') : '暂无日记',
   prevLabel: hasPrev ? raw[sel + 1].day.replace(/ .*/, '') + ' ' + raw[sel + 1].time : '没有了', nextLabel: hasNext ? raw[sel - 1].day.replace(/ .*/, '') + ' ' + raw[sel - 1].time : '已是最新',
   prevDisabled: hasPrev ? 'false' : 'true', nextDisabled: hasNext ? 'false' : 'true',
   prevColor: hasPrev ? '#1E2235' : '#A6ABBD', nextColor: hasNext ? '#1E2235' : '#A6ABBD',
   goPrev: function () { if (hasPrev) self.setState({ sel: sel + 1 }); },
   goNext: function () { if (hasNext) self.setState({ sel: sel - 1 }); }
 };
-var moodCounts = { '平静': 21, '开心': 30, '疲惫': 28, '委屈': 25, '焦虑': 22 };
-return Object.assign(this.quickVals(), ed, {
+var moodCounts = { '平静': 0, '开心': 0, '疲惫': 0, '委屈': 0, '焦虑': 0 };
+raw.forEach(function (r) { if (moodCounts[r.mood] != null) moodCounts[r.mood]++; });
+var stats = entryStats(raw);
+return Object.assign(this.quickVals(), ed, stats, {
+  hasEntries: raw.length > 0,
+  listEmpty: raw.length === 0,
   annaAsks: ['这周我写过哪些和工作有关的事？', '马克吐温最早的作品是什么？', '又委屈又生气的感觉，可以怎么形容？', '我上次去干洗店是什么时候？'],
   entries: entries,
-  moods: Object.keys(M).map(function (k) { return { name: k, dot: M[k].dot, n: moodCounts[k] }; }),
+  moods: Object.keys(moodCounts).map(function (k) { return { name: k, dot: M[k].dot, n: moodCounts[k] }; }),
   people: [
     { name: '小雨', initial: '雨', bg: '#FCE8E7', fg: '#9E3B39', n: 12 },
     { name: '妈妈', initial: '妈', bg: '#FBEEDD', fg: '#8A5520', n: 9 },
     { name: '领导', initial: '领', bg: '#ECEEF4', fg: '#3D4258', n: 7 }
   ],
   selMood: s.mood, selBg: sm.bg, selFg: sm.fg,
-  selWhen: s.day + ' · ' + s.time,
+  selWhen: s.day + (s.time ? ' · ' + s.time : ''),
   selText: s.text || '这一次只记了心情，没有写文字。',
   selTextColor: s.text ? '#1E2235' : '#6B7085',
   selPhoto: s.photo,
   selHasAnna: !!s.anna, selAnna: s.anna,
-  selPeople: s.people, selNoPeople: s.people.length === 0,
+  selPeople: s.people || [], selNoPeople: !(s.people && s.people.length),
   markLabel: s.marked ? '已标记 · 想带进咨询室' : '标记为想带进咨询室',
   markBg: s.marked ? '#FCE8E7' : '#FFFFFF',
   markFg: s.marked ? '#9E3B39' : '#1E2235',
@@ -1030,10 +1225,12 @@ return Object.assign(this.quickVals(), ed, {
 DC_PAGES["WebWrite"] = class extends DCLogic {
 constructor(props) {
   super(props);
+  var draft = ProtoStore.getWriteDraft();
   this.state = {
-    anna: false, share: false, marked: true,
-    title: '周会之后',
-    body: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。\n\n散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。\n\n晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。\n\n也许不是需要他的认可，是需要有人看见我做了什么。'
+    anna: false, share: false,
+    marked: !!draft.marked,
+    title: draft.title || '',
+    body: draft.body || ''
   };
 }
 renderVals() {
@@ -1041,15 +1238,27 @@ var self = this; var st = this.state;
 var count = st.body.replace(/\s/g, '').length;
 return {
   title: st.title, titleOrDefault: st.title || '无标题', body: st.body, count: count, minutes: Math.max(1, Math.round(count / 300)),
-  onTitle: function (e) { self.setState({ title: String(e.target.value) }); },
-  onBody: function (e) { self.setState({ body: String(e.target.value) }); },
+  onTitle: function (e) {
+    var title = String(e.target.value);
+    ProtoStore.setWriteDraft({ title: title });
+    self.setState({ title: title });
+  },
+  onBody: function (e) {
+    var body = String(e.target.value);
+    ProtoStore.setWriteDraft({ body: body });
+    self.setState({ body: body });
+  },
   showAnna: st.anna, showResume: !st.anna,
   toggleAnna: function () { self.setState({ anna: !self.state.anna }); },
   annaPressed: st.anna ? 'true' : 'false', annaLabel: st.anna ? 'Anna 在这儿' : '召唤 Anna',
   annaBg: st.anna ? '#1B2236' : '#F3F5FE', annaFg: st.anna ? '#FFFFFF' : '#4F67C2', annaBorder: st.anna ? '#1B2236' : '#B9C3F2',
   shareOpen: st.share, shareExpanded: st.share ? 'true' : 'false',
   toggleShare: function () { self.setState({ share: !self.state.share }); },
-  toggleMark: function () { self.setState({ marked: !self.state.marked }); },
+  toggleMark: function () {
+    var marked = !self.state.marked;
+    ProtoStore.setWriteDraft({ marked: marked });
+    self.setState({ marked: marked });
+  },
   markPressed: st.marked ? 'true' : 'false', markLabel: st.marked ? '已标记：想带进咨询室' : '标记为想带进咨询室',
   markFill: st.marked ? '#E8817F' : 'none', markStroke: st.marked ? '#E8817F' : '#3D4258',
   tbA: [
@@ -1074,10 +1283,12 @@ return {
 DC_PAGES["WebWriteAnna"] = class extends DCLogic {
 constructor(props) {
   super(props);
+  var draft = ProtoStore.getWriteDraft();
   this.state = {
-    anna: true, share: false, marked: true,
-    title: '周会之后',
-    body: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。\n\n散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。\n\n晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。\n\n也许不是需要他的认可，是需要有人看见我做了什么。'
+    anna: true, share: false,
+    marked: !!draft.marked,
+    title: draft.title || '',
+    body: draft.body || ''
   };
 }
 renderVals() {
@@ -1085,8 +1296,16 @@ var self = this; var st = this.state;
 var count = st.body.replace(/\s/g, '').length;
 return {
   title: st.title, titleOrDefault: st.title || '无标题', body: st.body, count: count, minutes: Math.max(1, Math.round(count / 300)),
-  onTitle: function (e) { self.setState({ title: String(e.target.value) }); },
-  onBody: function (e) { self.setState({ body: String(e.target.value) }); },
+  onTitle: function (e) {
+    var title = String(e.target.value);
+    ProtoStore.setWriteDraft({ title: title });
+    self.setState({ title: title });
+  },
+  onBody: function (e) {
+    var body = String(e.target.value);
+    ProtoStore.setWriteDraft({ body: body });
+    self.setState({ body: body });
+  },
   showAnna: st.anna, showResume: !st.anna, paperMax: st.anna ? '780px' : '860px',
   toggleAnna: function () { self.setState({ anna: !self.state.anna }); },
   annaPressed: st.anna ? 'true' : 'false', annaLabel: st.anna ? '' : '召唤 Anna', annaAria: st.anna ? 'Anna 已在旁边，点击收起' : '召唤 Anna',
@@ -1094,7 +1313,11 @@ return {
   annaBg: st.anna ? '#1B2236' : '#F3F5FE', annaFg: st.anna ? '#FFFFFF' : '#4F67C2', annaBorder: st.anna ? '#1B2236' : '#B9C3F2',
   shareOpen: st.share, shareExpanded: st.share ? 'true' : 'false',
   toggleShare: function () { self.setState({ share: !self.state.share }); },
-  toggleMark: function () { self.setState({ marked: !self.state.marked }); },
+  toggleMark: function () {
+    var marked = !self.state.marked;
+    ProtoStore.setWriteDraft({ marked: marked });
+    self.setState({ marked: marked });
+  },
   markPressed: st.marked ? 'true' : 'false', markLabel: st.marked ? '已标记：想带进咨询室' : '标记为想带进咨询室',
   markFill: st.marked ? '#E8817F' : 'none', markStroke: st.marked ? '#E8817F' : '#3D4258',
   tbA: [
@@ -1194,7 +1417,7 @@ for (var n = 0; n < 42; n++) {
   });
 }
 var selList = byDate[st.calSel] || [];
-return {
+return Object.assign(entryStats(ProtoStore.getEntries()), {
   cal: !!st.cal, calLabel: st.cal ? '收起月历' : '月历',
   toggleCal: function () { self.setState({ cal: !self.state.cal }); },
   cells: cells, calTotal: calTotal,
@@ -1218,7 +1441,7 @@ return {
   plans: st.plans.map(function (t) { return { text: t }; }), draft: st.draft,
   onDraft: function (e) { self.setState({ draft: String(e.target.value) }); },
   addPlan: function () { var t = self.state.draft.trim(); if (t) self.setState({ plans: self.state.plans.concat([t]), draft: '' }); }
-};
+});
 }
 };
 
@@ -1336,7 +1559,7 @@ return {
     if (!DC_PAGES[name]) name = NAMES[0][0];
     if (!instances[name]) instances[name] = new DC_PAGES[name]({});
     current = name;
-    document.title = '芝麻开花 · ' + NAMES.filter(function (n) { return n[0] === name; })[0][1];
+    document.title = '简单日记 · ' + NAMES.filter(function (n) { return n[0] === name; })[0][1];
     dcRender();
     window.scrollTo(0, 0);
   }
@@ -1357,6 +1580,37 @@ return {
     b.type = 'button'; b.dataset.page = n[0]; b.textContent = n[1];
     b.addEventListener('click', function () { location.hash = n[0]; });
     sw.appendChild(b);
+  });
+
+  var dbg = document.getElementById('dbg');
+  var dbgToggle = document.getElementById('dbg-toggle');
+  var dbgClear = document.getElementById('dbg-clear');
+  var dbgSeed = document.getElementById('dbg-seed');
+  dbgToggle.addEventListener('click', function () {
+    var open = dbg.classList.toggle('open');
+    dbgToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  function hardReload(hash) {
+    Object.keys(instances).forEach(function (k) { delete instances[k]; });
+    location.hash = hash || 'Web';
+    location.reload();
+  }
+  function clearAllData() {
+    if (!confirm('清空所有本地日记与草稿？此操作不可撤销。')) return;
+    ProtoStore.clearAll();
+    hardReload('Web');
+  }
+  dbgClear.addEventListener('click', clearAllData);
+  dbgSeed.addEventListener('click', function () {
+    if (!confirm('恢复示例数据？会覆盖当前本地数据。')) return;
+    ProtoStore.resetSeed();
+    hardReload('Web');
+  });
+  window.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'K' || e.key === 'k')) {
+      e.preventDefault();
+      clearAllData();
+    }
   });
 
   show(location.hash.slice(1) || NAMES[0][0]);
