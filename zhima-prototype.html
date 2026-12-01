@@ -785,14 +785,19 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
     <button type="button" class="anna-summon" onClick="{{toggleAnna}}" aria-pressed="{{annaBtnPressed}}" aria-label="{{annaBtnLabel}}" style="height: 40px; box-shadow: 0 4px 14px rgba(23,29,51,.18);">
       <span class="anna-fab-avatar" aria-hidden="true"><img src="assets/anna-avatar.png?v=3" alt=""></span>{{annaBtnLabel}}</button>
     <div style="position: relative;">
-      <button type="button" onClick="{{toggleExport}}" aria-expanded="{{exportExpanded}}" aria-haspopup="menu" style="font-family: inherit; height: 40px; padding: 0 18px; border-radius: 999px; border: none; background: #171D33; color: #FFFFFF; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>导出<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="currentColor"></path></svg></button>
-      <sc-if value="{{exportOpen}}" hint-placeholder-val="{{ false }}">
-        <div role="menu" aria-label="导出文档" style="position: absolute; top: 48px; right: 0; z-index: 5; width: 220px; background: #FFFFFF; border: 1px solid #E6E8EF; border-radius: 14px; padding: 6px; box-shadow: 0 12px 32px rgba(27,34,54,0.14); display: flex; flex-direction: column; gap: 2px;">
+      <button type="button" onClick="{{toggleMoreMenu}}" aria-expanded="{{moreExpanded}}" aria-haspopup="menu" aria-label="更多操作" title="更多" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08); background: rgba(255,255,255,0.85); color: #3D4258; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+      </button>
+      <sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}">
+        <div role="menu" aria-label="更多操作" style="position: absolute; top: 48px; right: 0; z-index: 5; width: 200px; background: #FFFFFF; border: 1px solid #E6E8EF; border-radius: 14px; padding: 6px; box-shadow: 0 12px 32px rgba(27,34,54,0.14); display: flex; flex-direction: column; gap: 2px;">
+          <button type="button" role="menuitem" onClick="{{deleteWrite}}" style="font-family: inherit; text-align: left; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: #9E3B39; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <span style="width: 28px; height: 28px; border-radius: 8px; background: #FCEEF2; color: #9E3B39; display: flex; align-items: center; justify-content: center;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"></path></svg>
+            </span>删除</button>
           <button type="button" role="menuitem" onClick="{{exportPdf}}" style="font-family: inherit; text-align: left; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: #191919; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
-            <span style="width: 28px; height: 28px; border-radius: 8px; background: #FCEEF2; color: #8A4A58; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;">PDF</span>导出为 PDF</button>
-          <button type="button" role="menuitem" onClick="{{exportWord}}" style="font-family: inherit; text-align: left; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: #191919; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
-            <span style="width: 28px; height: 28px; border-radius: 8px; background: #EAF0FA; color: #4A6FBF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;">W</span>导出为 Word</button>
+            <span style="width: 28px; height: 28px; border-radius: 8px; background: #EAF0FA; color: #4A6FBF; display: flex; align-items: center; justify-content: center;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+            </span>导出为 PDF</button>
         </div>
       </sc-if>
     </div>
@@ -942,14 +947,19 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
     <button type="button" class="anna-summon" onClick="{{toggleAnna}}" aria-pressed="{{annaBtnPressed}}" aria-label="{{annaBtnLabel}}" style="height: 40px; box-shadow: 0 4px 14px rgba(23,29,51,.18);">
       <span class="anna-fab-avatar" aria-hidden="true"><img src="assets/anna-avatar.png?v=3" alt=""></span>{{annaBtnLabel}}</button>
     <div style="position: relative;">
-      <button type="button" onClick="{{toggleExport}}" aria-expanded="{{exportExpanded}}" aria-haspopup="menu" style="font-family: inherit; height: 40px; padding: 0 18px; border-radius: 999px; border: none; background: #171D33; color: #FFFFFF; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 6px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>导出<svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h8L5 8Z" fill="currentColor"></path></svg></button>
-      <sc-if value="{{exportOpen}}" hint-placeholder-val="{{ false }}">
-        <div role="menu" aria-label="导出文档" style="position: absolute; top: 48px; right: 0; z-index: 5; width: 220px; background: #FFFFFF; border: 1px solid #E6E8EF; border-radius: 14px; padding: 6px; box-shadow: 0 12px 32px rgba(27,34,54,0.14); display: flex; flex-direction: column; gap: 2px;">
+      <button type="button" onClick="{{toggleMoreMenu}}" aria-expanded="{{moreExpanded}}" aria-haspopup="menu" aria-label="更多操作" title="更多" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.08); background: rgba(255,255,255,0.85); color: #3D4258; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+      </button>
+      <sc-if value="{{moreOpen}}" hint-placeholder-val="{{ false }}">
+        <div role="menu" aria-label="更多操作" style="position: absolute; top: 48px; right: 0; z-index: 5; width: 200px; background: #FFFFFF; border: 1px solid #E6E8EF; border-radius: 14px; padding: 6px; box-shadow: 0 12px 32px rgba(27,34,54,0.14); display: flex; flex-direction: column; gap: 2px;">
+          <button type="button" role="menuitem" onClick="{{deleteWrite}}" style="font-family: inherit; text-align: left; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: #9E3B39; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+            <span style="width: 28px; height: 28px; border-radius: 8px; background: #FCEEF2; color: #9E3B39; display: flex; align-items: center; justify-content: center;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"></path></svg>
+            </span>删除</button>
           <button type="button" role="menuitem" onClick="{{exportPdf}}" style="font-family: inherit; text-align: left; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: #191919; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
-            <span style="width: 28px; height: 28px; border-radius: 8px; background: #FCEEF2; color: #8A4A58; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;">PDF</span>导出为 PDF</button>
-          <button type="button" role="menuitem" onClick="{{exportWord}}" style="font-family: inherit; text-align: left; min-height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: #191919; font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer;">
-            <span style="width: 28px; height: 28px; border-radius: 8px; background: #EAF0FA; color: #4A6FBF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;">W</span>导出为 Word</button>
+            <span style="width: 28px; height: 28px; border-radius: 8px; background: #EAF0FA; color: #4A6FBF; display: flex; align-items: center; justify-content: center;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+            </span>导出为 PDF</button>
         </div>
       </sc-if>
     </div>
@@ -3223,18 +3233,43 @@ function writeExportVals(self) {
   var st = self.state;
   var sent = writeEntrySentToCounselor(self);
   return {
-    exportOpen: !!st.exportMenu,
-    exportExpanded: st.exportMenu ? 'true' : 'false',
-    toggleExport: function () { self.setState({ exportMenu: !self.state.exportMenu }); },
-    exportPdf: function () { self.setState({ exportMenu: false }); },
-    exportWord: function () { self.setState({ exportMenu: false }); },
+    moreOpen: !!st.moreMenu,
+    moreExpanded: st.moreMenu ? 'true' : 'false',
+    toggleMoreMenu: function () { self.setState({ moreMenu: !self.state.moreMenu, exportMenu: false }); },
+    exportPdf: function () { self.setState({ moreMenu: false }); },
+    deleteWrite: function () {
+      if (typeof VoiceRec !== 'undefined') VoiceRec.abort();
+      var draft = ProtoStore.getWriteDraft();
+      var entries = ProtoStore.getEntries();
+      var idx = -1;
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].id === draft.id) { idx = i; break; }
+      }
+      if (idx >= 0) ProtoStore.deleteEntryAt(idx);
+      var next = ProtoStore.newWriteDraft();
+      self.state = Object.assign({}, self.state, {
+        anna: false,
+        annaChat: [],
+        annaDraft: '',
+        moreMenu: false,
+        exportMenu: false,
+        marked: false,
+        sentToCounselor: false,
+        title: '',
+        body: '',
+        createdAt: next.createdAt,
+        updatedAt: next.updatedAt,
+        voiceMode: 'idle'
+      });
+      location.hash = 'Web';
+    },
     writeSentToCounselor: sent,
     writeCanMark: !sent,
     toggleMark: function () {
       if (writeEntrySentToCounselor(self)) return;
       var marked = !self.state.marked;
       ProtoStore.setWriteDraft({ marked: marked });
-      self.setState({ marked: marked });
+      self.setState({ marked: marked, moreMenu: false });
     },
     markPressed: st.marked ? 'true' : 'false',
     markLabel: st.marked ? '已标记：想带进咨询室' : '标记为想带进咨询室',
@@ -3381,7 +3416,7 @@ constructor(props) {
     if (e.id === draft.id && e.sentToCounselor) sent = true;
   });
   this.state = {
-    anna: false, annaChat: [], annaDraft: '', exportMenu: false,
+    anna: false, annaChat: [], annaDraft: '', moreMenu: false, exportMenu: false,
     marked: !!draft.marked && !sent,
     sentToCounselor: sent,
     title: draft.title || '',
@@ -3454,7 +3489,7 @@ constructor(props) {
     if (e.id === draft.id && e.sentToCounselor) sent = true;
   });
   this.state = {
-    anna: true, exportMenu: false,
+    anna: true, moreMenu: false, exportMenu: false,
     marked: !!draft.marked && !sent,
     sentToCounselor: sent,
     title: draft.title || '',
