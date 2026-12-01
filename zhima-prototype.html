@@ -145,6 +145,33 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .anna-summon .anna-fab-avatar>img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .anna-summon .anna-unread-dot{position:absolute;top:-1px;right:-1px;width:8px;height:8px;border-radius:50%;background:var(--jd-re01);border:1.5px solid var(--jd-db01);box-sizing:border-box;pointer-events:none}
 .anna-summon .anna-unread-dot[hidden]{display:none!important}
+.anna-report-tip{display:flex;align-items:center;gap:4px;width:100%;box-sizing:border-box;margin:0 0 8px;padding:4px 4px 4px 12px;background:#EEF3FC;border:1px solid #D7E3F7;border-radius:12px;box-shadow:0 6px 16px rgba(98,139,219,.12);color:#191919}
+.anna-report-tip-main{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:none;background:transparent;padding:8px 4px;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:8px;font-size:13px;line-height:1.5;font-weight:500}
+.anna-report-tip-main:hover{background:rgba(98,139,219,.08)}
+.anna-report-tip-main svg{flex-shrink:0;color:#628BDB}
+.anna-report-tip-x{flex-shrink:0;width:32px;height:32px;border:none;border-radius:50%;background:transparent;color:#8A90A4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.anna-report-tip-x:hover{background:rgba(23,29,51,.06);color:#3D4258}
+.insight-list>*{border-bottom:1px solid rgba(30,34,53,.06)}
+.insight-list>*:last-child{border-bottom:none}
+.script-report-shell{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;position:relative}
+.script-report-stage{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:56px;box-sizing:border-box}
+.script-report-spread{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.script-report-spread.is-single{grid-template-columns:1fr;max-width:720px;width:100%;margin:0 auto}
+.script-report-page{min-width:0;min-height:0;overflow:hidden;background:#fff;border:1px solid #ECEEF4;border-radius:20px;padding:22px 24px 28px;box-shadow:0 8px 24px rgba(111,134,217,.10);box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.script-report-page.is-empty{align-items:center;justify-content:center;color:#A6ABBD;font-size:13px;background:#FAFBFD;box-shadow:none}
+.script-report-sec{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+.script-report-chap{display:block;font-size:28px;font-weight:700;line-height:1.2;color:#A8C0E8;letter-spacing:0.06em}
+.script-report-page.has-cover{justify-content:center;position:relative}
+.script-report-page.has-cover::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:repeating-linear-gradient(135deg,rgba(168,192,232,.42) 0 1px,transparent 1px 7px);-webkit-mask-image:linear-gradient(225deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.22) 28%,transparent 52%);mask-image:linear-gradient(225deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.22) 28%,transparent 52%)}
+.script-report-page.has-cover>*{position:relative;z-index:1}
+.script-report-cover{display:flex;flex-direction:column;gap:8px;width:66.666%;max-width:66.666%;align-self:center;text-align:left;box-sizing:border-box}
+.script-report-cover-rule{display:block;width:100%;height:2px;margin:4px 0 2px;border:0;background:#C9D7F2;border-radius:1px}
+.script-report-cover h1{width:100%;text-align:left}
+.script-report-nav{position:absolute;bottom:4px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #E4E7F0;background:#fff;color:#3D4258;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 6px 16px rgba(23,29,51,.10)}
+.script-report-nav:hover{background:#F6F7FB}
+.script-report-nav.prev{left:4px}
+.script-report-nav.next{right:4px}
+.script-report-nav[aria-disabled="true"]{opacity:.34;cursor:not-allowed;pointer-events:none;box-shadow:none}
 
 #dbg{position:fixed;right:20px;bottom:20px;z-index:60;font-family:'PingFang SC','Noto Sans SC',sans-serif;touch-action:none}
 #dbg-toggle{width:52px;height:52px;border-radius:50%;border:none;background:var(--jd-pk01);color:#fff;font-size:12px;font-weight:700;letter-spacing:0.5px;cursor:grab;box-shadow:0 10px 24px rgba(229,144,151,.45);user-select:none;-webkit-user-select:none}
@@ -233,6 +260,14 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
     <p>心情日记与写新日记会写入浏览器本地（localStorage），刷新不丢。后续可继续加预设状态。</p>
     <button type="button" id="dbg-clear" class="danger">清空所有数据</button>
     <button type="button" id="dbg-seed">恢复示例数据</button>
+    <button type="button" id="dbg-insight-report">模拟：洞察新报告</button>
+    <button type="button" id="dbg-script-report">模拟：人生脚本已出报告</button>
+    <button type="button" id="dbg-script-chat">模拟：人生脚本未出报告</button>
+    <button type="button" id="dbg-clear-tips">清除报告气泡提示</button>
+    <p>洞察「帮我总结」按钮</p>
+    <button type="button" id="dbg-sum-ready">总结：可点击</button>
+    <button type="button" id="dbg-sum-today">总结：今日已总结</button>
+    <button type="button" id="dbg-sum-none">总结：暂无新内容</button>
     <p>快捷键：Ctrl/⌘ + Shift + K 清空</p>
   </div>
   <button type="button" id="dbg-toggle" aria-expanded="false" aria-controls="dbg-panel">Debug</button>
@@ -678,6 +713,18 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
           </div>
           </sc-if>
 
+          <sc-if value="{{showScriptTip}}" hint-placeholder-val="{{ false }}">
+            <div class="anna-report-tip" role="status">
+              <button type="button" class="anna-report-tip-main" onClick="{{openScriptTip}}" aria-label="你的「人生脚本」报告已生成，发给Anna聊一聊">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg>
+                <span>你的「人生脚本」报告已生成，发给Anna聊一聊</span>
+              </button>
+              <button type="button" class="anna-report-tip-x" onClick="{{dismissScriptTip}}" aria-label="关闭提示" title="关闭">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+              </button>
+            </div>
+          </sc-if>
+
           <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px;">
             <label for="anna-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">问问 Anna</label>
             <textarea id="anna-ask" rows="2" value="{{annaDraft}}" onChange="{{onAnnaDraft}}" onKeyDown="{{onAnnaKeyDown}}" placeholder="问问 Anna" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
@@ -1056,7 +1103,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
               </div>
             </sc-if>
             <sc-if value="{{askDone}}" hint-placeholder-val="{{ false }}">
-              <p style="margin: 0; font-size: 13px; color: #808080; display: flex; align-items: center; gap: 8px;"><img class="anna-avatar sm" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">这周日记里提到的，都帮你整理好了。</p>
+              <p style="margin: 0; font-size: 13px; color: #808080; display: flex; align-items: center; gap: 8px;"><img class="anna-avatar sm" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">你在日记里提到的，都帮你整理好了。</p>
             </sc-if>
 
             <div style="display: grid; grid-template-columns: repeat(7, minmax(92px, 1fr)); gap: 6px; overflow-x: auto; border-top: 1px solid #F1F2F7; padding-top: 10px;">
@@ -1129,27 +1176,42 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
           <section aria-labelledby="h-ins" class="card-min-fill" style="background: rgba(255,255,255,0.9); border: 1px solid #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
             <div style="display: flex; align-items: baseline; gap: 10px;">
               <h2 id="h-ins" style="margin: 0; font-size: 18px; font-weight: 700; flex-grow: 1;">洞察</h2>
-              <button type="button" onClick="{{summarize}}" style="font-family: inherit; align-self: center; height: 32px; padding: 0 14px 0 5px; border-radius: 999px; border: 1.5px solid #A8C0EB; background: #EEF3FC; color: #628BDB; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer;"><img class="anna-avatar sm" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">{{sumLabel}}</button>
+              <button type="button" onClick="{{summarize}}" aria-disabled="{{sumDisabled}}" title="{{sumTitle}}" style="font-family: inherit; align-self: center; height: 32px; padding: 0 14px 0 5px; border-radius: 999px; border: 1.5px solid {{sumBorder}}; background: {{sumBg}}; color: {{sumFg}}; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: {{sumCursor}}; opacity: {{sumOpacity}};">
+                <img class="anna-avatar sm" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">{{sumLabel}}</button>
             </div>
             <p style="margin: 0; font-size: 15px; line-height: 1.9; color: #3D4258;">这周到现在，你记下了 {{recCount}} 段相处。和小雨在一起的两个晚上，高兴和被爱都在 8 分以上；去游泳的那天，「有成长」是这周最高的。和领导有关的两次，三项都偏低，尤其是被爱。</p>
             <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-              <div style="flex: 1 1 240px; background: #FBF4F6; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;">
-                <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 700;">让你变好的人和事</h3>
-                <sc-for list="{{good}}" as="g" hint-placeholder-count="3">
-                  <div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(30,34,53,0.06);">
-                    <span style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">{{g.name}}</span><span style="font-size: 12px; color: #808080;">{{g.meta}}</span></span>
-                    <span style="font-size: 17px; font-weight: 700;">{{g.score}}</span>
-                  </div>
-                </sc-for>
+              <div style="flex: 1 1 240px; background: #FBF4F6; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+                <h3 style="margin: 0; font-size: 15px; font-weight: 700; background: #F0E4E8; border-radius: 16px 16px 0 0; padding: 12px 16px; box-sizing: border-box;">让你变好的人和事</h3>
+                <div class="insight-list" style="padding: 6px 16px 14px; display: flex; flex-direction: column; gap: 4px;">
+                  <sc-for list="{{good}}" as="g" hint-placeholder-count="3">
+                    <div style="padding: 10px 0; display: flex; align-items: center; gap: 0;">
+                      <span style="flex-shrink: 0; min-width: 2.5em; font-size: 14px; font-weight: 600; line-height: 1.35; color: #191919;">{{g.who}}</span>
+                      <span aria-hidden="true" style="flex-shrink: 0; width: 1px; align-self: stretch; margin: 2px 10px; background: #C98A94;"></span>
+                      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                        <span style="font-size: 14px; font-weight: 500; line-height: 1.45; color: #191919;">{{g.what}}</span>
+                        <span style="font-size: 12px; color: #808080; line-height: 1.45;">见了{{g.times}}次，{{g.peak}} {{g.peakScore}}</span>
+                      </span>
+                      <span style="flex-shrink: 0; margin-left: 12px; font-size: 20px; font-weight: 700; line-height: 1; color: #C98A94;">{{g.score}}</span>
+                    </div>
+                  </sc-for>
+                </div>
               </div>
-              <div style="flex: 1 1 240px; background: #F4F5F8; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;">
-                <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 700;">本周的消耗</h3>
-                <sc-for list="{{drain}}" as="g" hint-placeholder-count="2">
-                  <div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(30,34,53,0.06);">
-                    <span style="flex-grow: 1; display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">{{g.name}}</span><span style="font-size: 12px; color: #808080;">{{g.meta}}</span></span>
-                    <span style="font-size: 17px; font-weight: 700;">{{g.score}}</span>
-                  </div>
-                </sc-for>
+              <div style="flex: 1 1 240px; background: #F4F5F8; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+                <h3 style="margin: 0; font-size: 15px; font-weight: 700; background: #E8EAEE; border-radius: 16px 16px 0 0; padding: 12px 16px; box-sizing: border-box;">本周的消耗</h3>
+                <div class="insight-list" style="padding: 6px 16px 14px; display: flex; flex-direction: column; gap: 4px;">
+                  <sc-for list="{{drain}}" as="g" hint-placeholder-count="2">
+                    <div style="padding: 10px 0; display: flex; align-items: center; gap: 0;">
+                      <span style="flex-shrink: 0; min-width: 2.5em; font-size: 14px; font-weight: 600; line-height: 1.35; color: #191919;">{{g.who}}</span>
+                      <span aria-hidden="true" style="flex-shrink: 0; width: 1px; align-self: stretch; margin: 2px 10px; background: #8A90A4;"></span>
+                      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                        <span style="font-size: 14px; font-weight: 500; line-height: 1.45; color: #191919;">{{g.what}}</span>
+                        <span style="font-size: 12px; color: #808080; line-height: 1.45;">见了{{g.times}}次，{{g.low}} {{g.lowScore}}</span>
+                      </span>
+                      <span style="flex-shrink: 0; margin-left: 12px; font-size: 20px; font-weight: 700; line-height: 1; color: #5C6378;">{{g.score}}</span>
+                    </div>
+                  </sc-for>
+                </div>
               </div>
             </div>
           </section>
@@ -1224,6 +1286,17 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
                 </div>
               </sc-if>
             </sc-if>
+            <sc-if value="{{showInsightTip}}" hint-placeholder-val="{{ false }}">
+              <div class="anna-report-tip" role="status" style="flex-shrink: 0;">
+                <button type="button" class="anna-report-tip-main" onClick="{{openInsightTip}}" aria-label="你有一份新的「洞察报告」，发给Anna聊一聊">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V11"></path><path d="M12 11c-3.2 0-5.5 2.2-5.5 4.5"></path><path d="M12 11c3.2 0 5.5 2.2 5.5 4.5"></path><path d="M12 8.5C10.2 6.2 9.5 4 12 2c2.5 2 1.8 4.2 0 6.5Z"></path><path d="M7 22h10"></path></svg>
+                  <span>你有一份新的「洞察报告」，发给Anna聊一聊</span>
+                </button>
+                <button type="button" class="anna-report-tip-x" onClick="{{dismissInsightTip}}" aria-label="关闭提示" title="关闭">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                </button>
+              </div>
+            </sc-if>
             <sc-if value="{{showChatExpandBtn}}" hint-placeholder-val="{{ true }}">
               <div style="flex-shrink: 0; display: flex; align-items: center; gap: 8px;">
                 <div style="flex: 1; min-width: 0; border: 1px solid #DADDE8; border-radius: 999px; padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; box-sizing: border-box;">
@@ -1262,35 +1335,108 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   <div class="page-body">
     <div data-side-nav-slot></div>
     <div class="page-center" style="overflow: hidden; padding: 64px 20px 24px 4px;">
-      <section aria-label="人生脚本对话" style="flex: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 24px; box-shadow: 0 10px 30px rgba(111,134,217,0.10); display: flex; flex-direction: column; overflow: hidden;">
-        <header style="flex-shrink: 0; padding: 18px 22px; border-bottom: 1px solid #F1F2F7; display: flex; align-items: center; gap: 12px;">
-          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1;">
-            <h1 style="margin: 0; font-size: 18px; font-weight: 700;">人生脚本</h1>
-            <p style="margin: 0; font-size: 13px; color: #808080;">一起展开你的人生故事</p>
-          </div>
-        </header>
-
-        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 22px; display: flex; flex-direction: column; gap: 16px; background: linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 40%);">
-          <sc-for list="{{messages}}" as="m" hint-placeholder-count="3">
-            <div style="display: flex; gap: 10px; align-items: flex-start; {{m.rowStyle}}">
-              <div style="max-width: 78%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 12px 14px; font-size: 15px; line-height: 1.7;">{{m.text}}</div>
+      <sc-if value="{{showScriptReport}}" hint-placeholder-val="{{ false }}">
+        <div class="script-report-shell" aria-label="人生脚本报告" data-script-report-shell>
+          <div class="script-report-stage">
+            <div class="script-report-spread {{reportSpreadClass}}">
+              <article class="script-report-page {{leftPage.emptyClass}} {{leftPage.pageClass}}" aria-label="{{leftPage.aria}}">
+                <sc-if value="{{leftPage.showEmpty}}" hint-placeholder-val="{{ false }}">
+                  <span>本页暂无内容</span>
+                </sc-if>
+                <sc-for list="{{leftPage.blocks}}" as="b" hint-placeholder-count="3">
+                  <sc-if value="{{b.isCover}}" hint-placeholder-val="{{ true }}">
+                    <header class="script-report-cover">
+                      <span style="font-size: 13px; font-weight: 500; color: #628BDB; letter-spacing: 0.02em;">人生脚本报告</span>
+                      <h1 style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.3; color: #191919;">{{b.title}}</h1>
+                      <hr class="script-report-cover-rule" aria-hidden="true">
+                    </header>
+                  </sc-if>
+                  <sc-if value="{{b.isSection}}" hint-placeholder-val="{{ false }}">
+                    <section class="script-report-sec" style="background: {{b.bg}}; border: {{b.border}};">
+                      <sc-if value="{{b.showChap}}" hint-placeholder-val="{{ true }}">
+                        <span class="script-report-chap">{{b.chapterLabel}}</span>
+                      </sc-if>
+                      <sc-if value="{{b.showTitle}}" hint-placeholder-val="{{ true }}">
+                        <h2 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; color: {{b.titleFg}};">{{b.title}}</h2>
+                      </sc-if>
+                      <sc-if value="{{b.hasContent}}" hint-placeholder-val="{{ true }}">
+                        <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #3D4258; white-space: pre-wrap;">{{b.content}}</p>
+                      </sc-if>
+                    </section>
+                  </sc-if>
+                </sc-for>
+              </article>
+              <sc-if value="{{showReportRight}}" hint-placeholder-val="{{ true }}">
+                <article class="script-report-page {{rightPage.emptyClass}} {{rightPage.pageClass}}" aria-label="{{rightPage.aria}}">
+                  <sc-if value="{{rightPage.showEmpty}}" hint-placeholder-val="{{ false }}">
+                    <span>本页暂无内容</span>
+                  </sc-if>
+                  <sc-for list="{{rightPage.blocks}}" as="b" hint-placeholder-count="3">
+                    <sc-if value="{{b.isCover}}" hint-placeholder-val="{{ false }}">
+                      <header class="script-report-cover">
+                        <span style="font-size: 13px; font-weight: 500; color: #628BDB; letter-spacing: 0.02em;">人生脚本报告</span>
+                        <h1 style="margin: 0; font-size: 36px; font-weight: 700; line-height: 1.3; color: #191919;">{{b.title}}</h1>
+                        <hr class="script-report-cover-rule" aria-hidden="true">
+                      </header>
+                    </sc-if>
+                    <sc-if value="{{b.isSection}}" hint-placeholder-val="{{ true }}">
+                      <section class="script-report-sec" style="background: {{b.bg}}; border: {{b.border}};">
+                        <sc-if value="{{b.showChap}}" hint-placeholder-val="{{ true }}">
+                          <span class="script-report-chap">{{b.chapterLabel}}</span>
+                        </sc-if>
+                        <sc-if value="{{b.showTitle}}" hint-placeholder-val="{{ true }}">
+                          <h2 style="margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; color: {{b.titleFg}};">{{b.title}}</h2>
+                        </sc-if>
+                        <sc-if value="{{b.hasContent}}" hint-placeholder-val="{{ true }}">
+                          <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #3D4258; white-space: pre-wrap;">{{b.content}}</p>
+                        </sc-if>
+                      </section>
+                    </sc-if>
+                  </sc-for>
+                </article>
+              </sc-if>
             </div>
-          </sc-for>
-        </div>
-
-        <div style="flex-shrink: 0; padding: 12px 22px 18px;">
-          <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF;">
-            <label for="script-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">和 Anna 聊聊人生脚本</label>
-            <textarea id="script-ask" rows="2" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKeyDown}}" placeholder="和 Anna 聊聊你的人生脚本…" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
-            <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-              <span style="flex-grow: 1;"></span>
-              <button type="button" onClick="{{send}}" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: {{sendBg}}; color: {{sendFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
-            </div>
           </div>
-          <p style="margin: 10px 0 0; text-align: center; font-size: 11px; color: #808080;">Anna 会结合你写过的日记来理解脚本 · 回答可能不准确</p>
+          <button type="button" class="script-report-nav prev" onClick="{{prevReportPage}}" aria-label="上一页" aria-disabled="{{reportPrevDisabled}}" title="上一页">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <button type="button" class="script-report-nav next" onClick="{{nextReportPage}}" aria-label="下一页" aria-disabled="{{reportNextDisabled}}" title="下一页">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
         </div>
-      </section>
+      </sc-if>
+
+      <sc-if value="{{showScriptChat}}" hint-placeholder-val="{{ true }}">
+        <section aria-label="人生脚本对话" style="flex: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; background: #FFFFFF; border: 1px solid #FFFFFF; border-radius: 24px; box-shadow: 0 10px 30px rgba(111,134,217,0.10); display: flex; flex-direction: column; overflow: hidden;">
+          <header style="flex-shrink: 0; padding: 18px 22px; border-bottom: 1px solid #F1F2F7; display: flex; align-items: center; gap: 12px;">
+            <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex-grow: 1;">
+              <h1 style="margin: 0; font-size: 18px; font-weight: 700;">人生脚本</h1>
+              <p style="margin: 0; font-size: 13px; color: #808080;">{{scriptSub}}</p>
+            </div>
+          </header>
+
+          <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 22px; display: flex; flex-direction: column; gap: 16px; background: linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 40%);">
+            <sc-for list="{{messages}}" as="m" hint-placeholder-count="3">
+              <div style="display: flex; gap: 10px; align-items: flex-start; {{m.rowStyle}}">
+                <div style="max-width: 78%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 12px 14px; font-size: 15px; line-height: 1.7;">{{m.text}}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="flex-shrink: 0; padding: 12px 22px 18px;">
+            <div style="border: 1px solid #DADDE8; border-radius: 20px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF;">
+              <label for="script-ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">和 Anna 聊聊人生脚本</label>
+              <textarea id="script-ask" rows="2" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKeyDown}}" placeholder="和 Anna 聊聊你的人生脚本…" style="border: none; outline: none; resize: none; background: transparent; font-family: inherit; font-size: 15px; line-height: 1.6; color: #191919; padding: 0;"></textarea>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="flex-grow: 1;"></span>
+                <button type="button" onClick="{{send}}" aria-label="发送" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: {{sendBg}}; color: {{sendFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+              </div>
+            </div>
+            <p style="margin: 10px 0 0; text-align: center; font-size: 11px; color: #808080;">Anna 会结合你写过的日记来理解脚本 · 回答可能不准确</p>
+          </div>
+        </section>
+      </sc-if>
     </div>
   </div>
 </div>
@@ -2042,8 +2188,25 @@ function defaultStore() {
       }
     ],
     writeDraft: Object.assign({}, SEED_WRITE),
-    counselorSent: false
+    counselorSent: false,
+    insightSum: { day: '', sig: '', at: '' },
+    reportTips: { insight: false, script: false, scriptReady: false }
   };
+}
+function todayKey() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function diaryInsightSig() {
+  var entries = ProtoStore.getEntries();
+  if (!entries.length) return '0';
+  var best = entries[0];
+  for (var i = 1; i < entries.length; i++) {
+    var t = new Date(entries[i].updatedAt || entries[i].createdAt || 0).getTime();
+    var bt = new Date(best.updatedAt || best.createdAt || 0).getTime();
+    if (t >= bt) best = entries[i];
+  }
+  return entries.length + ':' + (best.id || '') + ':' + (best.updatedAt || best.createdAt || '');
 }
 var ProtoStore = {
   read: function () {
@@ -2055,6 +2218,8 @@ var ProtoStore = {
       if (!data.writeDraft) data.writeDraft = Object.assign({}, SEED_WRITE);
       if (!Array.isArray(data.deleted)) data.deleted = [];
       if (typeof data.counselorSent !== 'boolean') data.counselorSent = false;
+      if (!data.insightSum || typeof data.insightSum !== 'object') data.insightSum = { day: '', sig: '', at: '' };
+      if (!data.reportTips || typeof data.reportTips !== 'object') data.reportTips = { insight: false, script: false, scriptReady: false };
       var seedById = {};
       SEED_ENTRIES.forEach(function (e) { seedById[e.id] = e; });
       data.entries = data.entries.map(function (e) {
@@ -2227,8 +2392,38 @@ var ProtoStore = {
       entries: [],
       deleted: [],
       writeDraft: { id: uid('write'), title: '', body: '', marked: false, createdAt: now, updatedAt: now },
-      counselorSent: false
+      counselorSent: false,
+      insightSum: { day: '', sig: '', at: '' },
+      reportTips: { insight: false, script: false, scriptReady: false }
     });
+  },
+  getInsightSum: function () {
+    var sum = this.read().insightSum || {};
+    return {
+      day: String(sum.day || ''),
+      sig: String(sum.sig || ''),
+      at: String(sum.at || '')
+    };
+  },
+  setInsightSum: function (patch) {
+    var data = this.read();
+    data.insightSum = Object.assign({}, data.insightSum || { day: '', sig: '', at: '' }, patch || {});
+    this.write(data);
+    return data.insightSum;
+  },
+  getReportTips: function () {
+    var tips = this.read().reportTips || {};
+    return {
+      insight: !!tips.insight,
+      script: !!tips.script,
+      scriptReady: !!tips.scriptReady
+    };
+  },
+  setReportTips: function (patch) {
+    var data = this.read();
+    data.reportTips = Object.assign({}, data.reportTips || { insight: false, script: false, scriptReady: false }, patch || {});
+    this.write(data);
+    return data.reportTips;
   },
   markCounselorSent: function () {
     var data = this.read();
@@ -2673,6 +2868,16 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfWeb, [
   showAnna: !!this.state.anna,
   showAnnaFab: !this.state.anna,
   toggleAnna: function () { selfWeb.setState({ anna: !selfWeb.state.anna }); },
+  showScriptTip: !!ProtoStore.getReportTips().script && !!this.state.anna,
+  dismissScriptTip: function () {
+    ProtoStore.setReportTips({ script: false });
+    selfWeb.setState({ tipTick: (selfWeb.state.tipTick || 0) + 1 });
+  },
+  openScriptTip: function () {
+    ProtoStore.setReportTips({ script: false });
+    selfWeb.setState({ tipTick: (selfWeb.state.tipTick || 0) + 1 });
+    location.hash = 'WebScript';
+  },
   hasEntries: entries.length > 0,
   hasAnnaNotes: annaNotes.length > 0,
   hasTrash: trashItems.length > 0,
@@ -3176,7 +3381,7 @@ constructor(props) {
     if (e.id === draft.id && e.sentToCounselor) sent = true;
   });
   this.state = {
-    anna: true, annaChat: [], annaDraft: '', exportMenu: false,
+    anna: false, annaChat: [], annaDraft: '', exportMenu: false,
     marked: !!draft.marked && !sent,
     sentToCounselor: sent,
     title: draft.title || '',
@@ -3280,7 +3485,7 @@ constructor(props) {
   this.state = {
     annaChat: [], annaDraft: '', chatExpanded: false,
     added: {}, skipped: {}, adding: null, weekOffset: 0, monthOffset: 0, cal: false, calSel: 30,
-    score: { a: 0, b: 0, c: 0 }, plans: ['周末回一趟家，陪妈妈吃顿饭'], draft: ''
+    score: { a: 0, b: 0, c: 0 }, plans: ['周末回一趟家，陪妈妈吃顿饭'], draft: '', sumTick: 0
   };
 }
 renderVals() {
@@ -3470,6 +3675,12 @@ var canPrevRange = inCal ? canPrevMonth : canPrevWeek;
 var canNextRange = inCal ? canNextMonth : canNextWeek;
 var isTodaySel = viewMonth === TODAY_MONTH && calSel === TODAY;
 var calTitle = viewMonth + '月' + calSel + '日 · 周' + WK[(viewFirst + calSel - 1) % 7] + (isTodaySel ? '（今天）' : '');
+var insightSum = ProtoStore.getInsightSum();
+var diaryCount = ProtoStore.getEntries().length;
+var diarySig = diaryInsightSig();
+var usedToday = insightSum.day === todayKey();
+var hasNewDiary = !insightSum.sig || insightSum.sig !== diarySig;
+var canSummarize = diaryCount > 0 && !usedToday && hasNewDiary;
 return Object.assign(entryStats(ProtoStore.getEntries()), {
   rangeLabel: rangeLabel,
   prevRangeFg: canPrevRange ? '#3D4258' : '#A6ABBD',
@@ -3527,10 +3738,40 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
   va: fmt(st.score.a), vb: fmt(st.score.b), vc: fmt(st.score.c),
   onA: function (e) { setScore('a', e); }, onB: function (e) { setScore('b', e); }, onC: function (e) { setScore('c', e); },
   cancelAdd: function () { self.setState({ adding: null }); },
-  sumLabel: st.summed ? '已更新 · 刚刚' : '帮我总结',
-  summarize: function () { self.setState({ summed: true }); },
-  good: [{ name: '小雨 · 吃饭、散步', meta: '见了 2 次 · 被爱 9.0', score: '8.0' }, { name: '自己去游泳', meta: '周三 · 有成长 8', score: '7.3' }],
-  drain: [{ name: '领导 · 周会和一对一', meta: '2 次 · 被爱 1.5', score: '2.8' }, { name: '和妈妈打电话', meta: '周二 · 有成长 3', score: '4.3' }],
+  sumLabel: (function () {
+    if (canSummarize) return '帮我总结';
+    if (usedToday) return '今日已总结';
+    return '暂无新内容';
+  })(),
+  sumDisabled: canSummarize ? 'false' : 'true',
+  sumTitle: canSummarize
+    ? '根据最新日记生成洞察（每日 1 次）'
+    : (usedToday ? '今日额度已用完，有新日记后明天可再总结' : '暂无新内容可总结'),
+  sumBorder: canSummarize ? '#A8C0EB' : '#DADDE8',
+  sumBg: canSummarize ? '#EEF3FC' : '#F6F7FB',
+  sumFg: canSummarize ? '#628BDB' : '#A6ABBD',
+  sumCursor: canSummarize ? 'pointer' : 'not-allowed',
+  sumOpacity: canSummarize ? '1' : '0.85',
+  summarize: function () {
+    var insightNow = ProtoStore.getInsightSum();
+    var dayNow = todayKey();
+    var sigNow = diaryInsightSig();
+    var entriesNow = ProtoStore.getEntries();
+    if (!entriesNow.length) return;
+    if (insightNow.day === dayNow) return;
+    if (insightNow.sig && insightNow.sig === sigNow) return;
+    ProtoStore.setInsightSum({ day: dayNow, sig: sigNow, at: new Date().toISOString() });
+    ProtoStore.setReportTips({ insight: true });
+    self.setState({ sumTick: (self.state.sumTick || 0) + 1, tipTick: (self.state.tipTick || 0) + 1 });
+  },
+  good: [
+    { who: '小雨', what: '吃饭、散步', times: '2', peak: '被爱', peakScore: '9.0', score: '8.0' },
+    { who: '自己', what: '去游泳', times: '1', peak: '有成长', peakScore: '8', score: '7.3' }
+  ],
+  drain: [
+    { who: '领导', what: '周会和一对一', times: '2', low: '被爱', lowScore: '1.5', score: '2.8' },
+    { who: '妈妈', what: '打电话', times: '1', low: '有成长', lowScore: '3', score: '4.3' }
+  ],
   plans: st.plans.map(function (t, i) {
     return {
       n: String(i + 1) + '.',
@@ -3565,10 +3806,407 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
   chatFlex: st.chatExpanded ? '1 1 0' : '0 0 auto',
   annaPad: st.chatExpanded ? '12px 14px' : '8px 10px 10px',
   annaGap: st.chatExpanded ? '14px' : '0',
-  toggleChatExpand: function () { self.setState({ chatExpanded: !self.state.chatExpanded }); }
+  toggleChatExpand: function () { self.setState({ chatExpanded: !self.state.chatExpanded }); },
+  showInsightTip: !!ProtoStore.getReportTips().insight,
+  dismissInsightTip: function () {
+    ProtoStore.setReportTips({ insight: false });
+    self.setState({ tipTick: (self.state.tipTick || 0) + 1 });
+  },
+  openInsightTip: function () {
+    ProtoStore.setReportTips({ insight: false });
+    var next = (self.state.annaChat || []).concat([
+      { role: 'anna', text: '这周的洞察报告已经整理好了：和小雨相处时高兴与被爱都偏高；游泳那天「有成长」最高；和领导相关的两次整体偏低。想先从哪一块细聊？' }
+    ]);
+    self.setState({ annaChat: next, chatExpanded: true, tipTick: (self.state.tipTick || 0) + 1 });
+  }
 });
 }
 };
+
+/**
+ * 人生脚本报告 API 结构（与线上一致）：
+ * {
+ *   report_type, title,
+ *   sections: [{ id, title, content }],
+ *   key_quotes_for_vali?: [{ chapter, quote }]
+ * }
+ * mock 来源：线上真实报告 userlife.txt → 简体中文
+ */
+var MOCK_SCRIPT_REPORT = {
+  report_type: '3',
+  title: '有空间休息，也有空间选择',
+  sections: [
+    {
+      id: '1',
+      title: '核心隐喻',
+      content: '《我的世界》吸引你，是因为它开阔、限制少，玩法很多，还能和朋友、弟弟一起玩。这或许可以当作你故事的一种图像：既能保有选择的空间，又能与人共享某些东西。它是值得继续探索的意象，而不是某种隐藏含义的「证据」。你也喜欢恐怖游戏和它们的粉丝圈，只是因为你感兴趣；这些兴趣不必非要代表别的什么。'
+    },
+    {
+      id: '2',
+      title: '生存策略与隐性规则',
+      content: '小时候难过时，你多半记得自己会走开，用电子设备分心。如今，YouTube 也帮你把难受的念头推远一点；不过你的疲惫、以及很难从床上起来，本身就值得被认真对待。\n\n想到怎样让父母高兴时，你想到的是听话、做家务。你记得一些平常的家庭规矩，但并没有清晰地感到：必须成为某一种人，才配被爱。这里的信息还不足以自信地命名一条「隐性规则」；记忆里的空白，也不能当成「一定有问题」的证据。'
+    },
+    {
+      id: '3',
+      title: '关系蓝图',
+      content: '爸爸常常在工作或休息，妈妈打理家务。你记得自己通常是一个人把情绪安顿下来；同时也有一个清晰画面：爸爸和你一起躺在书桌下面。那一刻的话语和感受，如今已经不太清楚了。\n\n今天，人际关系有时让你觉得空虚、耗尽。你澄清过：这种吃力不只是「太亲密」——听觉过敏、大声说话、交谈引起的头疼，以及社交焦虑，都会让与人相处变得疲惫。这些当下的限制很重要，不该被简单解释成「童年模式」。我们还没有足够细节，去描述一个反复出现的关系场景。'
+    },
+    {
+      id: '4',
+      title: '故事正往何处去',
+      content: '因为自杀念头，你离开大学后，生活变得小了很多。没有了外部结构，你现在的一天大多发生在床上：睡觉、试着睡着，或看 YouTube 来躲开痛苦的念头。关于未来的问题我们先放下了，而不是在你如此艰难时，硬要你想象一个结局。这是在描述你正在经历的处境，不是在预测你的人生会变成什么样。'
+    },
+    {
+      id: '5',
+      title: '一路托住你的力量',
+      content: '当被问到是什么托着你走过来时，你提到了对死亡的恐惧，以及对伤害别人、让人失望的恐惧。这些恐惧帮你留在了这里，但你值得得到比「只靠恐惧撑着」更多的支持。对话里没有立刻浮现某个特别支持你的人；这仍是故事里开放的一部分，而不是「没人在乎你」的证据。'
+    },
+    {
+      id: '6',
+      title: '一份新的许可（给你与咨询师的会面）',
+      content: '「我可以需要安静、被照顾，以及尊重我界限的陪伴。我不必硬撑着忍痛，也不必把童年记得完美，才有资格让眼下的困难被认真对待。」这是一份可以与咨询师一起探索的许可；与此同时，你描述的自杀念头与疲惫，也需要合格心理健康专业人士的支持。'
+    },
+    {
+      id: '7',
+      title: '对你说的话',
+      content: 'oliver，你很清楚自己记得什么、不记得什么，即使我的问题已经超出了你此刻能触及的范围。你也纠正过我对「社交疲惫」的理解，说明声音和交谈会带来真实的疼痛。这两点都很重要：你的故事需要给不确定性留出空间，也需要给那些你亲身知道的限制留出空间。希望这些文字能帮你被理解，而不必一再解释、越过那些界限。'
+    },
+    {
+      id: 'end',
+      title: '给咨询师的一份材料',
+      content: '如果你愿意把这份报告分享给咨询师，它可以成为一个起点：你早年习惯独自找安慰，也曾享受自由与共同游戏；而今，疲惫与声音敏感正塑造着你的日常。它也标明了记忆不确定的地方，好让那些空白保持开放，而不是被臆测填满。如果你希望她看到，可以点分享；这份邀请本身不会发送任何内容，选择权仍在你。'
+    }
+  ],
+  key_quotes_for_vali: [
+    { chapter: 2, quote: '我不记得自己真的会去找父母谈心里的事。' },
+    { chapter: 3, quote: '我想不起来什么了，大概就是听话、把家务做完。' },
+    { chapter: 4, quote: '大概是因为它几乎没有限制、很开阔，感觉像一个游戏里装着很多游戏。而且我会和朋友、弟弟一起玩。' }
+  ]
+};
+
+function normalizeScriptReport(raw) {
+  var data = raw && typeof raw === 'object' ? raw : MOCK_SCRIPT_REPORT;
+  var sections = Array.isArray(data.sections) ? data.sections : [];
+  var quotes = Array.isArray(data.key_quotes_for_vali) ? data.key_quotes_for_vali : [];
+  return {
+    report_type: String(data.report_type || ''),
+    title: String(data.title || '人生脚本报告'),
+    sections: sections.map(function (sec, i) {
+      var id = String(sec && sec.id != null ? sec.id : String(i + 1));
+      var isEnd = id === 'end';
+      var isNote = id === '7' || /对你说的话|note|心意|寄语/i.test(String(sec && sec.title || ''));
+      return {
+        id: id,
+        title: String(sec && sec.title || ''),
+        content: String(sec && sec.content || ''),
+        bg: isEnd ? '#EEF3FC' : (isNote ? '#FCEEF2' : '#F6F7FB'),
+        border: isEnd ? '1px solid #D7E3F7' : '1px solid transparent',
+        titleFg: isEnd ? '#4A6FBF' : '#191919'
+      };
+    }),
+    keyQuotes: quotes.map(function (q) {
+      return {
+        chapter: q && q.chapter != null ? String(q.chapter) : '',
+        quote: String(q && q.quote || '')
+      };
+    })
+  };
+}
+
+function scriptReportWantsDual() {
+  var center = document.querySelector('#app .page-center');
+  var w = center ? center.clientWidth : window.innerWidth;
+  // 两页至少各约 300px + 间距；窄于该宽度改单页
+  return w >= 700;
+}
+
+function scriptReportPageMetrics(dual) {
+  var center = document.querySelector('#app .page-center');
+  var stage = document.querySelector('#app .script-report-stage');
+  var cw = center ? center.clientWidth : Math.max(320, window.innerWidth - 300);
+  var padX = 24;
+  var gap = 14;
+  var usable = Math.max(280, cw - padX);
+  var pageW = dual ? Math.floor((usable - gap) / 2) : Math.min(720, usable);
+  var pageH;
+  if (stage && stage.clientHeight > 80) {
+    pageH = stage.clientHeight;
+  } else {
+    pageH = Math.max(320, window.innerHeight - 64 - 24 - 56 - 20);
+  }
+  return { pageW: pageW, pageH: pageH };
+}
+
+function scriptReportSplitParagraphs(content) {
+  var text = String(content || '').replace(/\r\n/g, '\n').trim();
+  if (!text) return [];
+  var parts = text.split(/\n\s*\n+/);
+  if (parts.length === 1) parts = text.split(/\n/);
+  return parts.map(function (p) { return p.trim(); }).filter(Boolean);
+}
+
+function scriptReportMakeSecBlock(base, paras, showHead) {
+  var content = (paras || []).join('\n\n');
+  return {
+    isCover: false,
+    isSection: true,
+    title: base.title || '',
+    content: content,
+    hasContent: !!content,
+    chapterLabel: base.chapterLabel || '',
+    showChap: !!showHead,
+    showTitle: !!showHead,
+    titleFg: base.titleFg || '#191919',
+    bg: base.bg || '#F6F7FB',
+    border: base.border || '1px solid transparent'
+  };
+}
+
+function scriptReportSoftBreak(text, maxLen) {
+  if (maxLen >= text.length) return maxLen;
+  if (maxLen < 1) return 1;
+  var windowStart = Math.max(1, maxLen - 24);
+  for (var i = maxLen; i >= windowStart; i--) {
+    if (/[。！？；.!?;\s，、]/.test(text.charAt(i - 1))) return i;
+  }
+  return maxLen;
+}
+
+function scriptReportFlowBlocks(report) {
+  var blocks = [{
+    isCover: true,
+    isSection: false,
+    title: report.title || '人生脚本报告',
+    content: '',
+    chapterLabel: '',
+    titleFg: '#191919',
+    bg: 'transparent',
+    border: 'none'
+  }];
+  (report.sections || []).forEach(function (sec, idx) {
+    var n = idx + 1;
+    blocks.push({
+      isCover: false,
+      isSection: true,
+      title: sec.title || '',
+      content: sec.content || '',
+      chapterLabel: n < 10 ? '0' + n : String(n),
+      titleFg: sec.titleFg || '#191919',
+      bg: sec.bg || '#F6F7FB',
+      border: sec.border || '1px solid transparent',
+      paragraphs: scriptReportSplitParagraphs(sec.content || '')
+    });
+  });
+  return blocks;
+}
+
+function scriptReportMeasureNode(block) {
+  if (block.isCover) {
+    var cover = document.createElement('header');
+    cover.className = 'script-report-cover';
+    cover.innerHTML =
+      '<span style="font-size:13px;font-weight:500;color:#628BDB;letter-spacing:0.02em;">人生脚本报告</span>' +
+      '<h1 style="margin:0;font-size:36px;font-weight:700;line-height:1.3;color:#191919;width:100%;text-align:left;">' + escapeHtml(block.title) + '</h1>' +
+      '<hr class="script-report-cover-rule" aria-hidden="true">';
+    return cover;
+  }
+  var sec = document.createElement('section');
+  sec.className = 'script-report-sec';
+  sec.style.background = block.bg || '#F6F7FB';
+  sec.style.border = block.border || '1px solid transparent';
+  var html = '';
+  if (block.showChap) {
+    html += '<span class="script-report-chap">' + escapeHtml(block.chapterLabel || '') + '</span>';
+  }
+  if (block.showTitle) {
+    html += '<h2 style="margin:0;font-size:20px;font-weight:700;line-height:1.35;color:' + escapeHtml(block.titleFg || '#191919') + ';">' + escapeHtml(block.title) + '</h2>';
+  }
+  if (block.hasContent !== false && block.content) {
+    html += '<p style="margin:0;font-size:14px;line-height:1.75;color:#3D4258;white-space:pre-wrap;">' + escapeHtml(block.content) + '</p>';
+  }
+  sec.innerHTML = html;
+  return sec;
+}
+
+function buildScriptReportPages(report, dual) {
+  var metrics = scriptReportPageMetrics(dual);
+  var pageW = metrics.pageW;
+  var pageH = Math.max(240, metrics.pageH);
+  var blocks = scriptReportFlowBlocks(report);
+  var host = document.createElement('div');
+  host.setAttribute('aria-hidden', 'true');
+  host.style.cssText = [
+    'position:absolute',
+    'left:-99999px',
+    'top:0',
+    'visibility:hidden',
+    'pointer-events:none',
+    'box-sizing:border-box',
+    'width:' + pageW + 'px',
+    'padding:22px 24px 28px',
+    'display:flex',
+    'flex-direction:column',
+    'gap:14px',
+    'overflow:hidden',
+    'font-family:"PingFang SC","Noto Sans SC",sans-serif'
+  ].join(';');
+  document.body.appendChild(host);
+
+  var pages = [];
+  var cur = [];
+
+  function paint() {
+    host.innerHTML = '';
+    for (var i = 0; i < cur.length; i++) {
+      host.appendChild(scriptReportMeasureNode(cur[i]));
+    }
+  }
+
+  function pageFits(candidateBlocks) {
+    host.innerHTML = '';
+    for (var i = 0; i < candidateBlocks.length; i++) {
+      host.appendChild(scriptReportMeasureNode(candidateBlocks[i]));
+    }
+    return host.scrollHeight <= pageH + 0.5;
+  }
+
+  function flush(isCoverPage) {
+    if (!cur.length) return;
+    pages.push({
+      blocks: cur.slice(),
+      showEmpty: false,
+      emptyClass: '',
+      pageClass: isCoverPage ? 'has-cover' : '',
+      aria: isCoverPage ? '封面' : ('报告第' + (pages.length + 1) + '页')
+    });
+    cur = [];
+    host.innerHTML = '';
+  }
+
+  function maxParasFit(base, paras, showHead) {
+    var best = 0;
+    for (var n = 1; n <= paras.length; n++) {
+      var trial = scriptReportMakeSecBlock(base, paras.slice(0, n), showHead);
+      if (pageFits(cur.concat([trial]))) best = n;
+      else break;
+    }
+    return best;
+  }
+
+  function takeOversizedPara(base, para, showHead) {
+    // 单段仍超高：按字符拆到能放下为止
+    var lo = 1;
+    var hi = para.length;
+    var best = 1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      var trial = scriptReportMakeSecBlock(base, [para.slice(0, mid)], showHead);
+      if (pageFits([trial])) {
+        best = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    best = scriptReportSoftBreak(para, best);
+    if (best < 1) best = 1;
+    return best;
+  }
+
+  function placeSection(base) {
+    var paras = (base.paragraphs && base.paragraphs.length)
+      ? base.paragraphs.slice()
+      : (base.content ? [String(base.content)] : ['']);
+    var whole = scriptReportMakeSecBlock(base, paras, true);
+
+    // 当前页已有内容时：整章放不下则整章挪到下一页
+    if (cur.length && !pageFits(cur.concat([whole]))) {
+      flush();
+    }
+
+    // 空页仍放不下整章 → 按段落拆分（每页至少一个章节片段）
+    if (!pageFits(cur.concat([whole]))) {
+      var remaining = paras.slice();
+      var showHead = true;
+      while (remaining.length) {
+        if (cur.length && !maxParasFit(base, remaining, showHead)) {
+          flush();
+        }
+        var take = maxParasFit(base, remaining, showHead);
+        if (!take) {
+          // 首段单独都超高
+          var para = remaining[0];
+          var cut = takeOversizedPara(base, para, showHead);
+          var piece = scriptReportMakeSecBlock(base, [para.slice(0, cut)], showHead);
+          cur.push(piece);
+          paint();
+          remaining[0] = para.slice(cut).trim();
+          if (!remaining[0]) remaining.shift();
+          showHead = false;
+          if (remaining.length) flush();
+          continue;
+        }
+        cur.push(scriptReportMakeSecBlock(base, remaining.slice(0, take), showHead));
+        paint();
+        remaining = remaining.slice(take);
+        showHead = false;
+        if (remaining.length) flush();
+      }
+      return;
+    }
+
+    cur.push(whole);
+    paint();
+  }
+
+  for (var i = 0; i < blocks.length; i++) {
+    var block = blocks[i];
+    if (block.isCover) {
+      flush();
+      cur.push(block);
+      flush(true);
+      continue;
+    }
+    placeSection(block);
+  }
+  flush();
+  document.body.removeChild(host);
+
+  if (!pages.length) {
+    pages.push({
+      blocks: [],
+      showEmpty: true,
+      emptyClass: 'is-empty',
+      pageClass: '',
+      aria: '空白页'
+    });
+  }
+  return pages;
+}
+
+function scriptReportPageSlot(page) {
+  if (!page) {
+    return {
+      blocks: [],
+      showEmpty: true,
+      emptyClass: 'is-empty',
+      pageClass: '',
+      aria: '空白页'
+    };
+  }
+  return {
+    blocks: page.blocks || [],
+    showEmpty: !!page.showEmpty,
+    emptyClass: page.emptyClass || '',
+    pageClass: page.pageClass || '',
+    aria: page.aria || '报告页'
+  };
+}
+
+function scriptReportLayoutKey(dual) {
+  var m = scriptReportPageMetrics(dual);
+  return (dual ? '2' : '1') + ':' + m.pageW + 'x' + m.pageH;
+}
 
 DC_PAGES["WebScript"] = class extends DCLogic {
 constructor(props) {
@@ -3578,7 +4216,11 @@ constructor(props) {
     messages: [
       { role: 'anna', text: '你好。人生脚本，是我们从小慢慢写下、又常常在不知不觉中复演的人生剧本。想从哪里开始聊？' },
       { role: 'anna', text: '你可以讲一件最近反复出现的处境，或者一个你对自己常有的期待。我们一起看看，背后是不是有一条旧的脚本。' }
-    ]
+    ],
+    scriptReport: null,
+    reportPageIndex: 0,
+    reportDual: null,
+    reportLayoutKey: ''
   };
 }
 renderVals() {
@@ -3594,6 +4236,24 @@ function pushUser(text) {
   ]);
   self.setState({ messages: next, draft: '' });
 }
+var tips = ProtoStore.getReportTips();
+var report = normalizeScriptReport(st.scriptReport || (tips.scriptReady ? MOCK_SCRIPT_REPORT : null));
+var dual = st.reportDual == null ? scriptReportWantsDual() : !!st.reportDual;
+var pages = tips.scriptReady ? buildScriptReportPages(report, dual) : [];
+var maxLeaf = Math.max(0, pages.length - 1);
+var leaf = Math.max(0, Math.min(st.reportPageIndex || 0, maxLeaf));
+var step = dual ? 2 : 1;
+var spreadStart = dual ? leaf - (leaf % 2) : leaf;
+var leftPage = scriptReportPageSlot(pages[spreadStart]);
+var rightRaw = dual ? pages[spreadStart + 1] : null;
+var rightPage = scriptReportPageSlot(rightRaw);
+var canPrev = spreadStart > 0;
+var canNext = dual ? (spreadStart + 2 <= maxLeaf) : (spreadStart < maxLeaf);
+var pagerEnd = dual ? Math.min(spreadStart + (rightRaw ? 1 : 0), maxLeaf) + 1 : (spreadStart + 1);
+var pagerStart = spreadStart + 1;
+var reportPagerLabel = dual && rightRaw
+  ? (pagerStart + '–' + pagerEnd + ' / ' + pages.length)
+  : (pagerStart + ' / ' + Math.max(1, pages.length));
 return Object.assign({}, stats, {
   messages: st.messages.map(function (m) {
     var isAnna = m.role !== 'user';
@@ -3606,6 +4266,26 @@ return Object.assign({}, stats, {
       radius: isAnna ? '4px 16px 16px 16px' : '16px 4px 16px 16px'
     };
   }),
+  showScriptReport: !!tips.scriptReady,
+  showScriptChat: !tips.scriptReady,
+  scriptSub: '一起展开你的人生故事',
+  reportTitle: report.title,
+  reportSections: report.sections,
+  reportSpreadClass: dual ? '' : 'is-single',
+  showReportRight: dual,
+  leftPage: leftPage,
+  rightPage: rightPage,
+  reportPagerLabel: reportPagerLabel,
+  reportPrevDisabled: !canPrev,
+  reportNextDisabled: !canNext,
+  prevReportPage: function () {
+    if (!canPrev) return;
+    self.setState({ reportPageIndex: Math.max(0, spreadStart - step), reportDual: dual });
+  },
+  nextReportPage: function () {
+    if (!canNext) return;
+    self.setState({ reportPageIndex: Math.min(maxLeaf, spreadStart + step), reportDual: dual });
+  },
   draft: st.draft || '',
   onDraft: function (e) { self.setState({ draft: String(e.target.value) }); },
   onKeyDown: function (e) {
@@ -3640,7 +4320,7 @@ return Object.assign({}, stats, {
       body: '',
       marked: false,
       exportMenu: false,
-      anna: true,
+      anna: false,
       createdAt: draft.createdAt,
       updatedAt: draft.updatedAt
     });
@@ -3821,6 +4501,9 @@ return Object.assign({}, stats, {
         });
         ed.addEventListener('keyup', function () { RichEdit.refreshToolbar(); });
       }
+    }
+    if (current === 'WebScript') {
+      requestAnimationFrame(function () { syncScriptReportLayout(); });
     }
   };
 
@@ -4062,7 +4745,31 @@ return Object.assign({}, stats, {
   var dbgToggle = document.getElementById('dbg-toggle');
   var dbgClear = document.getElementById('dbg-clear');
   var dbgSeed = document.getElementById('dbg-seed');
+  var dbgInsightReport = document.getElementById('dbg-insight-report');
+  var dbgScriptReport = document.getElementById('dbg-script-report');
+  var dbgScriptChat = document.getElementById('dbg-script-chat');
+  var dbgClearTips = document.getElementById('dbg-clear-tips');
+  function goScriptPage() {
+    dbg.classList.remove('open');
+    dbgToggle.setAttribute('aria-expanded', 'false');
+    if (current === 'WebScript') dcRender();
+    else location.hash = 'WebScript';
+  }
+  var dbgSumReady = document.getElementById('dbg-sum-ready');
+  var dbgSumToday = document.getElementById('dbg-sum-today');
+  var dbgSumNone = document.getElementById('dbg-sum-none');
   var DBG_POS_KEY = 'proto-dbg-pos';
+  function goHappyWithSumTick() {
+    if (!instances.WebHappy) instances.WebHappy = new DC_PAGES.WebHappy({});
+    instances.WebHappy.state = Object.assign({}, instances.WebHappy.state, {
+      sumTick: (instances.WebHappy.state.sumTick || 0) + 1,
+      tipTick: (instances.WebHappy.state.tipTick || 0) + 1
+    });
+    dbg.classList.remove('open');
+    dbgToggle.setAttribute('aria-expanded', 'false');
+    if (current === 'WebHappy') dcRender();
+    else location.hash = 'WebHappy';
+  }
   var dbgDrag = { active: false, moved: false, sx: 0, sy: 0, left: 0, top: 0 };
   function clampDbgPos(left, top) {
     var w = dbg.offsetWidth || 52;
@@ -4136,9 +4843,21 @@ return Object.assign({}, stats, {
     dbgToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) syncDbgPanelSide();
   });
+  function syncScriptReportLayout() {
+    if (current !== 'WebScript') return;
+    var tips = ProtoStore.getReportTips();
+    if (!tips.scriptReady) return;
+    var inst = instances.WebScript;
+    if (!inst) return;
+    var wantDual = scriptReportWantsDual();
+    var layoutKey = scriptReportLayoutKey(wantDual);
+    if (inst.state.reportDual === wantDual && inst.state.reportLayoutKey === layoutKey) return;
+    inst.setState({ reportDual: wantDual, reportLayoutKey: layoutKey });
+  }
   window.addEventListener('resize', function () {
     var rect = dbg.getBoundingClientRect();
     if (dbg.style.left) applyDbgPos(rect.left, rect.top);
+    syncScriptReportLayout();
   });
   function hardReload(hash) {
     Object.keys(instances).forEach(function (k) { delete instances[k]; });
@@ -4151,6 +4870,98 @@ return Object.assign({}, stats, {
     hardReload('Web');
   }
   dbgClear.addEventListener('click', clearAllData);
+  if (dbgInsightReport) {
+    dbgInsightReport.addEventListener('click', function () {
+      ProtoStore.setReportTips({ insight: true });
+      ProtoStore.setInsightSum({
+        day: todayKey(),
+        sig: diaryInsightSig(),
+        at: new Date().toISOString()
+      });
+      if (!instances.WebHappy) instances.WebHappy = new DC_PAGES.WebHappy({});
+      instances.WebHappy.state = Object.assign({}, instances.WebHappy.state, {
+        tipTick: (instances.WebHappy.state.tipTick || 0) + 1
+      });
+      dbg.classList.remove('open');
+      dbgToggle.setAttribute('aria-expanded', 'false');
+      if (current === 'WebHappy') dcRender();
+      else location.hash = 'WebHappy';
+    });
+  }
+  if (dbgScriptReport) {
+    dbgScriptReport.addEventListener('click', function () {
+      ProtoStore.setReportTips({ script: true, scriptReady: true });
+      if (!instances.Web) instances.Web = new DC_PAGES.Web({});
+      instances.Web.state = Object.assign({}, instances.Web.state, {
+        anna: true,
+        tipTick: (instances.Web.state.tipTick || 0) + 1
+      });
+      if (!instances.WebScript) instances.WebScript = new DC_PAGES.WebScript({});
+      instances.WebScript.state.scriptReport = MOCK_SCRIPT_REPORT;
+      instances.WebScript.state.reportPageIndex = 0;
+      instances.WebScript.state.reportDual = scriptReportWantsDual();
+      instances.WebScript.state.reportLayoutKey = '';
+      goScriptPage();
+    });
+  }
+  if (dbgScriptChat) {
+    dbgScriptChat.addEventListener('click', function () {
+      ProtoStore.setReportTips({ script: false, scriptReady: false });
+      if (!instances.WebScript) instances.WebScript = new DC_PAGES.WebScript({});
+      instances.WebScript.state.scriptReport = null;
+      instances.WebScript.state.reportPageIndex = 0;
+      // 恢复对话态：若消息被清空则补回默认开场
+      if (!(instances.WebScript.state.messages || []).length) {
+        instances.WebScript.state.messages = [
+          { role: 'anna', text: '你好。人生脚本，是我们从小慢慢写下、又常常在不知不觉中复演的人生剧本。想从哪里开始聊？' },
+          { role: 'anna', text: '你可以讲一件最近反复出现的处境，或者一个你对自己常有的期待。我们一起看看，背后是不是有一条旧的脚本。' }
+        ];
+      }
+      if (instances.Web) {
+        instances.Web.state.tipTick = (instances.Web.state.tipTick || 0) + 1;
+      }
+      goScriptPage();
+    });
+  }
+  if (dbgClearTips) {
+    dbgClearTips.addEventListener('click', function () {
+      ProtoStore.setReportTips({ insight: false, script: false, scriptReady: false });
+      if (instances.Web) instances.Web.state.tipTick = (instances.Web.state.tipTick || 0) + 1;
+      if (instances.WebHappy) instances.WebHappy.state.tipTick = (instances.WebHappy.state.tipTick || 0) + 1;
+      dcRender();
+    });
+  }
+  if (dbgSumReady) {
+    dbgSumReady.addEventListener('click', function () {
+      // 有日记且未用今日额度、签名与上次不同 →「帮我总结」可点
+      ProtoStore.setInsightSum({ day: '', sig: '', at: '' });
+      ProtoStore.setReportTips({ insight: false });
+      goHappyWithSumTick();
+    });
+  }
+  if (dbgSumToday) {
+    dbgSumToday.addEventListener('click', function () {
+      // 今日已点过 →「今日已总结」
+      ProtoStore.setInsightSum({
+        day: todayKey(),
+        sig: diaryInsightSig(),
+        at: new Date().toISOString()
+      });
+      goHappyWithSumTick();
+    });
+  }
+  if (dbgSumNone) {
+    dbgSumNone.addEventListener('click', function () {
+      // 内容签名已是最新，但不是今天点的 →「暂无新内容」
+      ProtoStore.setInsightSum({
+        day: '2000-01-01',
+        sig: diaryInsightSig(),
+        at: new Date().toISOString()
+      });
+      ProtoStore.setReportTips({ insight: false });
+      goHappyWithSumTick();
+    });
+  }
   dbgSeed.addEventListener('click', function () {
     if (!confirm('恢复示例数据？会覆盖当前本地数据。')) return;
     ProtoStore.resetSeed();
