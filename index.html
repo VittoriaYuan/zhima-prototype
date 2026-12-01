@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>心情日记 · 网页版原型</title>
+<title>简单日记 · 网页版原型</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -286,21 +286,21 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
 </div>
 <template id="tpl-SideNav">
 <nav id="side-nav" class="side-nav" aria-label="主导航">
-  <a href="WebWrite.dc.html" class="side-nav-write js-new-write" title="写长日记" style="text-decoration: none; height: 52px; border-radius: 12px; background: var(--jd-db01); color: var(--jd-bk08); font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;">
+  <a href="NewJournal.dc.html" class="side-nav-write js-new-write" title="写长日记" style="text-decoration: none; height: 52px; border-radius: 12px; background: var(--jd-db01); color: var(--jd-bk08); font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span class="side-nav-label">写长日记</span></a>
-  <a href="Web.dc.html" class="side-nav-mood js-write-mood" title="写下心情" style="text-decoration: none; height: 48px; border-radius: 12px; border: 1.5px solid #EDB4C0; background: linear-gradient(135deg, #FCEEF2 0%, #EDEDF7 100%); color: #191919; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; box-sizing: border-box;">
+  <a href="Journal.dc.html" class="side-nav-mood js-write-mood" title="写下心情" style="text-decoration: none; height: 48px; border-radius: 12px; border: 1.5px solid #EDB4C0; background: linear-gradient(135deg, #FCEEF2 0%, #EDEDF7 100%); color: #191919; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; box-sizing: border-box;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 10.5h.01M15.5 10.5h.01M8.5 14.5s1.5 2 3.5 2 3.5-2 3.5-2"></path></svg><span class="side-nav-label">写下心情</span></a>
-  <a href="Web.dc.html" class="js-marked-list" title="想带进咨询室" style="text-decoration: none; color: var(--jd-bk01); height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+  <a href="Journal.dc.html" class="js-marked-list" title="想带进咨询室" style="text-decoration: none; color: var(--jd-bk01); height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span class="side-nav-label" style="flex-grow: 1;">想带进咨询室</span><span class="side-nav-label" style="font-size: 12px; color: var(--jd-bk02);">{{markedCount}}</span></a>
-  <a href="Web.dc.html" class="js-anna-list" title="Anna 的留言" style="text-decoration: none; color: var(--jd-bk01); height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+  <a href="Journal.dc.html" class="js-anna-list" title="Anna 的留言" style="text-decoration: none; color: var(--jd-bk01); height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span class="side-nav-label" style="flex-grow: 1;">Anna 的留言</span><sc-if value="{{hasAnnaNew}}" hint-placeholder-val="{{ true }}"><span class="side-nav-label" style="font-size: 11px; color: #FFFFFF; background: var(--jd-pk01); border-radius: 999px; padding: 1px 7px;">{{annaNewLabel}}</span></sc-if></a>
   <div class="side-nav-divider" style="height: 1px; background: var(--jd-bk00-08); margin: 10px 4px;"></div>
   <div class="side-nav-pair">
-    <a href="WebHappy.dc.html" class="side-nav-card" data-nav="WebHappy" title="日日变更好">
+    <a href="Insight.dc.html" class="side-nav-card" data-nav="Insight" title="日日变更好">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V11"></path><path d="M12 11c-3.2 0-5.5 2.2-5.5 4.5"></path><path d="M12 11c3.2 0 5.5 2.2 5.5 4.5"></path><path d="M12 8.5C10.2 6.2 9.5 4 12 2c2.5 2 1.8 4.2 0 6.5Z"></path><path d="M7 22h10"></path></svg>
       <span class="side-nav-label side-nav-card-title">日日变更好</span>
       <span class="side-nav-label side-nav-card-desc">记录·洞察·练习</span></a>
-    <a href="WebScript.dc.html" class="side-nav-card" data-nav="WebScript" title="人生脚本">
+    <a href="Lifescript.dc.html" class="side-nav-card" data-nav="Lifescript" title="人生脚本">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg>
       <span class="side-nav-label side-nav-card-title">人生脚本</span>
       <span class="side-nav-label side-nav-card-desc">展开你的人生故事</span></a>
@@ -319,7 +319,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
     </div>
   </div>
   <div class="side-nav-extra side-nav-divider" style="height: 1px; background: var(--jd-bk00-08); margin: 8px 4px;"></div>
-  <a href="Web.dc.html" class="js-trash-list side-nav-trash" title="最近删除" style="text-decoration: none; color: var(--jd-bk01); min-height: 40px; padding: 8px 12px; border-radius: 10px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 12px; font-size: 14px; flex-shrink: 0; box-sizing: border-box; margin-top: 0;">
+  <a href="Journal.dc.html" class="js-trash-list side-nav-trash" title="最近删除" style="text-decoration: none; color: var(--jd-bk01); min-height: 40px; padding: 8px 12px; border-radius: 10px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 12px; font-size: 14px; flex-shrink: 0; box-sizing: border-box; margin-top: 0;">
     <svg class="side-nav-trash-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg>
     <span class="side-nav-trash-copy side-nav-label">最近删除</span></a>
 </nav>
@@ -334,7 +334,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   </button>
 </header>
 </template>
-<template id="tpl-Web">
+<template id="tpl-Journal">
 
 <div class="page-shell" style="background: radial-gradient(60% 50% at 0% 0%, rgba(229,144,151,0.18) 0%, rgba(229,144,151,0) 70%), radial-gradient(60% 50% at 100% 0%, rgba(98,139,219,0.16) 0%, rgba(98,139,219,0) 70%), var(--jd-bk04); font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: var(--jd-bk01);">
   <div data-page-topbar></div>
@@ -773,14 +773,14 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   </sc-if>
 </div>
 </template>
-<template id="tpl-WebWrite">
+<template id="tpl-NewJournal">
 
 <div class="page-shell write-shell" style="background: radial-gradient(60% 40% at 0% 0%, rgba(229,144,151,0.16) 0%, rgba(229,144,151,0) 70%), radial-gradient(60% 40% at 100% 0%, rgba(98,139,219,0.14) 0%, rgba(98,139,219,0) 70%), #F7F7F7; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #191919;">
 
   <header style="flex-shrink: 0; min-height: 64px; box-sizing: border-box; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: transparent; position: relative;">
-    <a href="Web.dc.html" aria-label="返回全部日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
+    <a href="Journal.dc.html" aria-label="返回全部日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
-    <a href="WebWrite.dc.html" class="js-new-write" aria-label="写一篇新日记" title="新建空白长日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
+    <a href="NewJournal.dc.html" class="js-new-write" aria-label="写一篇新日记" title="新建空白长日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
 
     <span id="lw-head-title" style="font-size: 17px; font-weight: 700; margin-left: 8px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{titleOrDefault}}</span>
@@ -947,14 +947,14 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   </div>
 </div>
 </template>
-<template id="tpl-WebWriteAnna">
+<template id="tpl-NewJournalAnna">
 
 <div class="page-shell page-shell-scroll" style="background: radial-gradient(60% 40% at 0% 0%, rgba(229,144,151,0.16) 0%, rgba(229,144,151,0) 70%), radial-gradient(60% 40% at 100% 0%, rgba(98,139,219,0.14) 0%, rgba(98,139,219,0) 70%), #F7F7F7; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #191919;">
 
   <header style="min-height: 64px; box-sizing: border-box; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: transparent; position: relative;">
-    <a href="Web.dc.html" aria-label="返回全部日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
+    <a href="Journal.dc.html" aria-label="返回全部日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
-    <a href="WebWrite.dc.html" class="js-new-write" aria-label="写一篇新日记" title="新建空白长日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
+    <a href="NewJournal.dc.html" class="js-new-write" aria-label="写一篇新日记" title="新建空白长日记" style="width: 44px; height: 40px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(255,255,255,0.85); box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #191919;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
 
     <span id="lw-head-title" style="font-size: 17px; font-weight: 700; margin-left: 8px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{titleOrDefault}}</span>
@@ -1079,7 +1079,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   </div>
 </div>
 </template>
-<template id="tpl-WebHappy">
+<template id="tpl-Insight">
 
 <div class="page-shell" style="background: radial-gradient(60% 40% at 0% 0%, rgba(229,144,151,0.16) 0%, rgba(229,144,151,0) 70%), radial-gradient(60% 40% at 100% 0%, rgba(98,139,219,0.14) 0%, rgba(98,139,219,0) 70%), #F7F7F7; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #191919;">
   <div data-page-topbar></div>
@@ -1380,7 +1380,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
   </div>
 </div>
 </template>
-<template id="tpl-WebScript">
+<template id="tpl-Lifescript">
 
 <div class="page-shell" style="background: radial-gradient(55% 35% at 0% 0%, rgba(229,144,151,0.14) 0%, rgba(229,144,151,0) 70%), radial-gradient(50% 35% at 100% 0%, rgba(98,139,219,0.12) 0%, rgba(98,139,219,0) 70%), #F7F7F7; font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; color: #191919;">
   <div data-page-topbar></div>
@@ -1934,7 +1934,7 @@ var RichEdit = {
     ProtoStore.setWriteDraft({ body: html });
     var page = window.__dcCurrent;
     var inst = page && window.__dcInstances ? window.__dcInstances[page] : null;
-    if (inst && (page === 'WebWrite' || page === 'WebWriteAnna')) {
+    if (inst && (page === 'NewJournal' || page === 'NewJournalAnna')) {
       inst.state.body = html;
     }
   },
@@ -2495,7 +2495,7 @@ var ProtoStore = {
   }
 };
 
-DC_PAGES["Web"] = class extends DCLogic {
+DC_PAGES["Journal"] = class extends DCLogic {
 constructor(props) { super(props); this.state = { anna: true, annaChat: [], annaDraft: '', sel: 0, mode: 'list', listFilter: 'all', listVisible: 10, listLoading: false, qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, sendCounselorOpen: false, voiceMode: 'idle' }; }
 countListTotal() {
   var filter = this.state.listFilter || 'all';
@@ -2761,7 +2761,7 @@ var entries = raw.map(function (r, i) {
           updatedAt: r.updatedAt || r.createdAt || new Date().toISOString()
         }, { preserveTime: true });
         var page = window.__dcCurrent;
-        var inst = page && window.__dcInstances ? window.__dcInstances.WebWrite : null;
+        var inst = page && window.__dcInstances ? window.__dcInstances.NewJournal : null;
         if (inst) {
           var draft = ProtoStore.getWriteDraft();
           inst.state = Object.assign({}, inst.state, {
@@ -2773,7 +2773,7 @@ var entries = raw.map(function (r, i) {
             updatedAt: draft.updatedAt || draft.createdAt
           });
         }
-        location.hash = 'WebWrite';
+        location.hash = 'NewJournal';
         return;
       }
       self.setState({ sel: i, mode: 'edit' });
@@ -2816,7 +2816,7 @@ var ed = {
 var moodCounts = { '平静': 0, '开心': 0, '疲惫': 0, '委屈': 0, '焦虑': 0 };
 raw.forEach(function (r) { if (moodCounts[r.mood] != null) moodCounts[r.mood]++; });
 var stats = entryStats(raw);
-var selfWeb = this;
+var selfJournal = this;
 var filterTabs = [
   { key: 'all', label: '全部' },
   { key: 'mood', label: '心情日记' },
@@ -2830,7 +2830,7 @@ var filterTabs = [
     fg: on ? '#191919' : '#808080',
     weight: on ? '600' : '400',
     shadow: on ? '0 1px 3px rgba(23,29,51,0.10)' : 'none',
-    pick: function () { selfWeb.setState({ listFilter: t.key, mode: 'list', listVisible: 10, listLoading: false }); }
+    pick: function () { selfJournal.setState({ listFilter: t.key, mode: 'list', listVisible: 10, listLoading: false }); }
   };
 });
 var isMarkedList = filter === 'marked';
@@ -2850,7 +2850,7 @@ var trashItems = trashRaw.map(function (r) {
     expireLabel: left > 0 ? (left + ' 天后彻底删除') : '即将彻底删除',
     restore: function () {
       ProtoStore.restoreDeleted(r.id);
-      selfWeb.setState({ listFilter: 'trash', mode: 'list' });
+      selfJournal.setState({ listFilter: 'trash', mode: 'list' });
     }
   };
 });
@@ -2879,7 +2879,7 @@ var annaNotes = raw.map(function (r, i) {
           createdAt: r.createdAt || ProtoStore.getWriteDraft().createdAt,
           updatedAt: r.updatedAt || r.createdAt || new Date().toISOString()
         }, { preserveTime: true });
-        var inst = window.__dcInstances ? window.__dcInstances.WebWrite : null;
+        var inst = window.__dcInstances ? window.__dcInstances.NewJournal : null;
         if (inst) {
           var draft = ProtoStore.getWriteDraft();
           inst.state = Object.assign({}, inst.state, {
@@ -2891,10 +2891,10 @@ var annaNotes = raw.map(function (r, i) {
             updatedAt: draft.updatedAt || draft.createdAt
           });
         }
-        location.hash = 'WebWrite';
+        location.hash = 'NewJournal';
         return;
       }
-      selfWeb.setState({ sel: i, mode: 'edit', listFilter: 'all' });
+      selfJournal.setState({ sel: i, mode: 'edit', listFilter: 'all' });
     }
   };
 }).filter(Boolean);
@@ -2911,7 +2911,7 @@ var listEmpty = listTotal === 0;
 var visibleEntries = (!isAnnaList && !isTrashList) ? visibleList : entries;
 var visibleAnnaNotes = isAnnaList ? visibleList : annaNotes;
 var visibleTrashItems = isTrashList ? visibleList : trashItems;
-return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfWeb, [
+return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   '这周我写过哪些和工作有关的事？',
   '马克吐温最早的作品是什么？',
   '又委屈又生气的感觉，可以怎么形容？',
@@ -2919,31 +2919,31 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfWeb, [
 ]), {
   showAnna: !!this.state.anna,
   showAnnaFab: !this.state.anna,
-  toggleAnna: function () { selfWeb.setState({ anna: !selfWeb.state.anna }); },
+  toggleAnna: function () { selfJournal.setState({ anna: !selfJournal.state.anna }); },
   showScriptTip: !!ProtoStore.getReportTips().script && !!this.state.anna,
   dismissScriptTip: function () {
     ProtoStore.setReportTips({ script: false });
-    selfWeb.setState({ tipTick: (selfWeb.state.tipTick || 0) + 1 });
+    selfJournal.setState({ tipTick: (selfJournal.state.tipTick || 0) + 1 });
   },
   openScriptTip: function () {
     ProtoStore.setReportTips({ script: false });
-    var report = (window.__dcInstances && window.__dcInstances.WebScript && window.__dcInstances.WebScript.state.scriptReport)
-      ? window.__dcInstances.WebScript.state.scriptReport
+    var report = (window.__dcInstances && window.__dcInstances.Lifescript && window.__dcInstances.Lifescript.state.scriptReport)
+      ? window.__dcInstances.Lifescript.state.scriptReport
       : MOCK_SCRIPT_REPORT;
     if (window.__dcInstances) {
-      if (!window.__dcInstances.WebScript) window.__dcInstances.WebScript = new DC_PAGES.WebScript({});
-      window.__dcInstances.WebScript.state.scriptReport = report;
+      if (!window.__dcInstances.Lifescript) window.__dcInstances.Lifescript = new DC_PAGES.Lifescript({});
+      window.__dcInstances.Lifescript.state.scriptReport = report;
     }
     var normalized = normalizeScriptReport(report);
     var firstSec = (normalized.sections && normalized.sections[0] && normalized.sections[0].title) || '报告内容';
-    var next = (selfWeb.state.annaChat || []).concat([
+    var next = (selfJournal.state.annaChat || []).concat([
       { role: 'user', kind: 'scriptReport', report: report },
       { role: 'anna', text: '我收到你的人生脚本报告《' + normalized.title + '》了。想先从「' + firstSec + '」聊起，还是你更在意哪一段？' }
     ]);
-    selfWeb.setState({
+    selfJournal.setState({
       anna: true,
       annaChat: next,
-      tipTick: (selfWeb.state.tipTick || 0) + 1
+      tipTick: (selfJournal.state.tipTick || 0) + 1
     });
   },
   hasEntries: entries.length > 0,
@@ -2975,17 +2975,17 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfWeb, [
   sendCounselorBorder: !entries.length ? '#E4E7F0' : 'rgba(98,139,219,0.45)',
   openSendCounselor: function () {
     if (!entries.length) return;
-    selfWeb.setState({ sendCounselorOpen: true });
+    selfJournal.setState({ sendCounselorOpen: true });
   },
-  closeSendCounselor: function () { selfWeb.setState({ sendCounselorOpen: false }); },
+  closeSendCounselor: function () { selfJournal.setState({ sendCounselorOpen: false }); },
   stopSendCounselorBubble: function (e) {
     if (e && e.stopPropagation) e.stopPropagation();
   },
   confirmSendCounselor: function () {
     ProtoStore.markCounselorSent();
-    selfWeb.setState({ sendCounselorOpen: false });
+    selfJournal.setState({ sendCounselorOpen: false });
   },
-  backToAllList: function () { selfWeb.setState({ listFilter: 'all', mode: 'list', listVisible: 10, listLoading: false, sendCounselorOpen: false }); },
+  backToAllList: function () { selfJournal.setState({ listFilter: 'all', mode: 'list', listVisible: 10, listLoading: false, sendCounselorOpen: false }); },
   filterTabs: filterTabs,
   trashItems: visibleTrashItems,
   annaNotes: visibleAnnaNotes,
@@ -3023,7 +3023,7 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfWeb, [
     var next = !s.marked;
     ProtoStore.updateEntryAt(sel, { marked: next });
     if (s.source === 'write') ProtoStore.setWriteDraft({ marked: next });
-    selfWeb.setState({});
+    selfJournal.setState({});
   }
 });
 }
@@ -3062,17 +3062,17 @@ function mockAnnaReply(q) {
 }
 function openScriptReportFromCard(report) {
   if (window.__dcInstances) {
-    if (!window.__dcInstances.WebScript && typeof DC_PAGES !== 'undefined' && DC_PAGES.WebScript) {
-      window.__dcInstances.WebScript = new DC_PAGES.WebScript({});
+    if (!window.__dcInstances.Lifescript && typeof DC_PAGES !== 'undefined' && DC_PAGES.Lifescript) {
+      window.__dcInstances.Lifescript = new DC_PAGES.Lifescript({});
     }
-    if (window.__dcInstances.WebScript) {
-      window.__dcInstances.WebScript.state.scriptReport = report || MOCK_SCRIPT_REPORT;
-      window.__dcInstances.WebScript.state.reportPageIndex = 0;
-      window.__dcInstances.WebScript.state.reportLayoutKey = '';
+    if (window.__dcInstances.Lifescript) {
+      window.__dcInstances.Lifescript.state.scriptReport = report || MOCK_SCRIPT_REPORT;
+      window.__dcInstances.Lifescript.state.reportPageIndex = 0;
+      window.__dcInstances.Lifescript.state.reportLayoutKey = '';
     }
   }
   ProtoStore.setReportTips({ scriptReady: true });
-  location.hash = 'WebScript';
+  location.hash = 'Lifescript';
 }
 function mapAnnaMessages(chat) {
   return (chat || []).map(function (m) {
@@ -3363,7 +3363,7 @@ function writeExportVals(self) {
         updatedAt: next.updatedAt,
         voiceMode: 'idle'
       });
-      location.hash = 'Web';
+      location.hash = 'Journal';
     },
     writeSentToCounselor: sent,
     writeCanMark: !sent,
@@ -3509,7 +3509,7 @@ function appendTextToWriteDoc(text) {
   return ed.innerHTML;
 }
 
-DC_PAGES["WebWrite"] = class extends DCLogic {
+DC_PAGES["NewJournal"] = class extends DCLogic {
 constructor(props) {
   super(props);
   var draft = ProtoStore.getWriteDraft();
@@ -3582,7 +3582,7 @@ return Object.assign(base, writeExportVals(self), annaPanelVals(self, [
 }
 };
 
-DC_PAGES["WebWriteAnna"] = class extends DCLogic {
+DC_PAGES["NewJournalAnna"] = class extends DCLogic {
 constructor(props) {
   super(props);
   var draft = ProtoStore.getWriteDraft();
@@ -3616,7 +3616,7 @@ return Object.assign(base, writeExportVals(self), {
 }
 };
 
-DC_PAGES["WebHappy"] = class extends DCLogic {
+DC_PAGES["Insight"] = class extends DCLogic {
 constructor(props) {
   super(props);
   this.state = {
@@ -4345,7 +4345,7 @@ function scriptReportLayoutKey(dual) {
   return (dual ? '2' : '1') + ':' + m.pageW + 'x' + m.pageH;
 }
 
-DC_PAGES["WebScript"] = class extends DCLogic {
+DC_PAGES["Lifescript"] = class extends DCLogic {
 constructor(props) {
   super(props);
   this.state = {
@@ -4441,8 +4441,15 @@ return Object.assign({}, stats, {
 };
 
 (function () {
-  var NAMES = [["Web", "全部日记"], ["WebWrite", "写长日记"], ["WebHappy", "日日变更好"], ["WebScript", "人生脚本"]];
-  var PAGE_LABELS = { Web: '全部日记', WebWrite: '写长日记', WebHappy: '日日变更好', WebScript: '人生脚本' };
+  var NAMES = [["Journal", "全部日记"], ["NewJournal", "写长日记"], ["Insight", "日日变更好"], ["Lifescript", "人生脚本"]];
+  var PAGE_LABELS = { Journal: '全部日记', NewJournal: '写长日记', Insight: '日日变更好', Lifescript: '人生脚本' };
+  var ROUTE_ALIASES = {
+    Web: 'Journal',
+    WebWrite: 'NewJournal',
+    WebWriteAnna: 'NewJournalAnna',
+    WebHappy: 'Insight',
+    WebScript: 'Lifescript'
+  };
   var instances = {};
   var current = null;
   var mount = document.getElementById('app');
@@ -4451,8 +4458,8 @@ return Object.assign({}, stats, {
 
   function startNewWrite() {
     var draft = ProtoStore.newWriteDraft();
-    if (!instances.WebWrite) instances.WebWrite = new DC_PAGES.WebWrite({});
-    instances.WebWrite.state = Object.assign({}, instances.WebWrite.state, {
+    if (!instances.NewJournal) instances.NewJournal = new DC_PAGES.NewJournal({});
+    instances.NewJournal.state = Object.assign({}, instances.NewJournal.state, {
       title: '',
       body: '',
       marked: false,
@@ -4461,8 +4468,8 @@ return Object.assign({}, stats, {
       createdAt: draft.createdAt,
       updatedAt: draft.updatedAt
     });
-    if (location.hash === '#WebWrite') show('WebWrite');
-    else location.hash = 'WebWrite';
+    if (location.hash === '#NewJournal') show('NewJournal');
+    else location.hash = 'NewJournal';
   }
   window.startNewWrite = startNewWrite;
 
@@ -4546,7 +4553,7 @@ return Object.assign({}, stats, {
     return el;
   }
 
-  var PRIMARY_PAGES = { Web: 1, WebHappy: 1, WebScript: 1 };
+  var PRIMARY_PAGES = { Journal: 1, Insight: 1, Lifescript: 1 };
   function mountSharedChrome(vals) {
     if (!PRIMARY_PAGES[current]) return;
     var topSlot = mount.querySelector('[data-page-topbar]');
@@ -4579,7 +4586,7 @@ return Object.assign({}, stats, {
       diaryListMoreObs.disconnect();
       diaryListMoreObs = null;
     }
-    if (current !== 'Web') return;
+    if (current !== 'Journal') return;
     var el = document.getElementById('diary-list-more');
     if (!el) return;
     var root = document.querySelector('#app .page-center') || null;
@@ -4587,7 +4594,7 @@ return Object.assign({}, stats, {
       var hit = entries.some(function (e) { return e.isIntersecting && e.intersectionRatio > 0; });
       if (!hit) return;
       if (el.getAttribute('data-has-more') !== 'true') return;
-      var web = instances.Web;
+      var web = instances.Journal;
       if (web && typeof web.loadMoreDiaryList === 'function') web.loadMoreDiaryList();
     }, { root: root, rootMargin: '120px 0px', threshold: 0 });
     diaryListMoreObs.observe(el);
@@ -4627,7 +4634,7 @@ return Object.assign({}, stats, {
     syncSideNavToggle();
     bindDiaryListMore();
     RichEdit.closeMenu();
-    if (current === 'WebWrite' || current === 'WebWriteAnna') {
+    if (current === 'NewJournal' || current === 'NewJournalAnna') {
       RichEdit.hydrate(inst.state.body);
       var ed = RichEdit.editor();
       if (ed && !ed._richBound) {
@@ -4639,30 +4646,38 @@ return Object.assign({}, stats, {
         ed.addEventListener('keyup', function () { RichEdit.refreshToolbar(); });
       }
     }
-    if (current === 'WebScript') {
+    if (current === 'Lifescript') {
       requestAnimationFrame(function () { syncScriptReportLayout(); });
     }
   };
 
   function show(name) {
-    if (name === 'WebWriteAnna') {
-      name = 'WebWrite';
+    var raw = String(name || '');
+    if (ROUTE_ALIASES[raw]) {
+      name = ROUTE_ALIASES[raw];
+      if (location.hash.slice(1) === raw) {
+        try { history.replaceState(null, '', '#' + (name === 'NewJournalAnna' ? 'NewJournal' : name)); }
+        catch (err) { location.hash = (name === 'NewJournalAnna' ? 'NewJournal' : name); }
+      }
+    }
+    if (name === 'NewJournalAnna') {
+      name = 'NewJournal';
       if (!instances[name]) instances[name] = new DC_PAGES[name]({});
       instances[name].state.anna = true;
     }
     if (!DC_PAGES[name]) name = NAMES[0][0];
-    if (current === 'WebWrite' && name !== 'WebWrite' && typeof VoiceRec !== 'undefined') {
+    if (current === 'NewJournal' && name !== 'NewJournal' && typeof VoiceRec !== 'undefined') {
       VoiceRec.abort();
-      if (instances.WebWrite) instances.WebWrite.state.voiceMode = 'idle';
+      if (instances.NewJournal) instances.NewJournal.state.voiceMode = 'idle';
     }
-    if (current === 'Web' && name !== 'Web' && typeof VoiceRec !== 'undefined') {
+    if (current === 'Journal' && name !== 'Journal' && typeof VoiceRec !== 'undefined') {
       VoiceRec.abort();
-      if (instances.Web) instances.Web.state.voiceMode = 'idle';
+      if (instances.Journal) instances.Journal.state.voiceMode = 'idle';
     }
     if (!instances[name]) instances[name] = new DC_PAGES[name]({});
     current = name;
     var label = PAGE_LABELS[name] || name;
-    document.title = '心情日记 · ' + label;
+    document.title = '简单日记 · ' + label;
     dcRender();
     var scroller = getPageScroller();
     if (scroller) scroller.scrollTop = 0;
@@ -4672,43 +4687,43 @@ return Object.assign({}, stats, {
   }
 
   function startWriteMood() {
-    if (!instances.Web) instances.Web = new DC_PAGES.Web({});
-    instances.Web.setState({
+    if (!instances.Journal) instances.Journal = new DC_PAGES.Journal({});
+    instances.Journal.setState({
       mode: 'list', listFilter: 'all',
       qStep: 0, qFace: -1, qWords: [], qTopics: [],
       qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false,
       qExpanded: true
     }, { silent: true });
-    if (location.hash.slice(1) === 'Web') dcRender();
-    else location.hash = 'Web';
+    if (location.hash.slice(1) === 'Journal') dcRender();
+    else location.hash = 'Journal';
     setTimeout(function () {
       var card = mount.querySelector('section[aria-label="心情日记"]');
       if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 40);
   }
   function openMarkedList() {
-    if (!instances.Web) instances.Web = new DC_PAGES.Web({});
-    instances.Web.setState({
+    if (!instances.Journal) instances.Journal = new DC_PAGES.Journal({});
+    instances.Journal.setState({
       mode: 'list', listFilter: 'marked', listVisible: 10, listLoading: false, qExpanded: false
     }, { silent: true });
-    if (location.hash.slice(1) === 'Web') dcRender();
-    else location.hash = 'Web';
+    if (location.hash.slice(1) === 'Journal') dcRender();
+    else location.hash = 'Journal';
   }
   function openAnnaList() {
-    if (!instances.Web) instances.Web = new DC_PAGES.Web({});
-    instances.Web.setState({
+    if (!instances.Journal) instances.Journal = new DC_PAGES.Journal({});
+    instances.Journal.setState({
       mode: 'list', listFilter: 'anna', listVisible: 10, listLoading: false, qExpanded: false
     }, { silent: true });
-    if (location.hash.slice(1) === 'Web') dcRender();
-    else location.hash = 'Web';
+    if (location.hash.slice(1) === 'Journal') dcRender();
+    else location.hash = 'Journal';
   }
   function openTrashList() {
-    if (!instances.Web) instances.Web = new DC_PAGES.Web({});
-    instances.Web.setState({
+    if (!instances.Journal) instances.Journal = new DC_PAGES.Journal({});
+    instances.Journal.setState({
       mode: 'list', listFilter: 'trash', listVisible: 10, listLoading: false, qExpanded: false
     }, { silent: true });
-    if (location.hash.slice(1) === 'Web') dcRender();
-    else location.hash = 'Web';
+    if (location.hash.slice(1) === 'Journal') dcRender();
+    else location.hash = 'Journal';
   }
   mount.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
@@ -4750,10 +4765,10 @@ return Object.assign({}, stats, {
     var b = document.createElement('button');
     b.type = 'button'; b.dataset.page = n[0]; b.textContent = n[1];
     b.addEventListener('click', function () {
-      if (n[0] === 'WebWrite') startNewWrite();
-      else if (n[0] === 'Web') {
-        if (instances.Web) instances.Web.setState({ listFilter: 'all', mode: 'list', qExpanded: false }, { silent: true });
-        location.hash = 'Web';
+      if (n[0] === 'NewJournal') startNewWrite();
+      else if (n[0] === 'Journal') {
+        if (instances.Journal) instances.Journal.setState({ listFilter: 'all', mode: 'list', qExpanded: false }, { silent: true });
+        location.hash = 'Journal';
       } else location.hash = n[0];
     });
     sw.appendChild(b);
@@ -4769,12 +4784,12 @@ return Object.assign({}, stats, {
     var dot = document.getElementById('anna-unread-dot');
     var label = document.getElementById('anna-summon-label');
     var switcher = document.getElementById('switcher');
-    var isWrite = current === 'WebWrite' || current === 'WebWriteAnna';
+    var isWrite = current === 'NewJournal' || current === 'NewJournalAnna';
     if (switcher) switcher.hidden = isWrite;
     var nc = document.getElementById('nav-center');
     if (nc) nc.hidden = isWrite;
     if (!annaBtn) return;
-    var canAnna = current === 'Web';
+    var canAnna = current === 'Journal';
     var annaOpen = !!(inst && inst.state && inst.state.anna);
     var unread = annaUnreadCount();
     if (annaOpen && unread > 0) {
@@ -4812,7 +4827,7 @@ return Object.assign({}, stats, {
     if (collapsed) clearSideNavExpanding();
     var btn = document.getElementById('side-menu-toggle');
     if (!btn) return;
-    btn.hidden = !(current === 'Web' || current === 'WebHappy' || current === 'WebScript');
+    btn.hidden = !(current === 'Journal' || current === 'Insight' || current === 'Lifescript');
     btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     btn.setAttribute('aria-label', collapsed ? '展开菜单' : '收起菜单');
   }
@@ -4889,23 +4904,23 @@ return Object.assign({}, stats, {
   function goScriptPage() {
     dbg.classList.remove('open');
     dbgToggle.setAttribute('aria-expanded', 'false');
-    if (current === 'WebScript') dcRender();
-    else location.hash = 'WebScript';
+    if (current === 'Lifescript') dcRender();
+    else location.hash = 'Lifescript';
   }
   var dbgSumReady = document.getElementById('dbg-sum-ready');
   var dbgSumToday = document.getElementById('dbg-sum-today');
   var dbgSumNone = document.getElementById('dbg-sum-none');
   var DBG_POS_KEY = 'proto-dbg-pos';
   function goHappyWithSumTick() {
-    if (!instances.WebHappy) instances.WebHappy = new DC_PAGES.WebHappy({});
-    instances.WebHappy.state = Object.assign({}, instances.WebHappy.state, {
-      sumTick: (instances.WebHappy.state.sumTick || 0) + 1,
-      tipTick: (instances.WebHappy.state.tipTick || 0) + 1
+    if (!instances.Insight) instances.Insight = new DC_PAGES.Insight({});
+    instances.Insight.state = Object.assign({}, instances.Insight.state, {
+      sumTick: (instances.Insight.state.sumTick || 0) + 1,
+      tipTick: (instances.Insight.state.tipTick || 0) + 1
     });
     dbg.classList.remove('open');
     dbgToggle.setAttribute('aria-expanded', 'false');
-    if (current === 'WebHappy') dcRender();
-    else location.hash = 'WebHappy';
+    if (current === 'Insight') dcRender();
+    else location.hash = 'Insight';
   }
   var dbgDrag = { active: false, moved: false, sx: 0, sy: 0, left: 0, top: 0 };
   function clampDbgPos(left, top) {
@@ -4981,10 +4996,10 @@ return Object.assign({}, stats, {
     if (open) syncDbgPanelSide();
   });
   function syncScriptReportLayout() {
-    if (current !== 'WebScript') return;
+    if (current !== 'Lifescript') return;
     var tips = ProtoStore.getReportTips();
     if (!tips.scriptReady) return;
-    var inst = instances.WebScript;
+    var inst = instances.Lifescript;
     if (!inst) return;
     var wantDual = scriptReportWantsDual();
     var layoutKey = scriptReportLayoutKey(wantDual);
@@ -4998,13 +5013,13 @@ return Object.assign({}, stats, {
   });
   function hardReload(hash) {
     Object.keys(instances).forEach(function (k) { delete instances[k]; });
-    location.hash = hash || 'Web';
+    location.hash = hash || 'Journal';
     location.reload();
   }
   function clearAllData() {
     if (!confirm('清空所有本地日记与草稿？此操作不可撤销。')) return;
     ProtoStore.clearAll();
-    hardReload('Web');
+    hardReload('Journal');
   }
   dbgClear.addEventListener('click', clearAllData);
   if (dbgInsightReport) {
@@ -5015,50 +5030,50 @@ return Object.assign({}, stats, {
         sig: diaryInsightSig(),
         at: new Date().toISOString()
       });
-      if (!instances.WebHappy) instances.WebHappy = new DC_PAGES.WebHappy({});
-      instances.WebHappy.state = Object.assign({}, instances.WebHappy.state, {
-        tipTick: (instances.WebHappy.state.tipTick || 0) + 1
+      if (!instances.Insight) instances.Insight = new DC_PAGES.Insight({});
+      instances.Insight.state = Object.assign({}, instances.Insight.state, {
+        tipTick: (instances.Insight.state.tipTick || 0) + 1
       });
       dbg.classList.remove('open');
       dbgToggle.setAttribute('aria-expanded', 'false');
-      if (current === 'WebHappy') dcRender();
-      else location.hash = 'WebHappy';
+      if (current === 'Insight') dcRender();
+      else location.hash = 'Insight';
     });
   }
   if (dbgScriptReport) {
     dbgScriptReport.addEventListener('click', function () {
       ProtoStore.setReportTips({ script: true, scriptReady: true });
-      if (!instances.Web) instances.Web = new DC_PAGES.Web({});
-      instances.Web.state = Object.assign({}, instances.Web.state, {
+      if (!instances.Journal) instances.Journal = new DC_PAGES.Journal({});
+      instances.Journal.state = Object.assign({}, instances.Journal.state, {
         anna: true,
-        tipTick: (instances.Web.state.tipTick || 0) + 1
+        tipTick: (instances.Journal.state.tipTick || 0) + 1
       });
-      if (!instances.WebScript) instances.WebScript = new DC_PAGES.WebScript({});
-      instances.WebScript.state.scriptReport = MOCK_SCRIPT_REPORT;
-      instances.WebScript.state.reportPageIndex = 0;
-      instances.WebScript.state.reportDual = scriptReportWantsDual();
-      instances.WebScript.state.reportLayoutKey = '';
+      if (!instances.Lifescript) instances.Lifescript = new DC_PAGES.Lifescript({});
+      instances.Lifescript.state.scriptReport = MOCK_SCRIPT_REPORT;
+      instances.Lifescript.state.reportPageIndex = 0;
+      instances.Lifescript.state.reportDual = scriptReportWantsDual();
+      instances.Lifescript.state.reportLayoutKey = '';
       dbg.classList.remove('open');
       dbgToggle.setAttribute('aria-expanded', 'false');
-      if (current === 'Web') dcRender();
-      else location.hash = 'Web';
+      if (current === 'Journal') dcRender();
+      else location.hash = 'Journal';
     });
   }
   if (dbgScriptChat) {
     dbgScriptChat.addEventListener('click', function () {
       ProtoStore.setReportTips({ script: false, scriptReady: false });
-      if (!instances.WebScript) instances.WebScript = new DC_PAGES.WebScript({});
-      instances.WebScript.state.scriptReport = null;
-      instances.WebScript.state.reportPageIndex = 0;
+      if (!instances.Lifescript) instances.Lifescript = new DC_PAGES.Lifescript({});
+      instances.Lifescript.state.scriptReport = null;
+      instances.Lifescript.state.reportPageIndex = 0;
       // 恢复对话态：若消息被清空则补回默认开场
-      if (!(instances.WebScript.state.messages || []).length) {
-        instances.WebScript.state.messages = [
+      if (!(instances.Lifescript.state.messages || []).length) {
+        instances.Lifescript.state.messages = [
           { role: 'anna', text: '你好。人生脚本，是我们从小慢慢写下、又常常在不知不觉中复演的人生剧本。想从哪里开始聊？' },
           { role: 'anna', text: '你可以讲一件最近反复出现的处境，或者一个你对自己常有的期待。我们一起看看，背后是不是有一条旧的脚本。' }
         ];
       }
-      if (instances.Web) {
-        instances.Web.state.tipTick = (instances.Web.state.tipTick || 0) + 1;
+      if (instances.Journal) {
+        instances.Journal.state.tipTick = (instances.Journal.state.tipTick || 0) + 1;
       }
       goScriptPage();
     });
@@ -5066,8 +5081,8 @@ return Object.assign({}, stats, {
   if (dbgClearTips) {
     dbgClearTips.addEventListener('click', function () {
       ProtoStore.setReportTips({ insight: false, script: false, scriptReady: false });
-      if (instances.Web) instances.Web.state.tipTick = (instances.Web.state.tipTick || 0) + 1;
-      if (instances.WebHappy) instances.WebHappy.state.tipTick = (instances.WebHappy.state.tipTick || 0) + 1;
+      if (instances.Journal) instances.Journal.state.tipTick = (instances.Journal.state.tipTick || 0) + 1;
+      if (instances.Insight) instances.Insight.state.tipTick = (instances.Insight.state.tipTick || 0) + 1;
       dcRender();
     });
   }
@@ -5105,7 +5120,7 @@ return Object.assign({}, stats, {
   dbgSeed.addEventListener('click', function () {
     if (!confirm('恢复示例数据？会覆盖当前本地数据。')) return;
     ProtoStore.resetSeed();
-    hardReload('Web');
+    hardReload('Journal');
   });
   window.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === 'K' || e.key === 'k')) {
