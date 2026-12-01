@@ -3368,9 +3368,9 @@ function itemsForDay(dn) {
   ASKS.forEach(function (q) { if (st.added[q.id] && q.day === dn) list.push(q.item); });
   return list;
 }
-var showAsk = weekStart === 16;
-var pending = showAsk ? ASKS.filter(function (q) { return !st.added[q.id] && !st.skipped[q.id]; }) : [];
+var pending = ASKS.filter(function (q) { return !st.added[q.id] && !st.skipped[q.id]; });
 var ask = pending[0];
+var askAllDone = ASKS.length > 0 && pending.length === 0;
 var count = 0;
 var DAYS = [];
 for (var di = 0; di < 7; di++) {
@@ -3517,7 +3517,7 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
   calTitle: calTitle,
   calRows: selList.map(function (x) { return { who: x.who, what: x.what, tag: x.fromDiary ? '来自日记' : '' }; }),
   calEmpty: selList.length === 0,
-  hasAsk: !!ask && !inCal, askDone: showAsk && !ask && !inCal, askText: ask ? ask.text : '',
+  hasAsk: !!ask && !inCal, askDone: askAllDone && !inCal, askText: ask ? ask.text : '',
   askYes: function () { if (ask) { var a = Object.assign({}, st.added); a[ask.id] = true; self.setState({ added: a }); } },
   askNo: function () { if (ask) { var s = Object.assign({}, st.skipped); s[ask.id] = true; self.setState({ skipped: s }); } },
   days: days, recCount: count,
