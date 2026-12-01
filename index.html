@@ -151,6 +151,12 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .anna-report-tip-main svg{flex-shrink:0;color:#628BDB}
 .anna-report-tip-x{flex-shrink:0;width:32px;height:32px;border:none;border-radius:50%;background:transparent;color:#8A90A4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .anna-report-tip-x:hover{background:rgba(23,29,51,.06);color:#3D4258}
+.anna-script-report-card{width:min(100%,260px);border:1px solid #D7E3F7;border-radius:16px;background:linear-gradient(160deg,#FFFFFF 0%,#F3F7FD 100%);box-shadow:0 8px 20px rgba(98,139,219,.12);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:default;font:inherit;color:#191919;box-sizing:border-box}
+.anna-script-report-card.is-clickable{cursor:pointer}
+.anna-script-report-card.is-clickable:hover{border-color:#B7CBEF;background:linear-gradient(160deg,#FFFFFF 0%,#EEF3FC 100%)}
+.anna-script-report-card-kicker{font-size:12px;font-weight:500;color:#628BDB;letter-spacing:0.02em;display:flex;align-items:center;gap:6px}
+.anna-script-report-card-title{margin:0;font-size:16px;font-weight:700;line-height:1.35;color:#191919}
+.anna-script-report-card-meta{margin:0;font-size:12px;line-height:1.5;color:#808080}
 .insight-list>*{border-bottom:1px solid rgba(30,34,53,.06)}
 .insight-list>*:last-child{border-bottom:none}
 .script-report-shell{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;position:relative}
@@ -693,7 +699,19 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
                   <sc-if value="{{m.isAnna}}" hint-placeholder-val="{{ true }}">
                     <img class="anna-avatar md" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
                   </sc-if>
-                  <div style="max-width: 88%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 10px 12px; font-size: 14px; line-height: 1.65;">{{m.text}}</div>
+                  <sc-if value="{{m.isBubble}}" hint-placeholder-val="{{ true }}">
+                    <div style="max-width: 88%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 10px 12px; font-size: 14px; line-height: 1.65;">{{m.text}}</div>
+                  </sc-if>
+                  <sc-if value="{{m.isCard}}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="anna-script-report-card {{m.cardClass}}" onClick="{{m.openReport}}" aria-label="{{m.cardAria}}">
+                      <span class="anna-script-report-card-kicker">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg>
+                        人生脚本报告
+                      </span>
+                      <p class="anna-script-report-card-title">{{m.reportTitle}}</p>
+                      <p class="anna-script-report-card-meta">{{m.reportMeta}}</p>
+                    </button>
+                  </sc-if>
                 </div>
               </sc-for>
             </div>
@@ -883,7 +901,19 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
                   <sc-if value="{{m.isAnna}}" hint-placeholder-val="{{ true }}">
                     <img class="anna-avatar md" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
                   </sc-if>
-                  <div style="max-width: 88%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 10px 12px; font-size: 14px; line-height: 1.65;">{{m.text}}</div>
+                  <sc-if value="{{m.isBubble}}" hint-placeholder-val="{{ true }}">
+                    <div style="max-width: 88%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 10px 12px; font-size: 14px; line-height: 1.65;">{{m.text}}</div>
+                  </sc-if>
+                  <sc-if value="{{m.isCard}}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="anna-script-report-card {{m.cardClass}}" onClick="{{m.openReport}}" aria-label="{{m.cardAria}}">
+                      <span class="anna-script-report-card-kicker">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg>
+                        人生脚本报告
+                      </span>
+                      <p class="anna-script-report-card-title">{{m.reportTitle}}</p>
+                      <p class="anna-script-report-card-meta">{{m.reportMeta}}</p>
+                    </button>
+                  </sc-if>
                 </div>
               </sc-for>
             </div>
@@ -1277,7 +1307,19 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
                       <sc-if value="{{m.isAnna}}" hint-placeholder-val="{{ true }}">
                         <img class="anna-avatar md" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
                       </sc-if>
-                      <div style="max-width: 88%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 10px 12px; font-size: 14px; line-height: 1.65;">{{m.text}}</div>
+                      <sc-if value="{{m.isBubble}}" hint-placeholder-val="{{ true }}">
+                        <div style="max-width: 88%; background: {{m.bubbleBg}}; color: {{m.bubbleFg}}; border-radius: {{m.radius}}; padding: 10px 12px; font-size: 14px; line-height: 1.65;">{{m.text}}</div>
+                      </sc-if>
+                      <sc-if value="{{m.isCard}}" hint-placeholder-val="{{ false }}">
+                        <button type="button" class="anna-script-report-card {{m.cardClass}}" onClick="{{m.openReport}}" aria-label="{{m.cardAria}}">
+                          <span class="anna-script-report-card-kicker">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4ZM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z"></path></svg>
+                            人生脚本报告
+                          </span>
+                          <p class="anna-script-report-card-title">{{m.reportTitle}}</p>
+                          <p class="anna-script-report-card-meta">{{m.reportMeta}}</p>
+                        </button>
+                      </sc-if>
                     </div>
                   </sc-for>
                 </div>
@@ -2885,8 +2927,24 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfWeb, [
   },
   openScriptTip: function () {
     ProtoStore.setReportTips({ script: false });
-    selfWeb.setState({ tipTick: (selfWeb.state.tipTick || 0) + 1 });
-    location.hash = 'WebScript';
+    var report = (window.__dcInstances && window.__dcInstances.WebScript && window.__dcInstances.WebScript.state.scriptReport)
+      ? window.__dcInstances.WebScript.state.scriptReport
+      : MOCK_SCRIPT_REPORT;
+    if (window.__dcInstances) {
+      if (!window.__dcInstances.WebScript) window.__dcInstances.WebScript = new DC_PAGES.WebScript({});
+      window.__dcInstances.WebScript.state.scriptReport = report;
+    }
+    var normalized = normalizeScriptReport(report);
+    var firstSec = (normalized.sections && normalized.sections[0] && normalized.sections[0].title) || '报告内容';
+    var next = (selfWeb.state.annaChat || []).concat([
+      { role: 'user', kind: 'scriptReport', report: report },
+      { role: 'anna', text: '我收到你的人生脚本报告《' + normalized.title + '》了。想先从「' + firstSec + '」聊起，还是你更在意哪一段？' }
+    ]);
+    selfWeb.setState({
+      anna: true,
+      annaChat: next,
+      tipTick: (selfWeb.state.tipTick || 0) + 1
+    });
   },
   hasEntries: entries.length > 0,
   hasAnnaNotes: annaNotes.length > 0,
@@ -3002,6 +3060,60 @@ function onDiaryPhotoLoad(e) {
 function mockAnnaReply(q) {
   return '关于「' + q + '」，我结合你写过的内容想了想：那些反复出现的情绪和场景，往往指向同一件事。你可以再补一点细节，我们一起看清楚。';
 }
+function openScriptReportFromCard(report) {
+  if (window.__dcInstances) {
+    if (!window.__dcInstances.WebScript && typeof DC_PAGES !== 'undefined' && DC_PAGES.WebScript) {
+      window.__dcInstances.WebScript = new DC_PAGES.WebScript({});
+    }
+    if (window.__dcInstances.WebScript) {
+      window.__dcInstances.WebScript.state.scriptReport = report || MOCK_SCRIPT_REPORT;
+      window.__dcInstances.WebScript.state.reportPageIndex = 0;
+      window.__dcInstances.WebScript.state.reportLayoutKey = '';
+    }
+  }
+  ProtoStore.setReportTips({ scriptReady: true });
+  location.hash = 'WebScript';
+}
+function mapAnnaMessages(chat) {
+  return (chat || []).map(function (m) {
+    var isCard = m && m.kind === 'scriptReport';
+    var isAnna = !m || m.role !== 'user';
+    if (isCard) {
+      var report = normalizeScriptReport(m.report || MOCK_SCRIPT_REPORT);
+      var secCount = (report.sections || []).length;
+      return {
+        isCard: true,
+        isBubble: false,
+        isAnna: false,
+        text: '',
+        rowStyle: 'justify-content: flex-end;',
+        bubbleBg: 'transparent',
+        bubbleFg: '#191919',
+        radius: '16px',
+        reportTitle: report.title || '人生脚本报告',
+        reportMeta: secCount ? ('共 ' + secCount + ' 章 · 已发给 Anna') : '已发给 Anna',
+        cardClass: 'is-clickable',
+        cardAria: '查看人生脚本报告：' + (report.title || ''),
+        openReport: function () { openScriptReportFromCard(m.report || MOCK_SCRIPT_REPORT); }
+      };
+    }
+    return {
+      isCard: false,
+      isBubble: true,
+      text: m && m.text || '',
+      isAnna: isAnna,
+      rowStyle: isAnna ? '' : 'justify-content: flex-end;',
+      bubbleBg: isAnna ? '#F6F7FB' : '#171D33',
+      bubbleFg: isAnna ? '#191919' : '#FFFFFF',
+      radius: isAnna ? '4px 16px 16px 16px' : '16px 4px 16px 16px',
+      reportTitle: '',
+      reportMeta: '',
+      cardClass: '',
+      cardAria: '',
+      openReport: function () {}
+    };
+  });
+}
 function annaPanelVals(self, prompts) {
   var st = self.state;
   function send(text) {
@@ -3020,17 +3132,7 @@ function annaPanelVals(self, prompts) {
   return {
     hasAnnaChat: chat.length > 0,
     showAnnaPrompts: chat.length === 0,
-    annaMessages: chat.map(function (m) {
-      var isAnna = m.role !== 'user';
-      return {
-        text: m.text,
-        isAnna: isAnna,
-        rowStyle: isAnna ? '' : 'justify-content: flex-end;',
-        bubbleBg: isAnna ? '#F6F7FB' : '#171D33',
-        bubbleFg: isAnna ? '#191919' : '#FFFFFF',
-        radius: isAnna ? '4px 16px 16px 16px' : '16px 4px 16px 16px'
-      };
-    }),
+    annaMessages: mapAnnaMessages(chat),
     annaAsks: (prompts || []).map(function (label) {
       return { label: label, pick: function () { send(label); } };
     }),
@@ -4936,7 +5038,10 @@ return Object.assign({}, stats, {
       instances.WebScript.state.reportPageIndex = 0;
       instances.WebScript.state.reportDual = scriptReportWantsDual();
       instances.WebScript.state.reportLayoutKey = '';
-      goScriptPage();
+      dbg.classList.remove('open');
+      dbgToggle.setAttribute('aria-expanded', 'false');
+      if (current === 'Web') dcRender();
+      else location.hash = 'Web';
     });
   }
   if (dbgScriptChat) {
