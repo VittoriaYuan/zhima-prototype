@@ -2952,12 +2952,9 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   showAnna: !!this.state.anna,
   showAnnaFab: !this.state.anna,
   toggleAnna: function () { selfJournal.setState({ anna: !selfJournal.state.anna }); },
-  showScriptTip: (function () {
-    if (dbgUnreadForceOff()) return false;
-    if (dbgUnreadForceOn()) return !!selfJournal.state.anna;
-    return !!ProtoStore.getReportTips().script && !!selfJournal.state.anna;
-  })(),
-  dismissScriptTip: function () {
+  showScriptTip: !!ProtoStore.getReportTips().script && !!selfJournal.state.anna && !dbgUnreadForceOff(),
+  dismissScriptTip: function (e) {
+    if (e && e.stopPropagation) e.stopPropagation();
     ProtoStore.setReportTips({ script: false });
     selfJournal.setState({ tipTick: (selfJournal.state.tipTick || 0) + 1 });
   },
@@ -3980,12 +3977,9 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
   annaPad: st.chatExpanded ? '12px 14px' : '8px 10px 10px',
   annaGap: st.chatExpanded ? '14px' : '0',
   toggleChatExpand: function () { self.setState({ chatExpanded: !self.state.chatExpanded }); },
-  showInsightTip: (function () {
-    if (dbgUnreadForceOff()) return false;
-    if (dbgUnreadForceOn()) return true;
-    return !!ProtoStore.getReportTips().insight;
-  })(),
-  dismissInsightTip: function () {
+  showInsightTip: !!ProtoStore.getReportTips().insight && !dbgUnreadForceOff(),
+  dismissInsightTip: function (e) {
+    if (e && e.stopPropagation) e.stopPropagation();
     ProtoStore.setReportTips({ insight: false });
     self.setState({ tipTick: (self.state.tipTick || 0) + 1 });
   },
