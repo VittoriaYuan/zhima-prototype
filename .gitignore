@@ -4,3 +4,10 @@
 .env.*
 .idea/
 .vscode/
+
+# 产品文档仅保留本地，不提交 CODING
+产品文档.md
+想带进咨询室-需求文档.md
+问我-启发句生成需求.md
+日日变更好-产品说明.md
+Jiandanxinli-Design.md
