@@ -7,7 +7,7 @@
 ## 怎么看
 
 - **在线预览**：https://vittoriayuan.github.io/zhima-prototype/
-- **仓库地址**：https://github.com/VittoriaYuan/zhima-prototype
+- **仓库地址**：https://jdxl.coding.net/p/pm-lab/d/zhima-prototype/git
 - 本地：用浏览器直接打开 `zhima-prototype.html`（或 `index.html`）
 
 主页面（侧栏 / 底部切换条）：
