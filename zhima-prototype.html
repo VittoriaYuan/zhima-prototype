@@ -38,7 +38,8 @@ body{background:var(--jd-bk04);color:var(--jd-bk01);overflow:hidden}
 .happy-side>.happy-stack>.happy-suggest,
 .happy-side>.happy-stack>.happy-anna{min-height:0;display:flex;flex-direction:column}
 .happy-side>.happy-stack>.happy-suggest>section,
-.happy-side>.happy-stack>.happy-anna>section{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.happy-side>.happy-stack>.happy-anna>section{flex:1;min-height:0;overflow:hidden;display:flex}
+.happy-side>.happy-stack>.happy-anna>section.anna-im-shell{flex-direction:row;align-items:stretch}
 a{color:var(--jd-bl02)}a:hover{color:var(--jd-bl01)}
 #lw-body::placeholder{color:var(--jd-bk03-70);opacity:1}
 .lw-editor{flex:1 0 auto;min-height:12em;outline:none;background:transparent;font-family:inherit;font-size:17px;line-height:2.1;color:#3D4258;padding:0;white-space:pre-wrap;word-break:break-word;overflow:visible}
@@ -141,6 +142,40 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .anna-avatar.md{width:24px;height:24px}
 .anna-avatar.lg{width:30px;height:30px}
 .anna-avatar.xl{width:36px;height:36px}
+.anna-im-shell{display:flex;flex-direction:row;align-items:stretch;position:relative;overflow:hidden;flex:1;min-height:0;height:100%;box-sizing:border-box}
+.anna-im-main{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;gap:14px;padding:12px 14px;box-sizing:border-box}
+.anna-im-top{flex-shrink:0}
+.anna-im-burger{flex-shrink:0;width:32px;height:32px;border:none;border-radius:10px;background:transparent;color:#3D4258;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-left:2px}
+.anna-im-burger:hover,.anna-im-burger[aria-expanded="true"]{background:#F0F2F8;color:#191919}
+.anna-im-burger:focus-visible{outline:2px solid #628BDB;outline-offset:2px}
+.anna-session-scrim{display:none;appearance:none;-webkit-appearance:none}
+.anna-session-rail{flex:1 1 0;min-width:0;max-width:none;background:#F6F7FA;border-top:1px solid #FFFFFF;border-bottom:1px solid #FFFFFF;border-left:1px solid #FFFFFF;border-right:1px solid #E4E7F0;display:flex;flex-direction:column;gap:6px;padding:12px 10px;box-sizing:border-box;overflow:hidden}
+.anna-im-shell.is-sessions-open>.anna-im-main{flex:2 2 0}
+.anna-session-panel-head{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;border-bottom:1px solid rgba(23,29,51,.06);margin-bottom:2px;flex-shrink:0}
+.anna-session-panel-head span{font-size:12px;font-weight:600;color:#808080;letter-spacing:.02em}
+.anna-session-new{margin-left:auto;font:inherit;font-size:20px;font-weight:400;line-height:1;width:28px;height:28px;padding:0;border:none;border-radius:999px;background:#FFFFFF;color:#628BDB;cursor:pointer;box-shadow:0 1px 2px rgba(23,29,51,.06);display:inline-flex;align-items:center;justify-content:center}
+.anna-session-new:hover{background:#EEF3FC}
+.anna-session-rail-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;-webkit-overflow-scrolling:touch}
+.anna-session-item{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border:none;background:transparent;border-radius:10px;padding:10px 10px;font:inherit;font-size:13px;color:#3D4258;text-align:left;cursor:pointer}
+.anna-session-item:hover{background:rgba(255,255,255,.72)}
+.anna-session-item.is-active{background:#FFFFFF;color:#191919;font-weight:600;box-shadow:0 1px 3px rgba(23,29,51,.06)}
+.anna-session-pin{flex-shrink:0;width:14px;height:14px;color:#628BDB;display:inline-flex}
+.anna-session-pin.is-off{visibility:hidden}
+.anna-session-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#anna-session-menu{z-index:120}
+#anna-session-menu .lw-menu-item.is-danger{color:#9E3B39}
+#anna-session-menu .lw-menu-item.is-danger:hover{background:#FCEEF2;color:#9E3B39}
+/* 宽屏：打开历史时卡片向左加长 1/2 */
+.anna-panel.is-sessions-open{flex-basis:540px;flex-grow:0;flex-shrink:0;max-width:600px;min-width:420px}
+.happy-anna.is-sessions-open{min-width:0}
+@media (min-width:768px) and (max-width:1199px){
+  .anna-panel.is-sessions-open{flex-basis:450px;max-width:480px;min-width:360px}
+}
+body.prefer-center:not(.layout-mobile) .anna-panel.is-sessions-open{
+  width:min(100%,600px)!important
+}
+
+
 .anna-summon .anna-fab-avatar{position:relative;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible}
 .anna-summon .anna-fab-avatar>img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .anna-summon .anna-unread-dot{position:absolute;top:-1px;right:-1px;width:8px;height:8px;border-radius:50%;background:var(--jd-re01);border:1.5px solid var(--jd-db01);box-sizing:border-box;pointer-events:none}
@@ -434,6 +469,9 @@ body.prefer-center:not(.layout-mobile) .anna-panel{
   padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;
   background:transparent;pointer-events:none
 }
+body.prefer-center:not(.layout-mobile) .anna-panel.is-sessions-open{
+  width:min(100%,600px)!important
+}
 body.prefer-center:not(.layout-mobile) .anna-panel>section{
   pointer-events:auto;height:100%!important;max-height:none!important;
   box-shadow:0 8px 40px rgba(23,29,51,.22)!important
@@ -571,26 +609,65 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   /* Anna 右侧抽屉：高于汉堡(75)/顶栏，避免被覆盖 */
   .anna-panel{
     position:fixed!important;
-    top:0;right:0;bottom:0;left:auto;
-    width:min(100%,420px)!important;
+    top:0;right:0;bottom:0;left:0;
+    width:100%!important;
     max-width:none!important;
     min-width:0!important;
     flex:none!important;
     height:100%!important;
     z-index:80;
-    padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;
-    background:transparent;
+    padding:0!important;
+    background:#FFFFFF;
     box-sizing:border-box;
     pointer-events:none
   }
-  .anna-panel>section{
+  .anna-panel{
+    left:0!important;
+    right:0!important;
+    width:100%!important;
+    max-width:none!important;
+    padding:0!important;
+    background:#FFFFFF
+  }
+  .anna-panel>section,
+  .anna-panel>section.anna-im-shell{
     pointer-events:auto;
     height:100%!important;
     max-height:none!important;
     min-height:0!important;
-    box-shadow:0 8px 40px rgba(23,29,51,.22)!important
+    border:none!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    background:#FFFFFF!important
   }
-  .write-shell .anna-panel{padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+  .anna-im-main{
+    padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important
+  }
+  .anna-session-scrim{
+    display:block;
+    position:absolute;
+    inset:0;
+    z-index:4;
+    border:none;
+    margin:0;
+    padding:0;
+    background:rgba(23,29,51,.38);
+    cursor:pointer
+  }
+  .anna-session-rail{
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:75%;
+    max-width:none;
+    flex:none!important;
+    z-index:5;
+    border-right:1px solid #E4E7F0;
+    box-shadow:10px 0 28px rgba(23,29,51,.16);
+    padding-top:max(12px,env(safe-area-inset-top));
+    padding-bottom:max(12px,env(safe-area-inset-bottom))
+  }
+  .anna-im-shell.is-sessions-open>.anna-im-main{flex:1 1 0}
+  .write-shell .anna-panel{padding:0!important}
 
   /* Insight 手机：主栏上下堆叠；下周建议在洞察下；Anna 改导航召唤 */
   body.layout-stack-side .page-body{
@@ -1222,14 +1299,39 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     </div>
 
       <sc-if value="{{showAnna}}" hint-placeholder-val="{{ true }}">
-      <aside class="anna-panel" aria-label="Anna">
-        <section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true" style="margin-left: 6px;">
-            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
-            <span style="flex-grow: 1;"></span>
-            <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      <aside class="anna-panel {{annaPanelMod}}" aria-label="Anna">
+        <section class="anna-im-shell {{annaShellMod}}" style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
+            <sc-if value="{{annaSessionsOpen}}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="anna-session-scrim" onClick="{{toggleAnnaSessions}}" aria-label="关闭对话列表"></button>
+              <aside class="anna-session-rail" aria-label="历史对话">
+                <div class="anna-session-panel-head">
+                  <span>历史对话</span>
+                  <button type="button" class="anna-session-new" onClick="{{newAnnaSession}}" aria-label="新建" title="新建">+</button>
+                </div>
+                <div class="anna-session-rail-list">
+                  <sc-for list="{{annaSessions}}" as="s" hint-placeholder-count="3">
+                    <button type="button" class="anna-session-item {{s.itemClass}}" onClick="{{s.open}}" onContextMenu="{{s.openMenu}}" aria-current="{{s.ariaCurrent}}" title="右键可置顶或删除">
+                      <span class="anna-session-pin {{s.pinClass}}" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 4v6.5l1.8 3.2A1 1 0 0 1 15 15.5V20l-3-1.5L9 20v-4.5a1 1 0 0 1-.8-1.8L10 10.5V4h4Z"></path></svg>
+                      </span>
+                      <span class="anna-session-title">{{s.title}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </aside>
+            </sc-if>
+          <div class="anna-im-main">
+          <div class="anna-im-top">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="anna-im-burger" onClick="{{toggleAnnaSessions}}" aria-label="对话列表" aria-expanded="{{annaSessionsExpanded}}" title="对话列表">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+              </button>
+              <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
+              <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <span style="flex-grow: 1;"></span>
+              <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </div>
           </div>
 
           <sc-if value="{{hasAnnaChat}}" hint-placeholder-val="{{ false }}">
@@ -1293,6 +1395,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
             </div>
           </div>
           <p style="margin: 0; text-align: center; font-size: 11px; color: #808080;">Anna 只读你写过的内容 · 回答可能不准确</p>
+          </div>
         </section>
       </aside>
       </sc-if>
@@ -1425,14 +1528,39 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     </div>
 
     <sc-if value="{{showAnna}}" hint-placeholder-val="{{ true }}">
-      <aside class="anna-panel" aria-label="Anna">
-        <section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true" style="margin-left: 6px;">
-            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
-            <span style="flex-grow: 1;"></span>
-            <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      <aside class="anna-panel {{annaPanelMod}}" aria-label="Anna">
+        <section class="anna-im-shell {{annaShellMod}}" style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
+            <sc-if value="{{annaSessionsOpen}}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="anna-session-scrim" onClick="{{toggleAnnaSessions}}" aria-label="关闭对话列表"></button>
+              <aside class="anna-session-rail" aria-label="历史对话">
+                <div class="anna-session-panel-head">
+                  <span>历史对话</span>
+                  <button type="button" class="anna-session-new" onClick="{{newAnnaSession}}" aria-label="新建" title="新建">+</button>
+                </div>
+                <div class="anna-session-rail-list">
+                  <sc-for list="{{annaSessions}}" as="s" hint-placeholder-count="3">
+                    <button type="button" class="anna-session-item {{s.itemClass}}" onClick="{{s.open}}" onContextMenu="{{s.openMenu}}" aria-current="{{s.ariaCurrent}}" title="右键可置顶或删除">
+                      <span class="anna-session-pin {{s.pinClass}}" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 4v6.5l1.8 3.2A1 1 0 0 1 15 15.5V20l-3-1.5L9 20v-4.5a1 1 0 0 1-.8-1.8L10 10.5V4h4Z"></path></svg>
+                      </span>
+                      <span class="anna-session-title">{{s.title}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </aside>
+            </sc-if>
+          <div class="anna-im-main">
+          <div class="anna-im-top">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="anna-im-burger" onClick="{{toggleAnnaSessions}}" aria-label="对话列表" aria-expanded="{{annaSessionsExpanded}}" title="对话列表">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+              </button>
+              <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
+              <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <span style="flex-grow: 1;"></span>
+              <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </div>
           </div>
           <sc-if value="{{hasAnnaChat}}" hint-placeholder-val="{{ false }}">
             <div style="flex: 1; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 6px;">
@@ -1481,6 +1609,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
             </div>
           </div>
           <p style="margin: 0; text-align: center; font-size: 11px; color: #808080;">Anna 只读你写过的内容 · 回答可能不准确</p>
+          </div>
         </section>
       </aside>
     </sc-if>
@@ -1577,12 +1706,17 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     <sc-if value="{{showAnna}}" hint-placeholder-val="{{ true }}">
       <aside aria-label="Anna" style="flex: 0 1 360px; min-width: 280px; display: flex">
         <section style="flex: 1; min-height: 0; height: 100%; box-sizing: border-box; background: #EEF3FC; border: 1px solid #E2E6FA; border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(111,134,217,0.14);">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true" style="margin-left: 6px;">
-            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
-            <span style="flex-grow: 1;"></span>
-            <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          <div class="anna-im-top">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="anna-im-burger" onClick="{{toggleAnnaSessions}}" aria-label="对话列表" aria-expanded="{{annaSessionsExpanded}}" title="对话列表">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+              </button>
+              <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
+              <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <span style="flex-grow: 1;"></span>
+              <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </div>
           </div>
 
           
@@ -1613,6 +1747,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
             </div>
           </div>
           <p style="margin: 0; text-align: center; font-size: 11px; color: #808080;">Anna 只读你写过的内容 · 回答可能不准确</p>
+          </div>
         </section>
       </aside>
     </sc-if>
@@ -1832,15 +1967,40 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
           </section>
         </aside>
 
-        <aside class="happy-anna" aria-label="Anna" style="flex: {{chatFlex}};">
-          <section style="box-sizing: border-box; background: #FFFFFF; padding: {{annaPad}}; display: flex; flex-direction: column; gap: {{annaGap}};">
+        <aside class="happy-anna {{annaPanelMod}}" aria-label="Anna" style="flex: {{chatFlex}};">
+          <section class="anna-im-shell {{annaShellMod}}" style="box-sizing: border-box; background: #FFFFFF;">
+              <sc-if value="{{annaSessionsOpen}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="anna-session-scrim" onClick="{{toggleAnnaSessions}}" aria-label="关闭对话列表"></button>
+                <aside class="anna-session-rail" aria-label="历史对话">
+                  <div class="anna-session-panel-head">
+                    <span>历史对话</span>
+                    <button type="button" class="anna-session-new" onClick="{{newAnnaSession}}" aria-label="新建" title="新建">+</button>
+                  </div>
+                  <div class="anna-session-rail-list">
+                    <sc-for list="{{annaSessions}}" as="s" hint-placeholder-count="3">
+                      <button type="button" class="anna-session-item {{s.itemClass}}" onClick="{{s.open}}" onContextMenu="{{s.openMenu}}" aria-current="{{s.ariaCurrent}}" title="右键可置顶或删除">
+                        <span class="anna-session-pin {{s.pinClass}}" aria-hidden="true">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 4v6.5l1.8 3.2A1 1 0 0 1 15 15.5V20l-3-1.5L9 20v-4.5a1 1 0 0 1-.8-1.8L10 10.5V4h4Z"></path></svg>
+                        </span>
+                        <span class="anna-session-title">{{s.title}}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </aside>
+              </sc-if>
+          <div class="anna-im-main" style="padding: {{annaPad}}; gap: {{annaGap}};">
             <sc-if value="{{chatExpanded}}" hint-placeholder-val="{{ false }}">
-              <div style="flex-shrink: 0; display: flex; align-items: center; gap: 6px;">
-                <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true" style="margin-left: 6px;">
-                <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
-                <span style="flex-grow: 1;"></span>
-                <button type="button" onClick="{{toggleChatExpand}}" aria-expanded="true" aria-label="收起对话" title="收起对话" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F6F7FB; color: #3D4258; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              <div class="anna-im-top" style="flex-shrink: 0;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <button type="button" class="anna-im-burger" onClick="{{toggleAnnaSessions}}" aria-label="对话列表" aria-expanded="{{annaSessionsExpanded}}" title="对话列表">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                  </button>
+                  <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
+                  <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+                  <span style="flex-grow: 1;"></span>
+                  <button type="button" onClick="{{toggleChatExpand}}" aria-expanded="true" aria-label="收起对话" title="收起对话" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F6F7FB; color: #3D4258; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+                </div>
               </div>
               <sc-if value="{{hasAnnaChat}}" hint-placeholder-val="{{ false }}">
                 <div style="flex: 1; min-height: 80px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 4px 6px;">
@@ -1915,20 +2075,46 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               </div>
               <p style="margin: 0; text-align: center; font-size: 11px; color: #808080;">Anna 只读你写过的内容 · 回答可能不准确</p>
             </sc-if>
+          </div>
           </section>
         </aside>
       </div>
     </div>
 
       <sc-if value="{{showAnna}}" hint-placeholder-val="{{ false }}">
-      <aside class="anna-panel" aria-label="Anna">
-        <section style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true" style="margin-left: 6px;">
-            <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
-            <span style="flex-grow: 1;"></span>
-            <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      <aside class="anna-panel {{annaPanelMod}}" aria-label="Anna">
+        <section class="anna-im-shell {{annaShellMod}}" style="box-sizing: border-box; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 20px; box-shadow: 0 8px 24px rgba(111,134,217,0.10);">
+            <sc-if value="{{annaSessionsOpen}}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="anna-session-scrim" onClick="{{toggleAnnaSessions}}" aria-label="关闭对话列表"></button>
+              <aside class="anna-session-rail" aria-label="历史对话">
+                <div class="anna-session-panel-head">
+                  <span>历史对话</span>
+                  <button type="button" class="anna-session-new" onClick="{{newAnnaSession}}" aria-label="新建" title="新建">+</button>
+                </div>
+                <div class="anna-session-rail-list">
+                  <sc-for list="{{annaSessions}}" as="s" hint-placeholder-count="3">
+                    <button type="button" class="anna-session-item {{s.itemClass}}" onClick="{{s.open}}" onContextMenu="{{s.openMenu}}" aria-current="{{s.ariaCurrent}}" title="右键可置顶或删除">
+                      <span class="anna-session-pin {{s.pinClass}}" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 4v6.5l1.8 3.2A1 1 0 0 1 15 15.5V20l-3-1.5L9 20v-4.5a1 1 0 0 1-.8-1.8L10 10.5V4h4Z"></path></svg>
+                      </span>
+                      <span class="anna-session-title">{{s.title}}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </aside>
+            </sc-if>
+          <div class="anna-im-main">
+          <div class="anna-im-top">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="anna-im-burger" onClick="{{toggleAnnaSessions}}" aria-label="对话列表" aria-expanded="{{annaSessionsExpanded}}" title="对话列表">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+              </button>
+              <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
+              <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <span style="flex-grow: 1;"></span>
+              <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </div>
           </div>
 
           <sc-if value="{{hasAnnaChat}}" hint-placeholder-val="{{ false }}">
@@ -1980,6 +2166,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
             </div>
           </div>
           <p style="margin: 0; text-align: center; font-size: 11px; color: #808080;">Anna 只读你写过的内容 · 回答可能不准确</p>
+          </div>
         </section>
       </aside>
       </sc-if>
@@ -2764,6 +2951,207 @@ function syncWriteChrome(opts) {
   if (icon) icon.setAttribute('stroke', '#628BDB');
 }
 function moodMeta(mood) { return MOOD_STYLE[mood] || MOOD_STYLE['平静']; }
+
+var ANNA_IM_KEY = 'proto-anna-im-v1';
+var AnnaIM = {
+  uid: function () {
+    return 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  },
+  defaultLane: function () {
+    var id = this.uid();
+    return {
+      activeId: id,
+      sessions: [{ id: id, title: '新对话', pinned: false, updatedAt: new Date().toISOString(), messages: [] }]
+    };
+  },
+  read: function () {
+    try {
+      var raw = localStorage.getItem(ANNA_IM_KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      if (!data || typeof data !== 'object') data = {};
+      if (!data.diary || !Array.isArray(data.diary.sessions) || !data.diary.sessions.length) data.diary = this.defaultLane();
+      if (!data.happy || !Array.isArray(data.happy.sessions) || !data.happy.sessions.length) data.happy = this.defaultLane();
+      return data;
+    } catch (e) {
+      return { diary: this.defaultLane(), happy: this.defaultLane() };
+    }
+  },
+  write: function (data) {
+    localStorage.setItem(ANNA_IM_KEY, JSON.stringify(data));
+  },
+  getLane: function (lane) {
+    var data = this.read();
+    var key = lane === 'happy' ? 'happy' : 'diary';
+    return data[key] || this.defaultLane();
+  },
+  saveLane: function (lane, laneData) {
+    var data = this.read();
+    var key = lane === 'happy' ? 'happy' : 'diary';
+    data[key] = laneData;
+    this.write(data);
+  },
+  sortSessions: function (sessions) {
+    return (sessions || []).slice().sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      return new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime();
+    });
+  },
+  titleFromMessages: function (messages) {
+    for (var i = 0; i < (messages || []).length; i++) {
+      var m = messages[i];
+      if (!m) continue;
+      if (m.kind === 'scriptReport') return '人生脚本报告';
+      if (m.role === 'user' && m.text) {
+        var t = String(m.text).replace(/\s+/g, ' ').trim();
+        if (!t) continue;
+        return t.length > 18 ? t.slice(0, 18) + '…' : t;
+      }
+      if (m.role === 'anna' && m.text) {
+        var a = String(m.text).replace(/\s+/g, ' ').trim();
+        if (!a) continue;
+        return a.length > 18 ? a.slice(0, 18) + '…' : a;
+      }
+    }
+    return '新对话';
+  },
+  getActive: function (lane) {
+    var L = this.getLane(lane);
+    var s = null;
+    for (var i = 0; i < (L.sessions || []).length; i++) {
+      if (L.sessions[i].id === L.activeId) { s = L.sessions[i]; break; }
+    }
+    if (!s) {
+      s = L.sessions[0];
+      if (!s) {
+        s = { id: this.uid(), title: '新对话', pinned: false, updatedAt: new Date().toISOString(), messages: [] };
+        L.sessions = [s];
+      }
+      L.activeId = s.id;
+      this.saveLane(lane, L);
+    }
+    return s;
+  },
+  getActiveMessages: function (lane) {
+    return (this.getActive(lane).messages || []).slice();
+  },
+  setActiveMessages: function (lane, messages) {
+    var L = this.getLane(lane);
+    var id = L.activeId;
+    var nextMsgs = (messages || []).slice();
+    L.sessions = (L.sessions || []).map(function (s) {
+      if (s.id !== id) return s;
+      return Object.assign({}, s, {
+        messages: nextMsgs,
+        title: AnnaIM.titleFromMessages(nextMsgs),
+        updatedAt: new Date().toISOString()
+      });
+    });
+    this.saveLane(lane, L);
+    return nextMsgs;
+  },
+  appendToActive: function (lane, msgs) {
+    return this.setActiveMessages(lane, this.getActiveMessages(lane).concat(msgs || []));
+  },
+  list: function (lane) {
+    return this.sortSessions(this.getLane(lane).sessions || []);
+  },
+  setActive: function (lane, id) {
+    var L = this.getLane(lane);
+    var ok = (L.sessions || []).some(function (s) { return s.id === id; });
+    if (!ok) return this.getActiveMessages(lane);
+    L.activeId = id;
+    this.saveLane(lane, L);
+    return this.getActiveMessages(lane);
+  },
+  create: function (lane) {
+    var L = this.getLane(lane);
+    var s = { id: this.uid(), title: '新对话', pinned: false, updatedAt: new Date().toISOString(), messages: [] };
+    L.sessions = [s].concat(L.sessions || []);
+    L.activeId = s.id;
+    this.saveLane(lane, L);
+    return s;
+  },
+  togglePin: function (lane, id) {
+    var L = this.getLane(lane);
+    L.sessions = (L.sessions || []).map(function (s) {
+      return s.id === id ? Object.assign({}, s, { pinned: !s.pinned }) : s;
+    });
+    this.saveLane(lane, L);
+  },
+  remove: function (lane, id) {
+    var L = this.getLane(lane);
+    var next = (L.sessions || []).filter(function (s) { return s.id !== id; });
+    if (!next.length) {
+      var s = { id: this.uid(), title: '新对话', pinned: false, updatedAt: new Date().toISOString(), messages: [] };
+      next = [s];
+      L.activeId = s.id;
+    } else if (L.activeId === id) {
+      L.activeId = this.sortSessions(next)[0].id;
+    }
+    L.sessions = next;
+    this.saveLane(lane, L);
+  },
+  clearAll: function () {
+    try { localStorage.removeItem(ANNA_IM_KEY); } catch (e) {}
+  }
+};
+var AnnaSessionMenu = {
+  el: null,
+  ignoreUntil: 0,
+  ensure: function () {
+    if (this.el) return this.el;
+    var el = document.createElement('div');
+    el.id = 'anna-session-menu';
+    el.className = 'lw-menu';
+    el.hidden = true;
+    el.setAttribute('role', 'menu');
+    document.body.appendChild(el);
+    var self = this;
+    document.addEventListener('mousedown', function (e) {
+      if (!self.el || self.el.hidden) return;
+      if (Date.now() < self.ignoreUntil) return;
+      if (self.el.contains(e.target)) return;
+      self.close();
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') self.close();
+    });
+    document.addEventListener('scroll', function () { self.close(); }, true);
+    this.el = el;
+    return el;
+  },
+  close: function () {
+    if (this.el) this.el.hidden = true;
+  },
+  open: function (x, y, items) {
+    var menu = this.ensure();
+    menu.innerHTML = '';
+    var self = this;
+    (items || []).forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lw-menu-item' + (item.danger ? ' is-danger' : '');
+      btn.setAttribute('role', 'menuitem');
+      btn.textContent = item.label;
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        self.close();
+        if (item.onPick) item.onPick();
+      });
+      menu.appendChild(btn);
+    });
+    menu.hidden = false;
+    this.ignoreUntil = Date.now() + 200;
+    var mw = Math.max(menu.offsetWidth || 148, 148);
+    var mh = menu.offsetHeight || 80;
+    var left = Math.min(Math.max(8, x), window.innerWidth - mw - 8);
+    var top = Math.min(Math.max(8, y), window.innerHeight - mh - 8);
+    menu.style.left = left + 'px';
+    menu.style.top = top + 'px';
+  }
+};
+
 var ANNA_READ_IDS_KEY = 'proto-anna-read-ids';
 var DBG_UNREAD_KEY = 'proto-dbg-unread';
 function getDbgUnreadMode() {
@@ -3089,6 +3477,7 @@ var ProtoStore = {
       customMoodWords: Array.isArray(prev.customMoodWords) ? prev.customMoodWords.slice() : [],
       customMoodTopics: Array.isArray(prev.customMoodTopics) ? prev.customMoodTopics.slice() : []
     });
+    AnnaIM.clearAll();
   },
   getCustomMoodTags: function (kind) {
     var data = this.read();
@@ -3157,6 +3546,7 @@ var ProtoStore = {
   },
   resetSeed: function () {
     localStorage.removeItem(STORE_KEY);
+    AnnaIM.clearAll();
   }
 };
 
@@ -3164,7 +3554,7 @@ DC_PAGES["Journal"] = class extends DCLogic {
 constructor(props) {
   super(props);
   var mobileFirst = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-  this.state = { anna: !mobileFirst, annaChat: [], annaDraft: '', sel: 0, mode: 'list', listFilter: 'all', listVisible: 10, listLoading: false, editDraftText: null, editDraftSel: null, qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, sendCounselorOpen: false, voiceMode: 'idle' };
+  this.state = { anna: !mobileFirst, annaChat: AnnaIM.getActiveMessages('diary'), annaDraft: '', annaSessionsOpen: false, annaSessionTick: 0, sel: 0, mode: 'list', listFilter: 'all', listVisible: 10, listLoading: false, editDraftText: null, editDraftSel: null, qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, sendCounselorOpen: false, voiceMode: 'idle' };
 }
 countListTotal() {
   var filter = this.state.listFilter || 'all';
@@ -3674,13 +4064,13 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   '马克吐温最早的作品是什么？',
   '又委屈又生气的感觉，可以怎么形容？',
   '我上次去干洗店是什么时候？'
-]), {
+], 'diary'), {
   showAnna: !!this.state.anna,
   showAnnaFab: !this.state.anna,
   toggleAnna: function () {
     var next = !selfJournal.state.anna;
     if (window.__jdSetAnnaUserCollapsed) window.__jdSetAnnaUserCollapsed(!next);
-    selfJournal.setState({ anna: next });
+    selfJournal.setState({ anna: next, annaSessionsOpen: next ? !!selfJournal.state.annaSessionsOpen : false });
   },
   showScriptTip: !!ProtoStore.getReportTips().script && !!selfJournal.state.anna && !dbgUnreadForceOff(),
   dismissScriptTip: function (e) {
@@ -3699,13 +4089,15 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
     }
     var normalized = normalizeScriptReport(report);
     var firstSec = (normalized.sections && normalized.sections[0] && normalized.sections[0].title) || '报告内容';
-    var next = (selfJournal.state.annaChat || []).concat([
+    var next = AnnaIM.appendToActive('diary', [
       { role: 'user', kind: 'scriptReport', report: report },
       { role: 'anna', text: '我收到你的人生脚本报告《' + normalized.title + '》了。想先从「' + firstSec + '」聊起，还是你更在意哪一段？' }
     ]);
     selfJournal.setState({
       anna: true,
       annaChat: next,
+      annaSessionsOpen: false,
+      annaSessionTick: (selfJournal.state.annaSessionTick || 0) + 1,
       tipTick: (selfJournal.state.tipTick || 0) + 1
     });
   },
@@ -3877,21 +4269,84 @@ function mapAnnaMessages(chat) {
     };
   });
 }
-function annaPanelVals(self, prompts) {
+function annaPanelVals(self, prompts, lane) {
+  lane = lane === 'happy' ? 'happy' : 'diary';
   var st = self.state;
+  function refreshFromStore(extra) {
+    var patch = Object.assign({
+      annaChat: AnnaIM.getActiveMessages(lane),
+      annaSessionTick: (self.state.annaSessionTick || 0) + 1
+    }, extra || {});
+    self.setState(patch);
+  }
+  // 宽屏历史列表与对话并排，选中或发送后保持展开，只由汉堡按钮收起；窄屏是抽屉，选中后收起
+  function annaListStaysOpen() {
+    return typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
+  }
   function send(text) {
     text = String(text || '').trim();
     if (!text) return;
-    var next = (self.state.annaChat || []).concat([
+    var next = AnnaIM.appendToActive(lane, [
       { role: 'user', text: text },
       { role: 'anna', text: mockAnnaReply(text) }
     ]);
-    var patch = { annaChat: next, annaDraft: '' };
+    var patch = { annaChat: next, annaDraft: '', annaSessionTick: (self.state.annaSessionTick || 0) + 1 };
+    if (!annaListStaysOpen()) patch.annaSessionsOpen = false;
     if (Object.prototype.hasOwnProperty.call(self.state, 'chatExpanded')) patch.chatExpanded = true;
     self.setState(patch);
   }
-  var chat = st.annaChat || [];
+  var chat = AnnaIM.getActiveMessages(lane);
+  // keep component state aligned with store (shared across Journal / NewJournal)
+  if (!st.annaChat || st.annaChat.length !== chat.length) {
+    // soft sync without setState during render: use store as source for UI vals
+  }
   var canSend = String(st.annaDraft || '').trim().length > 0;
+  var sessionsOpen = !!st.annaSessionsOpen;
+  var activeId = AnnaIM.getActive(lane).id;
+  var annaSessions = AnnaIM.list(lane).map(function (s) {
+    var isActive = s.id === activeId;
+    return {
+      id: s.id,
+      title: s.title || '新对话',
+      pinned: !!s.pinned,
+      pinClass: s.pinned ? '' : 'is-off',
+      itemClass: isActive ? 'is-active' : '',
+      ariaCurrent: isActive ? 'true' : 'false',
+      open: function () {
+        var msgs = AnnaIM.setActive(lane, s.id);
+        var patch = {
+          annaChat: msgs,
+          annaDraft: '',
+          annaSessionTick: (self.state.annaSessionTick || 0) + 1
+        };
+        if (!annaListStaysOpen()) patch.annaSessionsOpen = false;
+        self.setState(patch);
+      },
+      openMenu: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        var sid = s.id;
+        var pinned = !!(AnnaIM.list(lane).find(function (x) { return x.id === sid; }) || {}).pinned;
+        AnnaSessionMenu.open(e && e.clientX || 0, e && e.clientY || 0, [
+          {
+            label: pinned ? '取消置顶' : '置顶',
+            onPick: function () {
+              AnnaIM.togglePin(lane, sid);
+              refreshFromStore({ annaSessionsOpen: true });
+            }
+          },
+          {
+            label: '删除',
+            danger: true,
+            onPick: function () {
+              AnnaIM.remove(lane, sid);
+              refreshFromStore({ annaDraft: '', annaSessionsOpen: true });
+            }
+          }
+        ]);
+      }
+    };
+  });
   return {
     hasAnnaChat: chat.length > 0,
     showAnnaPrompts: chat.length === 0,
@@ -3909,9 +4364,30 @@ function annaPanelVals(self, prompts) {
     },
     sendAnna: function () { send(self.state.annaDraft); },
     annaSendBg: canSend ? 'url("assets/send-btn-bg.png?v=1") center / cover no-repeat' : '#E4E6EE',
-    annaSendFg: canSend ? '#191919' : '#808080'
+    annaSendFg: canSend ? '#191919' : '#808080',
+    annaSessionsOpen: sessionsOpen,
+    annaSessionsExpanded: sessionsOpen ? 'true' : 'false',
+    annaPanelMod: sessionsOpen ? 'is-sessions-open' : '',
+    annaShellMod: sessionsOpen ? 'is-sessions-open' : '',
+    annaSessions: annaSessions,
+    toggleAnnaSessions: function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      AnnaSessionMenu.close();
+      self.setState({ annaSessionsOpen: !self.state.annaSessionsOpen });
+    },
+    newAnnaSession: function (e) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      AnnaIM.create(lane);
+      self.setState({
+        annaChat: [],
+        annaDraft: '',
+        annaSessionsOpen: true,
+        annaSessionTick: (self.state.annaSessionTick || 0) + 1
+      });
+    }
   };
 }
+
 function writeToolbarVals(self) {
   var st = self.state;
   var plain = htmlToPlain(st.body || '');
@@ -4282,7 +4758,7 @@ constructor(props) {
   });
   var mobileFirst = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
   this.state = {
-    anna: !mobileFirst, annaChat: [], annaDraft: '', moreMenu: false, exportMenu: false,
+    anna: !mobileFirst, annaChat: AnnaIM.getActiveMessages('diary'), annaDraft: '', annaSessionsOpen: false, annaSessionTick: 0, moreMenu: false, exportMenu: false,
     marked: !!draft.marked && !sent,
     sentToCounselor: sent,
     title: draft.title || '',
@@ -4301,7 +4777,7 @@ return Object.assign(base, writeExportVals(self), annaPanelVals(self, [
   '我想换个角度看看这段话',
   '帮我找一个更准确的词',
   '这段话可以怎么写得更清楚？'
-]), {
+], 'diary'), {
   showAnna: st.anna, showAnnaFab: !st.anna,
   paperMax: st.anna ? '780px' : '860px',
   annaBtnLabel: st.anna ? '收起 Anna' : '召唤 Anna',
@@ -4309,7 +4785,7 @@ return Object.assign(base, writeExportVals(self), annaPanelVals(self, [
   toggleAnna: function () {
     var next = !self.state.anna;
     if (window.__jdSetAnnaUserCollapsed) window.__jdSetAnnaUserCollapsed(!next);
-    self.setState({ anna: next });
+    self.setState({ anna: next, annaSessionsOpen: next ? !!self.state.annaSessionsOpen : false });
   },
   voiceIdle: voiceMode === 'idle',
   voiceRecording: voiceMode === 'recording',
@@ -4378,7 +4854,7 @@ return Object.assign(base, writeExportVals(self), {
   toggleAnna: function () {
     var next = !self.state.anna;
     if (window.__jdSetAnnaUserCollapsed) window.__jdSetAnnaUserCollapsed(!next);
-    self.setState({ anna: next });
+    self.setState({ anna: next, annaSessionsOpen: false });
   },
   annaPressed: st.anna ? 'true' : 'false', annaLabel: '', annaAria: 'Anna 已在旁边，点击收起',
   annaPad: '0', annaGap: '0', mainJustify: st.anna ? 'flex-end' : 'center',
@@ -4392,7 +4868,7 @@ DC_PAGES["Insight"] = class extends DCLogic {
 constructor(props) {
   super(props);
   this.state = {
-    anna: false, annaChat: [], annaDraft: '', chatExpanded: false,
+    anna: false, annaChat: AnnaIM.getActiveMessages('happy'), annaDraft: '', annaSessionsOpen: false, annaSessionTick: 0, chatExpanded: false,
     added: {}, skipped: {}, adding: null, weekOffset: 0, monthOffset: 0, cal: false, calSel: 30,
     score: { a: 0, b: 0, c: 0 }, plans: ['周末回一趟家，陪妈妈吃顿饭'], draft: '', sumTick: 0
   };
@@ -4707,19 +5183,19 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
   '我可以怎么减少消耗？',
   '帮我把建议变成可执行的小事',
   '下周幸福清单还可以加什么？'
-]), {
+], 'happy'), {
   chatExpanded: !!st.chatExpanded,
   showChatExpandBtn: !st.chatExpanded,
   showSuggestBody: !st.chatExpanded,
   suggestFlex: st.chatExpanded ? '0 0 auto' : '1 1 0',
-  chatFlex: st.chatExpanded ? '1 1 0' : '0 0 auto',
+  chatFlex: st.chatExpanded ? (st.annaSessionsOpen ? '1.5 1 0' : '1 1 0') : '0 0 auto',
   annaPad: st.chatExpanded ? '12px 14px' : '8px 10px 10px',
   annaGap: st.chatExpanded ? '14px' : '0',
   showAnna: !!st.anna,
   toggleAnna: function () {
     var next = !self.state.anna;
     if (window.__jdSetAnnaUserCollapsed) window.__jdSetAnnaUserCollapsed(!next);
-    self.setState({ anna: next });
+    self.setState({ anna: next, annaSessionsOpen: next ? !!self.state.annaSessionsOpen : false });
   },
   toggleChatExpand: function () { self.setState({ chatExpanded: !self.state.chatExpanded }); },
   showInsightTip: !!ProtoStore.getReportTips().insight && !dbgUnreadForceOff(),
@@ -4730,13 +5206,16 @@ return Object.assign(entryStats(ProtoStore.getEntries()), {
   },
   openInsightTip: function () {
     ProtoStore.setReportTips({ insight: false });
-    var next = (self.state.annaChat || []).concat([
+    var next = AnnaIM.appendToActive('happy', [
       { role: 'anna', text: '这周的洞察报告已经整理好了：和小雨相处时高兴与被爱都偏高；游泳那天「有成长」最高；和领导相关的两次整体偏低。想先从哪一块细聊？' }
     ]);
     var prefer = typeof document !== 'undefined' && (document.body.classList.contains('prefer-center') || document.body.classList.contains('layout-mobile'));
-    self.setState(prefer
+    var tipPatch = prefer
       ? { annaChat: next, anna: true, tipTick: (self.state.tipTick || 0) + 1 }
-      : { annaChat: next, chatExpanded: true, tipTick: (self.state.tipTick || 0) + 1 });
+      : { annaChat: next, chatExpanded: true, tipTick: (self.state.tipTick || 0) + 1 };
+    tipPatch.annaSessionsOpen = false;
+    tipPatch.annaSessionTick = (self.state.annaSessionTick || 0) + 1;
+    self.setState(tipPatch);
   }
 });
 }
@@ -5428,6 +5907,7 @@ return Object.assign({}, stats, {
     });
     bindDiaryListMore();
     RichEdit.closeMenu();
+    if (typeof AnnaSessionMenu !== 'undefined') AnnaSessionMenu.close();
     if (current === 'NewJournal' || current === 'NewJournalAnna') {
       RichEdit.hydrate(inst.state.body);
       var ed = RichEdit.editor();
