@@ -265,13 +265,30 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .mood-face{transition:transform .18s ease;transform-origin:center bottom}
 .mood-face[aria-pressed="true"]{transform:scale(1.1)}
 .mood-chip{position:relative;overflow:hidden}
-.mood-chip-edit{cursor:text;padding-right:12px!important}
+.mood-chip-wrap{position:relative;display:block;min-width:0}
+.mood-chip-wrap .mood-chip{width:100%}
+.mood-chip-del{position:absolute;top:-5px;right:-5px;z-index:2;width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(166,171,189,.72);color:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:0;box-shadow:none;opacity:.75}
+.mood-chip-del:hover{background:rgba(128,128,128,.88);opacity:1}
+.mood-chip-del svg{display:block;pointer-events:none;width:8px;height:8px}
+.mood-chip-edit-wrap{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.mood-chip-edit{cursor:text;box-sizing:border-box;padding:0 12px!important;gap:8px}
 .mood-chip-edit:focus-within{box-shadow:0 0 0 2px rgba(98,139,219,.28)}
-.mood-chip-input{border:none;outline:none;background:transparent;font:inherit;color:inherit;width:4.8em;min-width:3.2em;padding:0;margin:0;text-align:left}
+.mood-chip-edit .mood-chip-pencil,.mood-chip-edit .mood-chip-enter{flex-shrink:0}
+.mood-chip-edit .mood-chip-enter{display:none;opacity:.85}
+.mood-chip-edit:focus-within .mood-chip-pencil,
+.mood-chip-edit.is-draft .mood-chip-pencil{display:none!important}
+.mood-chip-edit.is-draft .mood-chip-enter{display:inline-flex}
+.mood-chip-input{border:none;outline:none;background:transparent;font:inherit;color:inherit;width:4.8em;min-width:3.2em;flex:1 1 auto;padding:0;margin:0;text-align:left}
+.mood-chip-hint{font-size:11px;line-height:1.35;color:#9AA0B4;padding:0 2px;white-space:nowrap;display:none}
+.mood-chip-edit-wrap.is-draft .mood-chip-hint{display:block}
 .diary-photo-thumb{position:relative;display:block;width:min(220px,100%);aspect-ratio:4/3;padding:0;border:none;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#F1F2F7;flex-shrink:0;box-sizing:border-box}
-.diary-photo-thumb.sm{width:min(132px,100%);border-radius:12px}
+.diary-photo-thumb.sm{width:100%;border-radius:12px}
 .diary-photo-thumb.is-portrait{aspect-ratio:3/4}
 .diary-photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.mood-photo-preview{position:relative;width:132px;max-width:100%;flex:0 0 auto;align-self:flex-start}
+.mood-photo-clear{position:absolute;top:6px;right:6px;z-index:2;width:24px;height:24px;border-radius:50%;border:none;background:rgba(23,29,51,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:0}
+.mood-photo-clear:hover{background:rgba(23,29,51,.88)}
+.mood-photo-clear svg{display:block;pointer-events:none}
 .diary-photo-ph{width:min(220px,100%);aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#F7D6D5,#D5DBF6);display:flex;align-items:center;justify-content:center;color:#808080;font-size:12px;gap:6px;flex-shrink:0;box-sizing:border-box}
 #photo-lightbox{position:fixed;inset:0;z-index:90;background:rgba(23,29,51,.72);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;cursor:zoom-out}
 #photo-lightbox[hidden]{display:none!important}
@@ -873,10 +890,24 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                 <sc-for list="{{qWords}}" as="w" hint-placeholder-count="12">
                   <button type="button" class="mood-chip" onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="font-family: inherit; height: 40px; border-radius: 8px; border: none; background: {{w.bg}}; color: {{w.fg}}; font-size: 14px; cursor: pointer;">{{w.label}}</button>
                 </sc-for>
-                <label class="mood-chip mood-chip-edit" style="font-family: inherit; height: 40px; border-radius: 8px; border: none; background: {{qCwBg}}; color: {{qCwFg}}; font-size: 14px; display: flex; align-items: center; gap: 6px;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
-                  <input class="mood-chip-input" type="text" maxlength="16" value="{{qCustomWord}}" onChange="{{qOnCustomWord}}" placeholder="自定义" aria-label="自定义心情词">
-                </label>
+                <sc-for list="{{qSavedWords}}" as="w" hint-placeholder-count="2">
+                  <div class="mood-chip-wrap">
+                    <button type="button" class="mood-chip" onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="font-family: inherit; height: 40px; border-radius: 8px; border: none; background: {{w.bg}}; color: {{w.fg}}; font-size: 14px; cursor: pointer;">{{w.label}}</button>
+                    <button type="button" class="mood-chip-del" onClick="{{w.remove}}" aria-label="删除自定义心情词" title="删除">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+                    </button>
+                  </div>
+                </sc-for>
+                <div class="mood-chip-edit-wrap {{qWordDraftClass}}">
+                  <label class="mood-chip mood-chip-edit {{qWordDraftClass}}" style="font-family: inherit; height: 40px; border-radius: 8px; border: none; background: {{qCwBg}}; color: {{qCwFg}}; font-size: 14px; display: flex; align-items: center;">
+                    <svg class="mood-chip-pencil" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                    <input id="mood-custom-word" class="mood-chip-input" type="text" maxlength="16" value="{{qCustomWord}}" onChange="{{qOnCustomWord}}" onCompositionEnd="{{qOnCustomWord}}" onKeyDown="{{qOnCustomWordKey}}" placeholder="自定义" aria-label="自定义心情词，回车创建标签" autocomplete="off">
+                    <span class="mood-chip-enter" aria-hidden="true" title="回车创建">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v6a2 2 0 0 1-2 2H7.8l2.7 2.7-1.4 1.4L4 13l5.1-5.1 1.4 1.4L7.8 12H18V6h2Z"></path></svg>
+                    </span>
+                  </label>
+                  <span class="mood-chip-hint">按回车创建自定义标签</span>
+                </div>
               </div>
             </div>
           </sc-if>
@@ -889,10 +920,24 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                   <button type="button" class="mood-chip" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="font-family: inherit; height: 44px; border-radius: 999px; border: 1.5px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 0 12px;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}</button>
                 </sc-for>
-                <label style="font-family: inherit; height: 44px; border-radius: 999px; border: 1.5px solid {{qCtBorder}}; background: {{qCtBg}}; color: {{qCtFg}}; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: text; padding: 0 12px; box-sizing: border-box;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
-                  <input class="mood-chip-input" type="text" maxlength="16" value="{{qCustomTopic}}" onChange="{{qOnCustomTopic}}" placeholder="自定义" aria-label="自定义话题" style="width: 4.2em;">
-                </label>
+                <sc-for list="{{qSavedTopics}}" as="t" hint-placeholder-count="2">
+                  <div class="mood-chip-wrap">
+                    <button type="button" class="mood-chip" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="font-family: inherit; height: 44px; border-radius: 999px; border: 1.5px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 0 12px;">{{t.label}}</button>
+                    <button type="button" class="mood-chip-del" onClick="{{t.remove}}" aria-label="删除自定义话题" title="删除">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+                    </button>
+                  </div>
+                </sc-for>
+                <div class="mood-chip-edit-wrap {{qTopicDraftClass}}">
+                  <label class="mood-chip-edit {{qTopicDraftClass}}" style="font-family: inherit; height: 44px; border-radius: 999px; border: 1.5px solid {{qCtBorder}}; background: {{qCtBg}}; color: {{qCtFg}}; font-size: 13px; display: flex; align-items: center; justify-content: center; cursor: text; box-sizing: border-box;">
+                    <svg class="mood-chip-pencil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                    <input id="mood-custom-topic" class="mood-chip-input" type="text" maxlength="16" value="{{qCustomTopic}}" onChange="{{qOnCustomTopic}}" onCompositionEnd="{{qOnCustomTopic}}" onKeyDown="{{qOnCustomTopicKey}}" placeholder="自定义" aria-label="自定义话题，回车创建标签" autocomplete="off">
+                    <span class="mood-chip-enter" aria-hidden="true" title="回车创建">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v6a2 2 0 0 1-2 2H7.8l2.7 2.7-1.4 1.4L4 13l5.1-5.1 1.4 1.4L7.8 12H18V6h2Z"></path></svg>
+                    </span>
+                  </label>
+                  <span class="mood-chip-hint">按回车创建自定义标签</span>
+                </div>
               </div>
             </div>
           </sc-if>
@@ -914,11 +959,11 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                 <span style="align-self: flex-end; font-size: 12px; color: #9AA0B4;"><span data-q-count style="color: #191919;">{{qCount}}</span>/800</span>
               </div>
               <sc-if value="{{qHasPhoto}}" hint-placeholder-val="{{ false }}">
-                <div style="position: relative; display: inline-block; flex-shrink: 0;">
+                <div class="mood-photo-preview">
                   <button type="button" class="diary-photo-thumb sm" onClick="{{qOpenPhoto}}" aria-label="查看图片">
                     <img src="{{qPhoto}}" alt="已选图片" onLoad="{{onPhotoLoad}}">
                   </button>
-                  <button type="button" onClick="{{qClearPhoto}}" aria-label="移除图片" style="position: absolute; top: 4px; right: 4px; z-index: 1; width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(23,29,51,0.72); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;">
+                  <button type="button" class="mood-photo-clear" onClick="{{qClearPhoto}}" aria-label="移除图片">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
                   </button>
                 </div>
@@ -2831,7 +2876,9 @@ function defaultStore() {
     writeDraft: Object.assign({}, SEED_WRITE),
     counselorSent: false,
     insightSum: { day: '', sig: '', at: '' },
-    reportTips: { insight: false, script: false, scriptReady: false }
+    reportTips: { insight: false, script: false, scriptReady: false },
+    customMoodWords: [],
+    customMoodTopics: []
   };
 }
 function todayKey() {
@@ -2861,6 +2908,8 @@ var ProtoStore = {
       if (typeof data.counselorSent !== 'boolean') data.counselorSent = false;
       if (!data.insightSum || typeof data.insightSum !== 'object') data.insightSum = { day: '', sig: '', at: '' };
       if (!data.reportTips || typeof data.reportTips !== 'object') data.reportTips = { insight: false, script: false, scriptReady: false };
+      if (!Array.isArray(data.customMoodWords)) data.customMoodWords = [];
+      if (!Array.isArray(data.customMoodTopics)) data.customMoodTopics = [];
       var seedById = {};
       SEED_ENTRIES.forEach(function (e) { seedById[e.id] = e; });
       data.entries = data.entries.map(function (e) {
@@ -3029,14 +3078,41 @@ var ProtoStore = {
   },
   clearAll: function () {
     var now = new Date().toISOString();
+    var prev = this.read();
     this.write({
       entries: [],
       deleted: [],
       writeDraft: { id: uid('write'), title: '', body: '', marked: false, createdAt: now, updatedAt: now },
       counselorSent: false,
       insightSum: { day: '', sig: '', at: '' },
-      reportTips: { insight: false, script: false, scriptReady: false }
+      reportTips: { insight: false, script: false, scriptReady: false },
+      customMoodWords: Array.isArray(prev.customMoodWords) ? prev.customMoodWords.slice() : [],
+      customMoodTopics: Array.isArray(prev.customMoodTopics) ? prev.customMoodTopics.slice() : []
     });
+  },
+  getCustomMoodTags: function (kind) {
+    var data = this.read();
+    var key = kind === 'topics' ? 'customMoodTopics' : 'customMoodWords';
+    return Array.isArray(data[key]) ? data[key].slice() : [];
+  },
+  addCustomMoodTag: function (kind, label) {
+    label = String(label || '').trim().slice(0, 16);
+    if (!label) return this.getCustomMoodTags(kind);
+    var data = this.read();
+    var key = kind === 'topics' ? 'customMoodTopics' : 'customMoodWords';
+    var list = Array.isArray(data[key]) ? data[key].slice() : [];
+    if (list.indexOf(label) < 0) list.push(label);
+    data[key] = list;
+    this.write(data);
+    return list.slice();
+  },
+  removeCustomMoodTag: function (kind, label) {
+    var data = this.read();
+    var key = kind === 'topics' ? 'customMoodTopics' : 'customMoodWords';
+    var list = Array.isArray(data[key]) ? data[key].slice() : [];
+    data[key] = list.filter(function (x) { return x !== label; });
+    this.write(data);
+    return data[key].slice();
   },
   getInsightSum: function () {
     var sum = this.read().insightSum || {};
@@ -3155,14 +3231,40 @@ var moodColor = f ? f.color : '#EDB4C0';
 var moodSoft = f ? f.soft : '#FCEEF2';
 var customWord = String(st.qCustomWord || '').trim();
 var customTopic = String(st.qCustomTopic || '').trim();
+var presetWords = WORDS[String(f ? f.v : 0)] || [];
+var presetTopics = TOPICS.map(function (t) { return t[0]; });
+var savedWords = ProtoStore.getCustomMoodTags('words').filter(function (w) { return presetWords.indexOf(w) < 0; });
+var savedTopics = ProtoStore.getCustomMoodTags('topics').filter(function (t) { return presetTopics.indexOf(t) < 0; });
 function toggle(key, val) { var arr = st[key].slice(); var k = arr.indexOf(val); if (k >= 0) arr.splice(k, 1); else arr.push(val); var o = {}; o[key] = arr; self.setState(o); }
-function withCustom(list, custom) {
-  var out = list.slice();
-  if (custom && out.indexOf(custom) < 0) out.push(custom);
-  return out;
+function commitWordPatch(state, raw) {
+  var label = String(raw || '').trim().slice(0, 16);
+  var patch = { qCustomWord: '' };
+  if (!label) return patch;
+  if (presetWords.indexOf(label) < 0) ProtoStore.addCustomMoodTag('words', label);
+  var words = (state.qWords || []).slice();
+  if (words.indexOf(label) < 0) words.push(label);
+  patch.qWords = words;
+  return patch;
 }
-var wordsNow = withCustom(st.qWords, customWord);
-var topicsNow = withCustom(st.qTopics, customTopic);
+function commitTopicPatch(state, raw) {
+  var label = String(raw || '').trim().slice(0, 16);
+  var patch = { qCustomTopic: '' };
+  if (!label) return patch;
+  if (presetTopics.indexOf(label) < 0) ProtoStore.addCustomMoodTag('topics', label);
+  var topics = (state.qTopics || []).slice();
+  if (topics.indexOf(label) < 0) topics.push(label);
+  patch.qTopics = topics;
+  return patch;
+}
+function syncCustomDraft(e, key) {
+  if (!e || !e.target) return;
+  if (e.type !== 'compositionend' && (e.isComposing || imeComposing)) return;
+  var next = String(e.target.value || '').slice(0, 16);
+  if (String(self.state[key] || '') === next) return;
+  var o = {}; o[key] = next; self.setState(o);
+}
+var wordsNow = (st.qWords || []).slice();
+var topicsNow = (st.qTopics || []).slice();
 var canNext = step === 0 ? fi >= 0 : step === 1 ? wordsNow.length > 0 : step === 2 ? topicsNow.length > 0 : false;
 var summary = wordsNow.map(function (w) { return { label: w, bg: moodSoft, fg: '#191919' }; }).concat(topicsNow.map(function (t) { return { label: t, bg: moodSoft, fg: moodColor }; }));
 return {
@@ -3172,7 +3274,9 @@ return {
   qCardBg: f ? 'linear-gradient(180deg, ' + moodSoft + ' 0%, #FFFFFF 100%)' : 'linear-gradient(135deg, #FCEEF2 0%, #EDEDF7 100%)',
   qCardBorder: f ? moodColor : '#EDB4C0',
   qShowDirect: step < 3, qShowClose: (!!st.qExpanded || step > 0) && step < 4,
-  qDirect: function () { self.setState({ qStep: 3, qExpanded: true }); },
+  qDirect: function () {
+    self.setState({ qStep: 3, qExpanded: true, qCustomWord: '', qCustomTopic: '' });
+  },
   qReset: function () {
     if (typeof VoiceRec !== 'undefined') VoiceRec.abort();
     self.setState({ qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, voiceMode: 'idle' });
@@ -3213,15 +3317,36 @@ return {
   qFaces: FACES.map(function (x, i) { var on = i === fi; return { label: x.label, color: x.color, src: x.src, pressed: on ? 'true' : 'false', pick: function () { self.setState({ qFace: i, qWords: [], qCustomWord: '' }); } }; }),
   qHasFace: !!f, qFaceSrc: f ? f.src : '', qFaceLabel: f ? f.label : '',
   qWordsPrompt: !f ? '怎么描述你的心情呢？' : f.v > 0 ? '不错哦，怎么描述你的心情呢？' : f.v < 0 ? '辛苦了，怎么描述你的心情呢？' : '嗯，怎么描述你此刻的心情呢？',
-  qWords: (WORDS[String(f ? f.v : 0)]).map(function (w) {
+  qWords: presetWords.map(function (w) {
     var on = st.qWords.indexOf(w) >= 0;
     return { label: w, pressed: on ? 'true' : 'false', bg: on ? moodColor : moodSoft, fg: on ? '#FFFFFF' : '#191919', accent: moodColor, pick: function () { toggle('qWords', w); } };
   }),
+  qSavedWords: savedWords.map(function (w) {
+    var on = st.qWords.indexOf(w) >= 0;
+    return {
+      label: w, pressed: on ? 'true' : 'false', bg: on ? moodColor : moodSoft, fg: on ? '#FFFFFF' : '#191919',
+      pick: function () { toggle('qWords', w); },
+      remove: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        ProtoStore.removeCustomMoodTag('words', w);
+        self.setState({ qWords: self.state.qWords.filter(function (x) { return x !== w; }) });
+      }
+    };
+  }),
   qCustomWord: st.qCustomWord || '',
-  qOnCustomWord: function (e) { self.setState({ qCustomWord: String(e.target.value).slice(0, 16) }); },
-  qCwBg: customWord ? moodColor : '#FFFFFF',
-  qCwFg: customWord ? '#FFFFFF' : '#808080',
-  qCwAccent: customWord ? moodColor : 'rgba(153,153,153,.3)',
+  qWordDraftClass: customWord ? 'is-draft' : '',
+  qOnCustomWord: function (e) { syncCustomDraft(e, 'qCustomWord'); },
+  qOnCustomWordKey: function (e) {
+    if (!e || e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.isComposing || imeComposing) return;
+    e.preventDefault();
+    var raw = e.target && e.target.value != null ? e.target.value : self.state.qCustomWord;
+    self.setState(commitWordPatch(self.state, raw));
+  },
+  qCwBg: '#FFFFFF',
+  qCwFg: customWord ? '#191919' : '#808080',
+  qCwAccent: 'rgba(153,153,153,.3)',
   qTopics: TOPICS.map(function (t) {
     var on = st.qTopics.indexOf(t[0]) >= 0;
     return {
@@ -3230,10 +3355,32 @@ return {
       pick: function () { toggle('qTopics', t[0]); }
     };
   }),
+  qSavedTopics: savedTopics.map(function (t) {
+    var on = st.qTopics.indexOf(t) >= 0;
+    return {
+      label: t, pressed: on ? 'true' : 'false',
+      bg: on ? moodSoft : '#FFFFFF', fg: on ? moodColor : '#808080', border: on ? moodColor : 'rgba(0,0,0,0.08)',
+      pick: function () { toggle('qTopics', t); },
+      remove: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        ProtoStore.removeCustomMoodTag('topics', t);
+        self.setState({ qTopics: self.state.qTopics.filter(function (x) { return x !== t; }) });
+      }
+    };
+  }),
   qCustomTopic: st.qCustomTopic || '',
-  qOnCustomTopic: function (e) { self.setState({ qCustomTopic: String(e.target.value).slice(0, 16) }); },
-  qCtBg: customTopic ? moodSoft : '#FFFFFF',
-  qCtFg: customTopic ? moodColor : '#808080',
+  qTopicDraftClass: customTopic ? 'is-draft' : '',
+  qOnCustomTopic: function (e) { syncCustomDraft(e, 'qCustomTopic'); },
+  qOnCustomTopicKey: function (e) {
+    if (!e || e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.isComposing || imeComposing) return;
+    e.preventDefault();
+    var raw = e.target && e.target.value != null ? e.target.value : self.state.qCustomTopic;
+    self.setState(commitTopicPatch(self.state, raw));
+  },
+  qCtBg: '#FFFFFF',
+  qCtFg: customTopic ? '#191919' : '#808080',
   qCtBorder: customTopic ? moodColor : 'rgba(0,0,0,0.08)',
   qSummary: summary,
   qText: st.qText, qCount: st.qText.length,
@@ -3241,8 +3388,8 @@ return {
   qFinish: function () {
     var face = fi >= 0 ? FACES[fi] : null;
     var mood = face ? (FACE_TO_MOOD[face.label] || face.label) : '平静';
-    var words = withCustom(st.qWords, String(st.qCustomWord || '').trim());
-    var topics = withCustom(st.qTopics, String(st.qCustomTopic || '').trim());
+    var words = (st.qWords || []).slice();
+    var topics = (st.qTopics || []).slice();
     var bits = [].concat(words, topics);
     var text = st.qText || '';
     if (!text && bits.length) text = bits.join(' · ');
@@ -3293,7 +3440,10 @@ return {
   },
   qShowNav: step < 3, qShowBack: step > 0 && step < 3,
   qNextDisabled: canNext ? 'false' : 'true', qNextBg: canNext ? '#171D33' : 'rgba(153,153,153,0.3)',
-  qNext: function () { if (canNext) self.setState({ qStep: step + 1, qExpanded: true }); },
+  qNext: function () {
+    if (!canNext) return;
+    self.setState({ qStep: step + 1, qExpanded: true, qCustomWord: '', qCustomTopic: '' });
+  },
   qBack: function () { self.setState({ qStep: Math.max(0, step - 1) }); },
   qFlowActive: !!st.qExpanded && step < 4,
   showDiaryList: !(!!st.qExpanded && step < 4),
@@ -5240,9 +5390,10 @@ return Object.assign({}, stats, {
     if (imeComposing) { imeNeedsRender = true; return; }
     var inst = instances[current];
     var vals = inst.renderVals ? inst.renderVals() : {};
-    var active = document.activeElement, path = null, sel = null;
+    var active = document.activeElement, path = null, sel = null, activeId = null;
     if (active && mount.contains(active)) {
       path = pathOf(active, mount);
+      activeId = active.id || null;
       try { sel = [active.selectionStart, active.selectionEnd]; } catch (e) { sel = null; }
     }
     var scroller = getPageScroller();
@@ -5251,8 +5402,8 @@ return Object.assign({}, stats, {
     renderChildren(document.getElementById('tpl-' + current).content, frag, {}, vals);
     mount.replaceChildren(frag);
     mountSharedChrome(vals);
-    if (path) {
-      var again = byPath(mount, path);
+    if (path || activeId) {
+      var again = (activeId && mount.querySelector('#' + activeId)) || (path ? byPath(mount, path) : null);
       if (again && again.focus) {
         again.focus({ preventScroll: true });
         if (sel && sel[0] != null) { try { again.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
