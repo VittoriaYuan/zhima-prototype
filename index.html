@@ -44,14 +44,52 @@ a{color:var(--jd-bl02)}a:hover{color:var(--jd-bl01)}
 #lw-body::placeholder{color:var(--jd-bk03-70);opacity:1}
 .lw-editor{flex:1 0 auto;min-height:12em;outline:none;background:transparent;font-family:inherit;font-size:17px;line-height:2.1;color:#3D4258;padding:0;white-space:pre-wrap;word-break:break-word;overflow:visible}
 .lw-editor:empty:before{content:attr(data-placeholder);color:var(--jd-bk03-70);pointer-events:none}
-/* 写长日记：纸张默认 A4 比例，可随内容增高；Anna 顶对齐纸张、底随视口 */
+/* 写长日记：编辑栏固定；仅日记纸滚动；贴合后底圆角变直角 */
 .write-shell>.page-body{min-height:0}
-.write-shell .write-center{padding:20px 20px 24px;overflow-x:hidden;overflow-y:auto;position:relative}
-.write-shell .write-center>main{width:100%;display:flex;justify-content:center;align-items:flex-start}
-.write-shell .lw-paper-wrap{width:100%;max-width:860px;container-type:inline-size;margin:0 auto}
-.write-shell .lw-paper{width:100%;aspect-ratio:210/297;min-height:calc(100cqw * 297 / 210);height:auto;overflow:visible;box-sizing:border-box;background:#fff;border:1px solid #fff;border-radius:20px;padding:64px 96px 36px;display:flex;flex-direction:column;gap:22px;box-shadow:0 10px 30px rgba(111,134,217,.10)}
+.write-shell .write-center{
+  padding:14px 20px 24px;overflow:hidden;position:relative;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;min-height:0;height:100%
+}
+.write-shell .lw-write-stack{
+  width:100%;max-width:860px;flex:1 1 auto;min-height:0;min-width:0;
+  display:flex;flex-direction:column;gap:0;align-items:stretch
+}
+.write-shell .lw-paper-scroll{
+  flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;position:relative;z-index:1;
+  -webkit-overflow-scrolling:touch;padding-top:14px;box-sizing:border-box
+}
+.write-shell .write-center>main,
+.write-shell .lw-write-stack>main,
+.write-shell .lw-paper-scroll>main{width:100%;display:flex;justify-content:center;align-items:flex-start;min-width:0}
+.write-shell .lw-paper-wrap{width:100%;max-width:none;container-type:inline-size;margin:0}
+.write-shell .lw-paper{
+  width:100%;aspect-ratio:210/297;min-height:calc(100cqw * 297 / 210);height:auto;overflow:visible;
+  box-sizing:border-box;background:#fff;border:1px solid #fff;border-radius:20px;
+  padding:64px 96px 36px;display:flex;flex-direction:column;gap:22px;
+  box-shadow:0 10px 30px rgba(111,134,217,.10);
+  transition:border-radius .18s ease
+}
 @supports (min-height:1cqw){.write-shell .lw-paper{aspect-ratio:auto}}
-.write-shell .anna-panel{padding:20px 16px 24px 0;height:100%;align-self:stretch}
+.write-shell .lw-toolbar{
+  flex-shrink:0;width:100%;max-width:none;box-sizing:border-box;margin:0;z-index:3;position:relative;
+  display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;
+  gap:2px;row-gap:4px;padding:6px 14px;
+  background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:14px;
+  box-shadow:0 4px 14px rgba(111,134,217,.08);color:#3D4258;font-size:14px;
+  transition:border-radius .18s ease,box-shadow .18s ease
+}
+.write-shell .lw-write-stack.is-docked .lw-toolbar{
+  border-bottom-left-radius:0;border-bottom-right-radius:0;z-index:5;
+  box-shadow:0 1px 0 rgba(111,134,217,.04),0 6px 14px -6px rgba(23,29,51,.06)
+}
+.write-shell .lw-write-stack.is-docked .lw-toolbar::after{
+  content:"";position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(23,29,51,.035) 0%,rgba(23,29,51,.015) 50%,rgba(23,29,51,0) 100%)
+}
+.write-shell .lw-write-stack.is-docked .lw-paper{
+  border-top-left-radius:0;border-top-right-radius:0
+}
+.write-shell .anna-panel{padding:14px 16px 24px 0;height:100%;align-self:stretch}
 .write-shell .anna-panel>section{max-height:none}
 .lw-voice-cluster{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .lw-voice-btn{width:36px;height:36px;border-radius:50%;border:none;background:rgba(98,139,219,.16);color:#628BDB;display:inline-flex;align-items:center;justify-content:center;gap:0;cursor:pointer;padding:0;box-sizing:border-box;transition:background .2s ease,color .2s ease,box-shadow .2s ease,width .22s ease,border-radius .22s ease,padding .22s ease}
@@ -98,6 +136,7 @@ a{color:var(--jd-bl02)}a:hover{color:var(--jd-bl01)}
 .diary-row:hover,.diary-row[aria-pressed="true"]{background:#F5F5F5!important}
 .diary-list-more{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 8px 4px;color:#808080;font-size:13px}
 .diary-list-more .diary-list-spinner{display:none;flex-shrink:0;width:18px;height:18px;border:2.5px solid #E4E7F0;border-top-color:var(--jd-bl01);border-radius:50%;box-sizing:border-box;animation:diary-spin .65s linear infinite}
+.diary-list-more.is-end{color:#C0C4D0}
 .diary-list-more.is-loading{color:#628BDB}
 .diary-list-more.is-loading .diary-list-spinner{display:inline-block}
 .diary-list-more .diary-list-dots{display:none;align-items:center;gap:4px}
@@ -132,7 +171,8 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 #switcher[hidden]{display:none!important}
 #switcher button{font-family:inherit;font-size:13px;height:34px;padding:0 14px;border-radius:999px;border:none;background:transparent;color:#C9CEE0;cursor:pointer;white-space:nowrap;flex-shrink:0;line-height:1.2}
 #switcher button:hover{color:#FFFFFF}
-#switcher button[aria-current="page"]{background:var(--jd-bk06);color:var(--jd-db01);font-weight:500}
+#switcher button[aria-current="page"]{background:linear-gradient(90deg,#D7E8F6 0%,#F6DDE6 100%);color:var(--jd-db01);font-weight:500}
+#switcher button[aria-current="page"]:hover{color:var(--jd-db01);background:linear-gradient(90deg,#D7E8F6 0%,#F6DDE6 100%)}
 #switcher button:focus-visible{outline:2px solid var(--jd-bl01);outline-offset:2px}
 .anna-summon{font-family:inherit;height:44px;padding:0 16px 0 8px;border-radius:999px;border:none;background:var(--jd-db01);color:var(--jd-bk08);font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 28px rgba(23,29,51,.28);flex-shrink:0}
 .anna-summon:hover{filter:brightness(1.08)}
@@ -142,6 +182,14 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .anna-avatar.md{width:24px;height:24px}
 .anna-avatar.lg{width:30px;height:30px}
 .anna-avatar.xl{width:36px;height:36px}
+.anna-diary-note{position:relative;box-sizing:border-box;width:100%;margin:0 0 6px;padding:0 6px 6px 0}
+.anna-diary-note-shadow{position:absolute;top:6px;left:6px;width:calc(100% - 6px);height:calc(100% - 6px);background:#F2F2F2;pointer-events:none;z-index:0}
+.anna-diary-note-sheet{position:absolute;top:0;left:0;width:calc(100% - 6px);height:calc(100% - 6px);box-sizing:border-box;border:1px solid rgba(222,152,152,.6);background:linear-gradient(90deg,rgba(57,102,209,.1) 0%,rgba(222,152,152,.2) 100%),#FFFFFF;pointer-events:none;z-index:1}
+.anna-diary-note-content{position:relative;z-index:2;width:calc(100% - 6px);box-sizing:border-box;padding:26px 15px 24px;display:flex;flex-direction:column;gap:14px}
+.anna-diary-note-title{display:flex;align-items:baseline;gap:2px;line-height:1}
+.anna-diary-note-title img{display:block;flex-shrink:0}
+.anna-diary-note-title span{font-size:16px;font-weight:700;color:#6288DB;white-space:nowrap}
+.anna-diary-note-body{margin:0;font-size:14px;line-height:1.4;color:#191919;overflow-wrap:anywhere}
 .anna-im-shell{display:flex;flex-direction:row;align-items:stretch;position:relative;overflow:hidden;flex:1;min-height:0;height:100%;box-sizing:border-box}
 .anna-im-main{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;gap:14px;padding:12px 14px;box-sizing:border-box}
 .anna-im-top{flex-shrink:0}
@@ -798,9 +846,10 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   }
   .write-topbar .anna-summon .anna-fab-avatar{width:26px;height:26px}
   .write-topbar .anna-summon-text{font-size:13px;font-weight:500;white-space:nowrap}
+  .write-shell .lw-toolbar,
   .lw-toolbar{
     max-width:100%!important;
-    margin:8px 12px 0!important;
+    margin:0!important;
     padding:6px 8px!important;
     flex-wrap:wrap!important;
     overflow-x:visible;
@@ -809,26 +858,37 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   }
   .lw-toolbar>span[style*="width: 1px"]{align-self:center}
   .write-shell .write-center{
-    padding:12px 12px 24px!important;
-    display:flex;flex-direction:column;min-height:100%;box-sizing:border-box
+    padding:8px 12px 24px!important;
+    display:flex;flex-direction:column;align-items:stretch;height:100%;min-height:0;box-sizing:border-box;overflow:hidden
   }
-  .write-shell .write-center>main{
-    flex:1 0 auto;display:flex;flex-direction:column;
-    width:100%;min-height:100%;align-items:stretch
+  .write-shell .lw-write-stack{
+    max-width:100%!important;flex:1 1 auto;min-height:0;gap:0
+  }
+  .write-shell .lw-paper-scroll{
+    flex:1 1 auto;min-height:0;padding-top:10px
+  }
+  .write-shell .write-center>main,
+  .write-shell .lw-write-stack>main,
+  .write-shell .lw-paper-scroll>main{
+    flex:0 0 auto;display:flex;flex-direction:column;
+    width:100%;min-height:0;align-items:stretch
   }
   .write-shell .lw-paper-wrap{
-    flex:1 0 auto;display:flex;flex-direction:column;
-    width:100%;max-width:100%!important;min-height:100%
+    flex:0 0 auto;display:flex;flex-direction:column;
+    width:100%;max-width:100%!important
   }
+  .write-shell .anna-panel{padding-top:8px!important}
   .write-shell .lw-paper{
-    flex:1 0 auto;
+    flex:0 0 auto;
     padding:24px 16px!important;
-    min-height:100%!important;
+    min-height:calc(100% - 0px)!important;
     aspect-ratio:auto!important;
     border-radius:16px;
     gap:16px;
     height:auto
   }
+  .write-shell .lw-write-stack.is-docked .lw-toolbar{border-radius:14px 14px 0 0}
+  .write-shell .lw-write-stack.is-docked .lw-paper{border-radius:0 0 16px 16px}
   .write-shell #lw-title{font-size:26px!important}
 
   /* 人生脚本 */
@@ -868,6 +928,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     <button type="button" id="dbg-script-chat">模拟：人生脚本未出报告</button>
     <button type="button" id="dbg-clear-tips">清除报告气泡提示</button>
     <button type="button" id="dbg-unread">红点未读：跟随</button>
+    <button type="button" id="dbg-anna-mix">留言列表：未读已读混排</button>
     <p>洞察「帮我总结」按钮</p>
     <button type="button" id="dbg-sum-ready">总结：可点击</button>
     <button type="button" id="dbg-sum-today">总结：今日已总结</button>
@@ -1178,19 +1239,52 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
           <sc-if value="{{isAnnaList}}" hint-placeholder-val="{{ false }}">
             <sc-if value="{{hasAnnaNotes}}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-direction: column; gap: 12px;">
-                <sc-for list="{{annaNotes}}" as="n" hint-placeholder-count="2">
-                  <button type="button" onClick="{{n.pick}}" style="font-family: inherit; text-align: left; border: 1.5px solid {{n.border}}; background: {{n.bg}}; border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; box-shadow: {{n.shadow}};">
+                <sc-for list="{{annaUnreadNotes}}" as="n" hint-placeholder-count="2">
+                  <button type="button" onClick="{{n.pick}}" style="font-family: inherit; text-align: left; width: 100%; box-sizing: border-box; border: 1.5px solid {{n.border}}; background: #FFFFFF; border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer;">
                     <img class="anna-avatar xl" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
-                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px;">
-                      <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 8px;">
+                      <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                         <span style="font-size: 14px; font-weight: 700; color: #191919;">Anna</span>
-                        <span style="font-size: 12px; color: #808080;">{{n.when}}</span>
-                        <sc-if value="{{n.unread}}" hint-placeholder-val="{{ true }}">
-                          <span style="font-size: 11px; color: #FFFFFF; background: var(--jd-pk01); border-radius: 999px; padding: 1px 7px;">未读</span>
-                        </sc-if>
+                        <span style="flex-shrink: 0; font-size: 12px; color: #808080; white-space: nowrap;">{{n.when}}</span>
                       </span>
-                      <span style="font-size: 14px; line-height: 1.7; color: #3D4258;">{{n.text}}</span>
-                      <span style="font-size: 12px; color: #808080;">来自 {{n.from}}</span>
+                      <span style="display: block; width: 100%; box-sizing: border-box; font-size: 14px; line-height: 1.7; color: #3D4258; overflow-wrap: anywhere;">{{n.text}}</span>
+                      <sc-if value="{{n.isWrite}}" hint-placeholder-val="{{ false }}">
+                        <span style="display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; background: #F6F7FB; font-size: 12px; line-height: 1.5; color: #3D4258; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{n.writeQuote}}</span>
+                      </sc-if>
+                      <sc-if value="{{n.isMood}}" hint-placeholder-val="{{ true }}">
+                        <span style="display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; background: {{n.moodQuoteBg}};">
+                          <img src="{{n.faceSrc}}" alt="{{n.faceLabel}}" width="18" height="18" style="flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; object-fit: cover;">
+                          <span style="flex: 1; min-width: 0; font-size: 12px; line-height: 1.5; color: #3D4258; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{n.moodQuote}}</span>
+                        </span>
+                      </sc-if>
+                    </span>
+                  </button>
+                </sc-for>
+                <sc-if value="{{showAnnaReadDivider}}" hint-placeholder-val="{{ false }}">
+                  <div role="separator" aria-label="已读消息" style="display: flex; align-items: center; gap: 12px; padding: 4px 2px;">
+                    <span style="flex: 1; height: 1px; background: #E6E8EF;"></span>
+                    <span style="flex-shrink: 0; font-size: 12px; color: #9AA0B4; white-space: nowrap;">已读消息</span>
+                    <span style="flex: 1; height: 1px; background: #E6E8EF;"></span>
+                  </div>
+                </sc-if>
+                <sc-for list="{{annaReadNotes}}" as="n" hint-placeholder-count="1">
+                  <button type="button" onClick="{{n.pick}}" style="font-family: inherit; text-align: left; width: 100%; box-sizing: border-box; border: 1.5px solid {{n.border}}; background: #FFFFFF; border-radius: 16px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer;">
+                    <img class="anna-avatar xl" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
+                    <span style="flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 8px;">
+                      <span style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                        <span style="font-size: 14px; font-weight: 700; color: #191919;">Anna</span>
+                        <span style="flex-shrink: 0; font-size: 12px; color: #808080; white-space: nowrap;">{{n.when}}</span>
+                      </span>
+                      <span style="display: block; width: 100%; box-sizing: border-box; font-size: 14px; line-height: 1.7; color: #3D4258; overflow-wrap: anywhere;">{{n.text}}</span>
+                      <sc-if value="{{n.isWrite}}" hint-placeholder-val="{{ false }}">
+                        <span style="display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; background: #F6F7FB; font-size: 12px; line-height: 1.5; color: #3D4258; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{n.writeQuote}}</span>
+                      </sc-if>
+                      <sc-if value="{{n.isMood}}" hint-placeholder-val="{{ true }}">
+                        <span style="display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; background: {{n.moodQuoteBg}};">
+                          <img src="{{n.faceSrc}}" alt="{{n.faceLabel}}" width="18" height="18" style="flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; object-fit: cover;">
+                          <span style="flex: 1; min-width: 0; font-size: 12px; line-height: 1.5; color: #3D4258; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{n.moodQuote}}</span>
+                        </span>
+                      </sc-if>
                     </span>
                   </button>
                 </sc-for>
@@ -1289,11 +1383,15 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
           </sc-if>
 
           <sc-if value="{{selHasAnna}}" hint-placeholder-val="{{ false }}">
-            <div style="background: #F6F7FB; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
-              <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
-              <div style="display: flex; flex-direction: column; gap: 4px;">
-                <span style="font-size: 13px; font-weight: 700;">Anna 给这篇的留言</span>
-                <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #3D4258;">{{selAnna}}</p>
+            <div class="anna-diary-note" aria-label="Anna的留言">
+              <span class="anna-diary-note-shadow" aria-hidden="true"></span>
+              <span class="anna-diary-note-sheet" aria-hidden="true"></span>
+              <div class="anna-diary-note-content">
+                <div class="anna-diary-note-title">
+                  <img src="assets/anna-logo.svg" width="43" height="18" alt="Anna">
+                  <span>的留言</span>
+                </div>
+                <p class="anna-diary-note-body">{{selAnna}}</p>
               </div>
             </div>
           </sc-if>
@@ -1494,7 +1592,10 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     </div>
   </header>
 
-  <div class="lw-toolbar" role="toolbar" aria-label="编辑工具" style="flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; margin: 14px auto 0; max-width: 1180px; padding: 6px 14px; background: rgba(255,255,255,0.8); border: 1px solid #FFFFFF; border-radius: 14px; box-shadow: 0 4px 14px rgba(111,134,217,0.08); color: #3D4258; font-size: 14px;">
+  <div class="page-body">
+    <div class="page-center write-center">
+      <div class="lw-write-stack" style="max-width: {{paperMax}};">
+      <div class="lw-toolbar" role="toolbar" aria-label="编辑工具">
     <sc-for list="{{tbA}}" as="b" hint-placeholder-count="4">
       <button type="button" data-cmd="{{b.cmd}}" aria-label="{{b.label}}" onMouseDown="{{keepFocus}}" onClick="{{b.act}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.d}}"></path></svg></button>
     </sc-for>
@@ -1536,12 +1637,10 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
         </button>
       </sc-if>
     </span>
-  </div>
-
-  <div class="page-body">
-    <div class="page-center write-center">
+      </div>
+      <div class="lw-paper-scroll">
       <main>
-        <div class="lw-paper-wrap" style="max-width: {{paperMax}};">
+        <div class="lw-paper-wrap">
           <article class="lw-paper" aria-label="长日记">
             <span style="font-size: 13px; color: #8A90A4;">{{createdLabel}}</span>
             <div style="border-bottom: 1px solid #E6E8EF; padding-bottom: 14px;">
@@ -1549,12 +1648,27 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               <input id="lw-title" type="text" value="{{title}}" onChange="{{onTitle}}" placeholder="无标题" style="width: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 38px; font-weight: 700; color: #191919; padding: 0;">
             </div>
             <div id="lw-body" class="lw-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="正文" data-placeholder="你在想什么？" onInput="{{onBody}}"></div>
+            <sc-if value="{{showWriteAnna}}" hint-placeholder-val="{{ false }}">
+              <div class="anna-diary-note" aria-label="Anna的留言">
+                <span class="anna-diary-note-shadow" aria-hidden="true"></span>
+                <span class="anna-diary-note-sheet" aria-hidden="true"></span>
+                <div class="anna-diary-note-content">
+                  <div class="anna-diary-note-title">
+                    <img src="assets/anna-logo.svg" width="43" height="18" alt="Anna">
+                    <span>的留言</span>
+                  </div>
+                  <p class="anna-diary-note-body">{{writeAnna}}</p>
+                </div>
+              </div>
+            </sc-if>
             <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid #F1F2F7; padding-top: 12px; font-size: 12px; color: #8A90A4;">
               <span id="lw-updated">最后修改 {{updatedLabel}}</span>
             </div>
           </article>
         </div>
       </main>
+      </div>
+      </div>
     </div>
 
     <sc-if value="{{showAnna}}" hint-placeholder-val="{{ true }}">
@@ -1713,7 +1827,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     </div>
   </header>
 
-  <div class="lw-toolbar" role="toolbar" aria-label="编辑工具" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; margin: 14px auto 0; max-width: 1180px; padding: 6px 14px; background: rgba(255,255,255,0.8); border: 1px solid #FFFFFF; border-radius: 14px; box-shadow: 0 4px 14px rgba(111,134,217,0.08); color: #3D4258; font-size: 14px;">
+  <div class="lw-toolbar" role="toolbar" aria-label="编辑工具" style="display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 2px; margin: 14px auto 0; max-width: 1180px; padding: 6px 14px; background: rgba(255,255,255,0.8); border: 1px solid #FFFFFF; border-radius: 14px; box-shadow: 0 4px 14px rgba(111,134,217,0.08); color: #3D4258; font-size: 14px;">
     <sc-for list="{{tbA}}" as="b" hint-placeholder-count="4">
       <button type="button" aria-label="{{b.label}}" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.d}}"></path></svg></button>
     </sc-for>
@@ -1746,6 +1860,19 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
           <input id="lw-title" type="text" value="{{title}}" onChange="{{onTitle}}" placeholder="无标题" style="width: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 38px; font-weight: 700; color: #191919; padding: 0;">
         </div>
         <div id="lw-body" class="lw-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="正文" data-placeholder="你在想什么？" onInput="{{onBody}}"></div>
+        <sc-if value="{{showWriteAnna}}" hint-placeholder-val="{{ false }}">
+          <div class="anna-diary-note" aria-label="Anna的留言">
+            <span class="anna-diary-note-shadow" aria-hidden="true"></span>
+            <span class="anna-diary-note-sheet" aria-hidden="true"></span>
+            <div class="anna-diary-note-content">
+              <div class="anna-diary-note-title">
+                <img src="assets/anna-logo.svg" width="43" height="18" alt="Anna">
+                <span>的留言</span>
+              </div>
+              <p class="anna-diary-note-body">{{writeAnna}}</p>
+            </div>
+          </div>
+        </sc-if>
         <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid #F1F2F7; padding-top: 12px; font-size: 12px; color: #8A90A4;">
           <span id="lw-updated">最后修改 {{updatedLabel}}</span>
         </div>
@@ -1862,8 +1989,8 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
             <sc-if value="{{hasAsk}}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; gap: 10px; align-items: flex-start;">
                 <img class="anna-avatar lg" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
-                <div style="background: #EEF3FC; border-radius: 4px 16px 16px 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; max-width: 520px;">
-                  <p style="margin: 0; font-size: 14px; line-height: 1.7;">{{askText}}</p>
+                <div style="background: #F6F7FB; border-radius: 4px 16px 16px 16px; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; max-width: 520px;">
+                  <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #191919;">{{askText}}</p>
                   <div style="display: flex; gap: 8px;">
                     <button type="button" onClick="{{askYes}}" style="font-family: inherit; height: 32px; padding: 0 14px; border-radius: 999px; border: none; background: #171D33; color: #FFFFFF; font-size: 13px;">帮我添加</button>
                     <button type="button" onClick="{{askNo}}" style="font-family: inherit; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #DADDE8; background: #FFFFFF; color: #3D4258; font-size: 13px;">不用了</button>
@@ -2942,7 +3069,26 @@ var SEED_ENTRIES = [
   { id: 'seed-7', source: 'mood', day: '11月7日 周六', time: '10:15', mood: '开心', face: '很开心', title: '', text: '去游泳，游了一千米，比上次多了两百。', marked: false, photo: false, words: ['有动力', '成就感'], topics: ['兴趣爱好', '身体健康'], anna: '', people: [{ who: '自己待着', did: '游泳', a: 8, b: 8, c: 6 }] },
   { id: 'seed-8', source: 'mood', day: '11月5日 周四', time: '22:50', mood: '平静', face: '一般', title: '', text: '今天什么都没发生，也挺好。', marked: false, photo: false, words: ['平静', '安稳'], topics: ['自我'], anna: '', people: [] },
   { id: 'seed-9', source: 'mood', day: '11月4日 周三', time: '23:30', mood: '焦虑', face: '很难受', title: '', text: '项目又延期了，不知道怎么跟团队说。', marked: false, photo: false, words: ['焦虑', '压力大'], topics: ['工作'], anna: '', people: [] },
-  { id: 'seed-10', source: 'mood', day: '11月3日 周二', time: '22:10', mood: '委屈', face: '生气', title: '', text: '开会的时候被打断了三次。', marked: false, photo: false, words: ['委屈', '烦躁'], topics: ['工作', '人际关系'], anna: '', people: [] }
+  { id: 'seed-10', source: 'mood', day: '11月3日 周二', time: '22:10', mood: '委屈', face: '生气', title: '', text: '开会的时候被打断了三次。', marked: false, photo: false, words: ['委屈', '烦躁'], topics: ['工作', '人际关系'], anna: '', people: [] },
+  {
+    id: 'write-draft',
+    source: 'write',
+    day: '11月19日 周三',
+    time: '23:41',
+    mood: '平静',
+    face: '',
+    title: '周会之后',
+    text: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。也许不是需要他的认可，是需要有人看见我做了什么。',
+    body: '<p>今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。</p><p>散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。</p><p>晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。</p><p>也许不是需要他的认可，是需要有人看见我做了什么。</p>',
+    marked: true,
+    photo: false,
+    words: [],
+    topics: [],
+    anna: '你写到「一直在等他说一句你辛苦了」——那句其实是你对自己付出的确认。小雨的问题没有标准答案，但你已经自己答了一半：你要的是被看见。',
+    people: [],
+    createdAt: '2025-11-19T23:41:00.000+08:00',
+    updatedAt: '2025-11-19T23:41:00.000+08:00'
+  }
 ];
 function resolveEntryFace(entry) {
   var label = entry && (entry.face || entry.faceLabel || MOOD_TO_FACE[entry.mood] || '一般');
@@ -2966,6 +3112,7 @@ var SEED_WRITE = {
   title: '周会之后',
   body: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。\n\n散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。\n\n晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。\n\n也许不是需要他的认可，是需要有人看见我做了什么。',
   marked: true,
+  anna: '你写到「一直在等他说一句你辛苦了」——那句其实是你对自己付出的确认。小雨的问题没有标准答案，但你已经自己答了一半：你要的是被看见。',
   createdAt: '2025-11-19T23:41:00.000+08:00',
   updatedAt: '2025-11-19T23:41:00.000+08:00'
 };
@@ -3248,15 +3395,17 @@ var ANNA_READ_IDS_KEY = 'proto-anna-read-ids';
 var DBG_UNREAD_KEY = 'proto-dbg-unread';
 function getDbgUnreadMode() {
   var v = localStorage.getItem(DBG_UNREAD_KEY);
-  if (v === 'on' || v === 'off') return v;
+  if (v === 'on' || v === 'off' || v === 'mix') return v;
   return 'auto';
 }
 function setDbgUnreadMode(mode) {
-  localStorage.setItem(DBG_UNREAD_KEY, mode === 'on' || mode === 'off' ? mode : 'auto');
+  localStorage.setItem(DBG_UNREAD_KEY, mode === 'on' || mode === 'off' || mode === 'mix' ? mode : 'auto');
 }
 function cycleDbgUnreadMode() {
+  var order = ['auto', 'on', 'off', 'mix'];
   var cur = getDbgUnreadMode();
-  var next = cur === 'auto' ? 'on' : (cur === 'on' ? 'off' : 'auto');
+  var i = order.indexOf(cur);
+  var next = order[(i < 0 ? 0 : i + 1) % order.length];
   setDbgUnreadMode(next);
   return next;
 }
@@ -3264,10 +3413,18 @@ function dbgUnreadButtonLabel(mode) {
   mode = mode || getDbgUnreadMode();
   if (mode === 'on') return '红点未读：全开';
   if (mode === 'off') return '红点未读：全关';
+  if (mode === 'mix') return '红点未读：混排';
   return '红点未读：跟随';
 }
 function dbgUnreadForceOn() { return getDbgUnreadMode() === 'on'; }
 function dbgUnreadForceOff() { return getDbgUnreadMode() === 'off'; }
+function dbgUnreadForceMix() { return getDbgUnreadMode() === 'mix'; }
+function annaEntrySortKey(entry) {
+  return String((entry && (entry.createdAt || entry.updatedAt)) || '') + '|' +
+    String((entry && entry.day) || '') + '|' +
+    String((entry && entry.time) || '') + '|' +
+    String((entry && entry.id) || '');
+}
 function getAnnaReadIds() {
   try {
     var arr = JSON.parse(localStorage.getItem(ANNA_READ_IDS_KEY) || '[]');
@@ -3281,6 +3438,19 @@ function isAnnaUnread(entry) {
   if (dbgUnreadForceOff()) return false;
   if (!entry || !entry.anna) return false;
   if (dbgUnreadForceOn()) return true;
+  if (dbgUnreadForceMix()) {
+    var anna = ProtoStore.getEntries().filter(function (e) { return e && e.anna; });
+    anna.sort(function (a, b) { return annaEntrySortKey(b).localeCompare(annaEntrySortKey(a)); });
+    if (anna.length <= 1) return true;
+    var readCount = Math.floor(anna.length / 2);
+    if (readCount < 1) readCount = 1;
+    if (readCount >= anna.length) readCount = anna.length - 1;
+    var readFrom = anna.length - readCount;
+    for (var i = readFrom; i < anna.length; i++) {
+      if (anna[i].id === entry.id) return false;
+    }
+    return true;
+  }
   return getAnnaReadIds().indexOf(entry.id) < 0;
 }
 function markAnnaEntryRead(id) {
@@ -3401,6 +3571,26 @@ var ProtoStore = {
         if ((!next.topics || !next.topics.length) && seed.topics) next.topics = seed.topics.slice();
         return next;
       });
+      if (SEED_WRITE.anna) {
+        if (data.writeDraft && data.writeDraft.id === SEED_WRITE.id && !data.writeDraft.anna) {
+          data.writeDraft = Object.assign({}, data.writeDraft, { anna: SEED_WRITE.anna });
+        }
+        data.entries = data.entries.map(function (e) {
+          if (e && e.id === SEED_WRITE.id && e.source === 'write' && !e.anna) {
+            return Object.assign({}, e, { anna: SEED_WRITE.anna });
+          }
+          return e;
+        });
+      }
+      var hasWriteSeed = data.entries.some(function (e) { return e && e.id === 'write-draft'; });
+      if (!hasWriteSeed) {
+        var writeSeed = seedById['write-draft'];
+        if (writeSeed) {
+          data.entries = [Object.assign({}, writeSeed, {
+            people: (writeSeed.people || []).map(function (p) { return Object.assign({}, p); })
+          })].concat(data.entries);
+        }
+      }
       data.deleted = this._purgeDeleted(data.deleted);
       return data;
     } catch (e) { return defaultStore(); }
@@ -3515,6 +3705,8 @@ var ProtoStore = {
     for (var i = 0; i < data.entries.length; i++) {
       if (data.entries[i].id === draft.id) { idx = i; break; }
     }
+    var prevAnna = (idx >= 0 && data.entries[idx] && data.entries[idx].anna) ? data.entries[idx].anna : '';
+    var annaNote = Object.prototype.hasOwnProperty.call(draft, 'anna') ? (draft.anna || '') : (prevAnna || '');
     var entry = {
       id: draft.id || uid('write'),
       source: 'write',
@@ -3526,7 +3718,7 @@ var ProtoStore = {
       text: plain,
       marked: !!draft.marked,
       photo: false,
-      anna: '',
+      anna: annaNote,
       people: [],
       createdAt: draft.createdAt,
       updatedAt: draft.updatedAt || draft.createdAt
@@ -3543,6 +3735,7 @@ var ProtoStore = {
       data.entries[idx] = Object.assign({}, prev, entry);
     } else {
       draft.id = entry.id;
+      if (entry.anna && !draft.anna) draft.anna = entry.anna;
       data.writeDraft = draft;
       data.entries = [entry].concat(data.entries);
     }
@@ -3550,7 +3743,7 @@ var ProtoStore = {
   },
   newWriteDraft: function () {
     var now = new Date().toISOString();
-    var draft = { id: uid('write'), title: '', body: '', marked: false, createdAt: now, updatedAt: now };
+    var draft = { id: uid('write'), title: '', body: '', marked: false, anna: '', createdAt: now, updatedAt: now };
     var data = this.read();
     data.writeDraft = draft;
     this.write(data);
@@ -3983,6 +4176,7 @@ var entries = raw.map(function (r, i) {
           title: r.title || '',
           body: r.body || bodyToHtml(r.text || ''),
           marked: !!r.marked && !r.sentToCounselor,
+          anna: r.anna || '',
           createdAt: r.createdAt || ProtoStore.getWriteDraft().createdAt,
           updatedAt: r.updatedAt || r.createdAt || new Date().toISOString()
         }, { preserveTime: true });
@@ -3994,6 +4188,7 @@ var entries = raw.map(function (r, i) {
             title: draft.title || '',
             body: draft.body || '',
             marked: !!draft.marked,
+            annaNote: draft.anna || r.anna || '',
             sentToCounselor: !!r.sentToCounselor,
             createdAt: draft.createdAt,
             updatedAt: draft.updatedAt || draft.createdAt
@@ -4097,17 +4292,24 @@ var trashItems = trashRaw.map(function (r) {
 var annaNotes = raw.map(function (r, i) {
   if (!r.anna) return null;
   var unread = isAnnaUnread(r);
-  var from = r.source === 'write'
-    ? (String(r.title || '').trim() || '无标题')
-    : ((r.face || r.mood || '心情日记') + (r.text ? ' · ' + htmlToPlain(r.text).replace(/\s+/g, ' ').trim().slice(0, 24) : ''));
+  var isWrite = r.source === 'write';
+  var titleText = String(r.title || '').trim() || '无标题';
+  var plainBody = htmlToPlain(r.text || r.body || '').replace(/\s+/g, ' ').trim();
+  var face = resolveEntryFace(r);
+  var moodQuote = plainBody || '只记了心情';
+  var writeQuote = titleText + (plainBody ? '｜' + plainBody : '');
   return {
     text: r.anna,
-    when: r.day + (r.time ? ' · ' + r.time : ''),
-    from: from,
+    when: String(r.day || '').replace(/\s+\d{1,2}:\d{2}$/, ''),
+    isWrite: isWrite,
+    isMood: !isWrite,
+    writeQuote: writeQuote,
+    moodQuote: moodQuote,
+    moodQuoteBg: face.soft || '#F6F7FB',
+    faceSrc: face.src,
+    faceLabel: face.label,
     unread: unread,
-    bg: unread ? '#FCEEF2' : '#FFFFFF',
     border: unread ? '#EDB4C0' : '#ECEEF4',
-    shadow: unread ? '0 8px 20px rgba(229,144,151,0.16)' : 'none',
     pick: function () {
       markAnnaEntryRead(r.id);
       if (r.source === 'write') {
@@ -4116,6 +4318,7 @@ var annaNotes = raw.map(function (r, i) {
           title: r.title || '',
           body: r.body || bodyToHtml(r.text || ''),
           marked: !!r.marked && !r.sentToCounselor,
+          anna: r.anna || '',
           createdAt: r.createdAt || ProtoStore.getWriteDraft().createdAt,
           updatedAt: r.updatedAt || r.createdAt || new Date().toISOString()
         }, { preserveTime: true });
@@ -4126,6 +4329,7 @@ var annaNotes = raw.map(function (r, i) {
             title: draft.title || '',
             body: draft.body || '',
             marked: !!draft.marked,
+            annaNote: draft.anna || r.anna || '',
             sentToCounselor: !!r.sentToCounselor,
             createdAt: draft.createdAt,
             updatedAt: draft.updatedAt || draft.createdAt
@@ -4138,6 +4342,10 @@ var annaNotes = raw.map(function (r, i) {
     }
   };
 }).filter(Boolean);
+annaNotes = annaNotes.slice().sort(function (a, b) {
+  if (!!a.unread === !!b.unread) return 0;
+  return a.unread ? -1 : 1;
+});
 var LIST_PAGE = 10;
 var listSource = isTrashList ? trashItems : (isAnnaList ? annaNotes : entries);
 var listTotal = listSource.length;
@@ -4150,6 +4358,15 @@ var hasMoreEntries = listVisible < listTotal;
 var listEmpty = listTotal === 0;
 var visibleEntries = (!isAnnaList && !isTrashList) ? visibleList : entries;
 var visibleAnnaNotes = isAnnaList ? visibleList : annaNotes;
+var annaUnreadNotes = [];
+var annaReadNotes = [];
+if (isAnnaList) {
+  visibleAnnaNotes.forEach(function (n) {
+    if (n.unread) annaUnreadNotes.push(n);
+    else annaReadNotes.push(n);
+  });
+}
+var showAnnaReadDivider = annaUnreadNotes.length > 0 && annaReadNotes.length > 0;
 var visibleTrashItems = isTrashList ? visibleList : trashItems;
 return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   '这周我写过哪些和工作有关的事？',
@@ -4200,6 +4417,9 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   },
   hasEntries: entries.length > 0,
   hasAnnaNotes: annaNotes.length > 0,
+  annaUnreadNotes: annaUnreadNotes,
+  annaReadNotes: annaReadNotes,
+  showAnnaReadDivider: showAnnaReadDivider,
   hasTrash: trashItems.length > 0,
   listEmpty: listEmpty,
   isMarkedList: isMarkedList,
@@ -4212,7 +4432,7 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   listTitle: isTrashList ? '最近删除' : (isAnnaList ? 'Anna 的留言' : (isMarkedList ? '想带进咨询室' : '全部日记')),
   showListFooter: listTotal > 0,
   listLoading: !!this.state.listLoading,
-  listFooterClass: this.state.listLoading ? 'is-loading' : '',
+  listFooterClass: this.state.listLoading ? 'is-loading' : (hasMoreEntries ? '' : 'is-end'),
   listLoadingBusy: this.state.listLoading ? 'true' : 'false',
   listHasMoreAttr: hasMoreEntries ? 'true' : 'false',
   listMoreLabel: this.state.listLoading ? '加载中' : (hasMoreEntries ? '上拉加载更多' : '已经到底啦'),
@@ -4389,8 +4609,8 @@ function mapAnnaMessages(chat) {
       follows: [],
       rowClass: isAnna ? '' : 'is-user',
       rowStyle: isAnna ? '' : 'justify-content: flex-end;',
-      bubbleBg: isAnna ? '#F6F7FB' : '#171D33',
-      bubbleFg: isAnna ? '#191919' : '#FFFFFF',
+      bubbleBg: isAnna ? '#F6F7FB' : '#FCEEF2',
+      bubbleFg: '#191919',
       radius: isAnna ? '4px 16px 16px 16px' : '16px 4px 16px 16px',
       reportTitle: '',
       reportMeta: '',
@@ -4574,6 +4794,7 @@ function writeToolbarVals(self) {
   var font = RichEdit.fontOptions[RichEdit.fontIdx] || RichEdit.fontOptions[0];
   var color = RichEdit.colorOptions[RichEdit.colorIdx] || '#191919';
   var hi = RichEdit.hiOptions[RichEdit.hiIdx] || '#F6D46B';
+  var writeAnna = st.annaNote || resolveWriteAnnaNote();
   function menuFromEvent(e) {
     return (e && e.currentTarget) || (e && e.target && e.target.closest && e.target.closest('button')) || null;
   }
@@ -4581,6 +4802,8 @@ function writeToolbarVals(self) {
     title: st.title, titleOrDefault: st.title || '无标题', body: st.body, count: count, minutes: Math.max(1, Math.round(count / 300)),
     createdLabel: formatDiaryTime(st.createdAt),
     updatedLabel: formatDiaryTime(st.updatedAt || st.createdAt),
+    showWriteAnna: !!writeAnna,
+    writeAnna: writeAnna,
     keepFocus: function (e) { RichEdit.keepFocus(e); RichEdit.saveSel(); },
     onTitle: function (e) {
       var title = String(e.target.value);
@@ -4748,6 +4971,17 @@ function writeEntrySentToCounselor(self) {
   }
   return false;
 }
+function resolveWriteAnnaNote(draft) {
+  draft = draft || ProtoStore.getWriteDraft();
+  var note = draft && draft.anna ? String(draft.anna) : '';
+  if (note) return note;
+  if (!draft || !draft.id) return '';
+  var entries = ProtoStore.getEntries();
+  for (var i = 0; i < entries.length; i++) {
+    if (entries[i].id === draft.id && entries[i].anna) return String(entries[i].anna);
+  }
+  return '';
+}
 function writeExportVals(self) {
   var st = self.state;
   var sent = writeEntrySentToCounselor(self);
@@ -4770,6 +5004,7 @@ function writeExportVals(self) {
         anna: false,
         annaChat: [],
         annaDraft: '',
+        annaNote: '',
         moreMenu: false,
         exportMenu: false,
         marked: false,
@@ -4941,6 +5176,7 @@ constructor(props) {
     sentToCounselor: sent,
     title: draft.title || '',
     body: draft.body || '',
+    annaNote: resolveWriteAnnaNote(draft),
     createdAt: draft.createdAt,
     updatedAt: draft.updatedAt || draft.createdAt,
     voiceMode: 'idle'
@@ -5018,6 +5254,7 @@ constructor(props) {
     sentToCounselor: sent,
     title: draft.title || '',
     body: draft.body || '',
+    annaNote: resolveWriteAnnaNote(draft),
     createdAt: draft.createdAt,
     updatedAt: draft.updatedAt || draft.createdAt
   };
@@ -5842,8 +6079,8 @@ return Object.assign({}, stats, {
       text: m.text,
       isAnna: isAnna,
       rowStyle: isAnna ? '' : 'justify-content: flex-end;',
-      bubbleBg: isAnna ? '#FCEEF2' : '#171D33',
-      bubbleFg: isAnna ? '#191919' : '#FFFFFF',
+      bubbleBg: isAnna ? '#F6F7FB' : '#FCEEF2',
+      bubbleFg: '#191919',
       radius: isAnna ? '4px 16px 16px 16px' : '16px 4px 16px 16px'
     };
   }),
@@ -5909,6 +6146,8 @@ return Object.assign({}, stats, {
       title: '',
       body: '',
       marked: false,
+      annaNote: '',
+      sentToCounselor: false,
       exportMenu: false,
       anna: wideAnna,
       createdAt: draft.createdAt,
@@ -6075,6 +6314,7 @@ return Object.assign({}, stats, {
     if (scroller) scroller.scrollTop = scrollY;
     else window.scrollTo(0, scrollY);
     bindPageScroll(scroller);
+    bindWriteToolbarDock(scroller);
     document.querySelectorAll('#switcher button').forEach(function (b) {
       b.setAttribute('aria-current', b.dataset.page === current ? 'page' : 'false');
     });
@@ -6087,6 +6327,9 @@ return Object.assign({}, stats, {
       syncSwitcherFit();
       syncRecCardNarrow();
       syncLayoutScrim();
+      if (current === 'NewJournal' || current === 'NewJournalAnna') {
+        bindWriteToolbarDock(getPageScroller());
+      }
     });
     bindDiaryListMore();
     RichEdit.closeMenu();
@@ -6609,11 +6852,38 @@ return Object.assign({}, stats, {
   var scrollTicking = false;
   var boundScroller = null;
   function getPageScroller() {
+    if (current === 'NewJournal' || current === 'NewJournalAnna') {
+      var paperScroll = mount.querySelector('.lw-paper-scroll');
+      if (paperScroll) return paperScroll;
+    }
     if (document.body.classList.contains('prefer-center') || document.body.classList.contains('layout-stack-side')) {
       var bodyScroller = mount.querySelector('.page-body');
       if (bodyScroller) return bodyScroller;
     }
     return mount.querySelector('.page-center') || mount.querySelector('.page-shell-scroll');
+  }
+  var writeDockBound = null;
+  function syncWriteToolbarDock(scroller) {
+    var stack = mount.querySelector('.lw-write-stack');
+    if (!stack || !scroller) return;
+    var gap = parseFloat(getComputedStyle(scroller).paddingTop) || 14;
+    stack.classList.toggle('is-docked', scroller.scrollTop >= Math.max(1, gap - 1));
+  }
+  function bindWriteToolbarDock(scroller) {
+    if (writeDockBound) {
+      writeDockBound.removeEventListener('scroll', writeDockBound._onDockScroll);
+      writeDockBound = null;
+    }
+    if (!scroller || !scroller.classList || !scroller.classList.contains('lw-paper-scroll')) {
+      var stack = mount.querySelector('.lw-write-stack');
+      if (stack) stack.classList.remove('is-docked');
+      return;
+    }
+    var onDock = function () { syncWriteToolbarDock(scroller); };
+    scroller._onDockScroll = onDock;
+    scroller.addEventListener('scroll', onDock, { passive: true });
+    writeDockBound = scroller;
+    syncWriteToolbarDock(scroller);
   }
   function setNavHidden(hidden) {
     if (!navCenter) return;
@@ -6653,6 +6923,7 @@ return Object.assign({}, stats, {
   var dbgScriptChat = document.getElementById('dbg-script-chat');
   var dbgClearTips = document.getElementById('dbg-clear-tips');
   var dbgUnread = document.getElementById('dbg-unread');
+  var dbgAnnaMix = document.getElementById('dbg-anna-mix');
   function syncDbgUnreadButton() {
     if (dbgUnread) dbgUnread.textContent = dbgUnreadButtonLabel();
   }
@@ -6667,6 +6938,22 @@ return Object.assign({}, stats, {
     }
     dcRender();
     syncAnnaSummon(instances[current]);
+  }
+  function goAnnaMixList() {
+    setDbgUnreadMode('mix');
+    if (!instances.Journal) instances.Journal = new DC_PAGES.Journal({});
+    instances.Journal.state = Object.assign({}, instances.Journal.state, {
+      listFilter: 'anna',
+      mode: 'list',
+      tipTick: (instances.Journal.state.tipTick || 0) + 1
+    });
+    dbg.classList.remove('open');
+    dbgToggle.setAttribute('aria-expanded', 'false');
+    if (current === 'Journal') refreshUnreadUi();
+    else {
+      location.hash = 'Journal';
+      refreshUnreadUi();
+    }
   }
   function goScriptPage() {
     dbg.classList.remove('open');
@@ -6895,6 +7182,11 @@ return Object.assign({}, stats, {
     dbgUnread.addEventListener('click', function () {
       cycleDbgUnreadMode();
       refreshUnreadUi();
+    });
+  }
+  if (dbgAnnaMix) {
+    dbgAnnaMix.addEventListener('click', function () {
+      goAnnaMixList();
     });
   }
   if (dbgSumReady) {
