@@ -189,7 +189,7 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .anna-diary-note-title{display:flex;align-items:baseline;gap:2px;line-height:1}
 .anna-diary-note-title img{display:block;flex-shrink:0}
 .anna-diary-note-title span{font-size:16px;font-weight:700;color:#6288DB;white-space:nowrap}
-.anna-diary-note-body{margin:0;font-size:14px;line-height:1.4;color:#191919;overflow-wrap:anywhere}
+.anna-diary-note-body{margin:0;font-size:14px;line-height:2;color:#3D4258;overflow-wrap:anywhere}
 .anna-im-shell{display:flex;flex-direction:row;align-items:stretch;position:relative;overflow:hidden;flex:1;min-height:0;height:100%;box-sizing:border-box}
 .anna-im-main{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;gap:14px;padding:12px 14px;box-sizing:border-box}
 .anna-im-top{flex-shrink:0}
@@ -1247,7 +1247,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                         <span style="font-size: 14px; font-weight: 700; color: #191919;">Anna</span>
                         <span style="flex-shrink: 0; font-size: 12px; color: #808080; white-space: nowrap;">{{n.when}}</span>
                       </span>
-                      <span style="display: block; width: 100%; box-sizing: border-box; font-size: 14px; line-height: 1.7; color: #3D4258; overflow-wrap: anywhere;">{{n.text}}</span>
+                      <span style="display: block; width: 100%; box-sizing: border-box; font-size: 13px; line-height: 1.7; color: #5A6072; overflow-wrap: anywhere;">{{n.text}}</span>
                       <sc-if value="{{n.isWrite}}" hint-placeholder-val="{{ false }}">
                         <span style="display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; background: #F6F7FB; font-size: 12px; line-height: 1.5; color: #3D4258; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{n.writeQuote}}</span>
                       </sc-if>
@@ -1275,7 +1275,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                         <span style="font-size: 14px; font-weight: 700; color: #191919;">Anna</span>
                         <span style="flex-shrink: 0; font-size: 12px; color: #808080; white-space: nowrap;">{{n.when}}</span>
                       </span>
-                      <span style="display: block; width: 100%; box-sizing: border-box; font-size: 14px; line-height: 1.7; color: #3D4258; overflow-wrap: anywhere;">{{n.text}}</span>
+                      <span style="display: block; width: 100%; box-sizing: border-box; font-size: 13px; line-height: 1.7; color: #5A6072; overflow-wrap: anywhere;">{{n.text}}</span>
                       <sc-if value="{{n.isWrite}}" hint-placeholder-val="{{ false }}">
                         <span style="display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; background: #F6F7FB; font-size: 12px; line-height: 1.5; color: #3D4258; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{n.writeQuote}}</span>
                       </sc-if>
@@ -3057,13 +3057,13 @@ var MOOD_TO_FACE = { '开心': '不错', '平静': '一般', '疲惫': '有点�
 var SEED_ENTRIES = [
   { id: 'seed-1', source: 'mood', day: '11月13日 周五', time: '23:12', mood: '委屈', face: '生气', title: '', text: '今天又被领导当众批评了，明明不是我的错，回家路上一直想哭，觉得自己好没用。\n方案我改了三遍，他根本没看。', marked: true, photo: true,
     words: ['委屈', '生气', '无力'], topics: ['工作', '自我'],
-    anna: '被当众批评，心里又委屈，今天真的很不容易。你写到「方案我改了三遍」，你对自己付出了什么，心里是清楚的。',
+    anna: '被当众批评，心里又委屈，今天真的很不容易。你写到「方案我改了三遍」，你对自己付出了什么，心里是清楚的。改了三遍却没被认真看，难受的往往不只是方案本身，还有「我已经尽力了」这件事没有被接住。你可以先把这股委屈放在这里，不用马上想明白该怎么回应。如果你愿意，下次我们可以一起看看：在那次会上，你最想被承认的，到底是哪一部分。',
     people: [{ who: '和 领导', did: '周会上讨论方案', a: 2, b: 4, c: 1 }, { who: '和 小雨', did: '晚饭、散步', a: 8, b: 6, c: 9 }] },
   { id: 'seed-2', source: 'mood', day: '11月13日 周五', time: '08:10', mood: '疲惫', face: '有点低落', title: '', text: '', marked: false, photo: false, words: ['有点累'], topics: ['睡眠'], anna: '', people: [] },
   { id: 'seed-3', source: 'mood', day: '11月12日 周四', time: '22:40', mood: '委屈', face: '生气', title: '', text: '最难受的不是被批评，是所有人都在看着我。', marked: true, photo: false, words: ['委屈', '难过'], topics: ['工作', '人际关系'], anna: '', people: [] },
   { id: 'seed-4', source: 'mood', day: '11月11日 周三', time: '23:05', mood: '开心', face: '不错', title: '', text: '和小雨吃完饭沿河走了一圈，好久没这么放松了。', marked: false, photo: false,
     words: ['放松', '温暖'], topics: ['亲密关系'],
-    anna: '和小雨在一起的晚上，你写得很轻快。记住这种放松的感觉。', people: [{ who: '和 小雨', did: '吃饭、沿河散步', a: 9, b: 5, c: 9 }] },
+    anna: '和小雨在一起的晚上，你写得很轻快。记住这种放松的感觉。沿河走了一圈之后，你写下「好久没这么放松了」。这句话里有身体先松下来的感觉，也有你终于不用一直绷着的片刻。如果之后又被工作拉紧，也可以回来看看这篇：放松不是偶尔才配拥有的奖励，它本来就可以是你生活里的一部分。', people: [{ who: '和 小雨', did: '吃饭、沿河散步', a: 9, b: 5, c: 9 }] },
   { id: 'seed-5', source: 'mood', day: '11月10日 周二', time: '00:20', mood: '焦虑', face: '很难受', title: '', text: '又睡不着。明天还有周会，脑子里一直在排练要说的话。', marked: false, photo: false, words: ['焦虑', '不安'], topics: ['工作', '睡眠'], anna: '', people: [] },
   { id: 'seed-6', source: 'mood', day: '11月9日 周一', time: '21:30', mood: '疲惫', face: '有点低落', title: '', text: '我妈又打电话问我什么时候回家……', marked: true, photo: false, words: ['疲惫', '内疚'], topics: ['家人'], anna: '', people: [{ who: '和 妈妈', did: '电话', a: 4, b: 3, c: 6 }] },
   { id: 'seed-7', source: 'mood', day: '11月7日 周六', time: '10:15', mood: '开心', face: '很开心', title: '', text: '去游泳，游了一千米，比上次多了两百。', marked: false, photo: false, words: ['有动力', '成就感'], topics: ['兴趣爱好', '身体健康'], anna: '', people: [{ who: '自己待着', did: '游泳', a: 8, b: 8, c: 6 }] },
@@ -3084,7 +3084,7 @@ var SEED_ENTRIES = [
     photo: false,
     words: [],
     topics: [],
-    anna: '你写到「一直在等他说一句你辛苦了」——那句其实是你对自己付出的确认。小雨的问题没有标准答案，但你已经自己答了一半：你要的是被看见。',
+    anna: '你写到「一直在等他说一句你辛苦了」——那句其实是你对自己付出的确认。小雨的问题没有标准答案，但你已经自己答了一半：你要的是被看见。散会后站在楼梯间的那一会儿，累比想哭更明显。那不是突然变坚强，而是身体先替你说出：这件事耗掉的，比表面上那一页方案更多。如果「被看见」暂时还没来，也可以先把自己做过的准备、改过的版本，轻轻记在心里。那些都是真实发生过的付出。',
     people: [],
     createdAt: '2025-11-19T23:41:00.000+08:00',
     updatedAt: '2025-11-19T23:41:00.000+08:00'
@@ -3112,7 +3112,7 @@ var SEED_WRITE = {
   title: '周会之后',
   body: '今天周会又讲到那个方案。这次我提前准备了，把改过的三版都带上了，可是领导还是只看了第一页。\n\n散会以后我在楼梯间站了一会儿。奇怪的是，这次没有像上次那样想哭，更多的是一种很累的感觉。好像我一直在等他说一句「你辛苦了」，可是这句话大概永远不会来。\n\n晚上和小雨吃饭，她问我：你为什么那么需要他的认可？我当时没回答，回家路上一直在想这个问题。\n\n也许不是需要他的认可，是需要有人看见我做了什么。',
   marked: true,
-  anna: '你写到「一直在等他说一句你辛苦了」——那句其实是你对自己付出的确认。小雨的问题没有标准答案，但你已经自己答了一半：你要的是被看见。',
+  anna: '你写到「一直在等他说一句你辛苦了」——那句其实是你对自己付出的确认。小雨的问题没有标准答案，但你已经自己答了一半：你要的是被看见。散会后站在楼梯间的那一会儿，累比想哭更明显。那不是突然变坚强，而是身体先替你说出：这件事耗掉的，比表面上那一页方案更多。如果「被看见」暂时还没来，也可以先把自己做过的准备、改过的版本，轻轻记在心里。那些都是真实发生过的付出。',
   createdAt: '2025-11-19T23:41:00.000+08:00',
   updatedAt: '2025-11-19T23:41:00.000+08:00'
 };
@@ -3569,14 +3569,15 @@ var ProtoStore = {
         if (!next.face && seed.face) next.face = seed.face;
         if ((!next.words || !next.words.length) && seed.words) next.words = seed.words.slice();
         if ((!next.topics || !next.topics.length) && seed.topics) next.topics = seed.topics.slice();
+        if (seed.anna) next.anna = seed.anna;
         return next;
       });
       if (SEED_WRITE.anna) {
-        if (data.writeDraft && data.writeDraft.id === SEED_WRITE.id && !data.writeDraft.anna) {
+        if (data.writeDraft && data.writeDraft.id === SEED_WRITE.id) {
           data.writeDraft = Object.assign({}, data.writeDraft, { anna: SEED_WRITE.anna });
         }
         data.entries = data.entries.map(function (e) {
-          if (e && e.id === SEED_WRITE.id && e.source === 'write' && !e.anna) {
+          if (e && e.id === SEED_WRITE.id && e.source === 'write') {
             return Object.assign({}, e, { anna: SEED_WRITE.anna });
           }
           return e;
