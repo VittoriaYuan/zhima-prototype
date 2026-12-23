@@ -221,8 +221,9 @@ body.proto-ver-write #proto-versions{left:50%;top:12px;transform:translateX(-50%
 .anna-im-new:focus-visible{outline:2px solid #628BDB;outline-offset:2px}
 .anna-im-pencil{width:40px;height:40px;border-radius:50%;color:#3D4258}
 .anna-im-role{flex-shrink:0;font-size:12px;font-weight:400;color:#9AA0B4;line-height:1;white-space:nowrap;margin-left:2px}
-.anna-guide{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6px 26px;box-sizing:border-box}
-.anna-guide-hello{margin:0;font-size:22px;font-weight:700;line-height:1.4;color:#191919}
+.anna-guide{flex:0 0 auto;margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6px 26px;box-sizing:border-box}
+.anna-im-main:has(.anna-guide)>p:last-child{margin-top:auto!important}
+.anna-guide-hello{margin:0;width:fit-content;font-size:22px;font-weight:700;line-height:1.4;background:linear-gradient(90deg,#F0B4C4,#A9C4F0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .anna-guide-body{margin:8px 0 0;font-size:14px;line-height:1.75;color:#5C6378}
 .anna-session-scrim{display:none;appearance:none;-webkit-appearance:none}
 .anna-session-rail{flex:1 1 0;min-width:0;max-width:none;background:#F6F7FA;border-top:1px solid #FFFFFF;border-bottom:1px solid #FFFFFF;border-left:1px solid #FFFFFF;border-right:1px solid #E4E7F0;display:flex;flex-direction:column;gap:6px;padding:12px 10px;box-sizing:border-box;overflow:hidden}
