@@ -29,8 +29,21 @@ body{background:var(--jd-bk04);color:var(--jd-bk01);overflow:hidden}
 .page-center{flex:1;min-width:0;height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:64px 20px 24px 4px;display:flex;flex-direction:column;gap:16px}
 .page-topbar{position:absolute;top:0;left:0;right:0;z-index:40;height:64px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:12px;background:transparent;pointer-events:none}
 .page-topbar button{pointer-events:auto}
+.proto-only-111{display:none!important}
+body.proto-ver-1-1-1 .proto-only-110{display:none!important}
+body.proto-ver-1-1-1 .proto-only-111{display:flex!important}
+body.proto-ver-1-1-1 #switcher{display:none!important}
+body.proto-ver-1-1-1 #nav-center{display:none!important}
+body.proto-ver-1-1-1 .page-topbar #anna-summon{
+  height:40px;padding:0 14px 0 6px;gap:6px;
+  box-shadow:0 4px 14px rgba(23,29,51,.18)
+}
+body.proto-ver-1-1-1 .page-topbar #anna-summon .anna-fab-avatar{width:26px;height:26px}
+body.proto-ver-1-1-1 .side-nav>a.side-nav-new-diary{margin-bottom:14px}
 /* 最短时撑满与侧栏底对齐；内容更长时随内容增高，由 page-center 滚动 */
 .card-min-fill{flex:1 0 auto;align-self:stretch;box-sizing:border-box}
+.page-center.is-compose-fill{overflow:hidden}
+.page-center.is-compose-fill>section[aria-label="心情日记"]{flex:1 1 auto;min-height:0;box-sizing:border-box}
 .anna-panel{flex:0 0 360px;max-width:400px;min-width:280px;height:100%;box-sizing:border-box;padding:64px 16px 24px 0;display:flex;flex-direction:column}
 .anna-panel>section{flex:1;min-height:0!important;height:auto!important;max-height:100%;overflow:hidden}
 .happy-side{flex:0 0 340px;max-width:380px;min-width:280px;height:100%;box-sizing:border-box;padding:64px 20px 24px 0;display:flex;flex-direction:column;min-height:0}
@@ -165,6 +178,13 @@ input.thin-b::-webkit-slider-thumb{border-color:var(--jd-bl01)}input.thin-b::-mo
 input.thin-c::-webkit-slider-thumb{border-color:var(--jd-gd01)}input.thin-c::-moz-range-thumb{border-color:var(--jd-gd01)}
 input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,219,.3)}
 
+#proto-versions{position:fixed;top:14px;left:64px;z-index:56;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 6px 18px rgba(23,29,51,.12);font-family:'PingFang SC','Noto Sans SC',sans-serif;pointer-events:auto}
+#proto-versions button{font-family:inherit;font-size:12px;font-weight:500;height:28px;padding:0 10px;border-radius:999px;border:none;background:transparent;color:#6B7085;cursor:pointer;white-space:nowrap;line-height:1.2}
+#proto-versions button:hover{color:var(--jd-db01)}
+#proto-versions button[aria-pressed="true"]{background:var(--jd-db01);color:#fff}
+#proto-versions button[aria-pressed="true"]:hover{color:#fff}
+#proto-versions button:focus-visible{outline:2px solid var(--jd-bl01);outline-offset:2px}
+body.proto-ver-write #proto-versions{left:50%;top:12px;transform:translateX(-50%)}
 #nav-center{position:fixed;left:50%;top:12px;transform:translate(-50%,0);z-index:50;display:flex;align-items:center;gap:10px;font-family:'PingFang SC','Noto Sans SC',sans-serif;transition:transform .28s ease,opacity .28s ease;will-change:transform,opacity}
 #nav-center.nav-hide{transform:translate(-50%,-120%);opacity:0;pointer-events:none}
 #switcher{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(23,29,51,.92);box-shadow:0 10px 30px rgba(23,29,51,.25);flex-shrink:0;max-width:100%}
@@ -199,6 +219,11 @@ input.thin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(98,139,
 .anna-im-new{flex-shrink:0;width:32px;height:32px;border:none;border-radius:10px;background:transparent;color:#628BDB;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .anna-im-new:hover{background:#F0F2F8}
 .anna-im-new:focus-visible{outline:2px solid #628BDB;outline-offset:2px}
+.anna-im-pencil{width:40px;height:40px;border-radius:50%;color:#3D4258}
+.anna-im-role{flex-shrink:0;font-size:12px;font-weight:400;color:#9AA0B4;line-height:1;white-space:nowrap;margin-left:2px}
+.anna-guide{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6px 26px;box-sizing:border-box}
+.anna-guide-hello{margin:0;font-size:22px;font-weight:700;line-height:1.4;color:#191919}
+.anna-guide-body{margin:8px 0 0;font-size:14px;line-height:1.75;color:#5C6378}
 .anna-session-scrim{display:none;appearance:none;-webkit-appearance:none}
 .anna-session-rail{flex:1 1 0;min-width:0;max-width:none;background:#F6F7FA;border-top:1px solid #FFFFFF;border-bottom:1px solid #FFFFFF;border-left:1px solid #FFFFFF;border-right:1px solid #E4E7F0;display:flex;flex-direction:column;gap:6px;padding:12px 10px;box-sizing:border-box;overflow:hidden}
 .anna-im-shell.is-sessions-open>.anna-im-main{flex:2 2 0}
@@ -358,6 +383,83 @@ body.prefer-center:not(.layout-mobile) .anna-panel.is-sessions-open{
 #dbg-panel button.danger{background:var(--jd-re01);border-color:var(--jd-re01)}
 .mood-face{transition:transform .18s ease;transform-origin:center bottom}
 .mood-face[aria-pressed="true"]{transform:scale(1.1)}
+.mood-quick-entry{font-family:inherit;width:100%;max-width:520px;min-height:48px;box-sizing:border-box;margin:4px auto 0;padding:0 18px;border-radius:14px;border:1px solid rgba(23,29,51,.08);background:rgba(255,255,255,.88);color:#9AA0B4;font-size:15px;text-align:left;display:flex;align-items:center;cursor:text;transition:border-color .18s ease,box-shadow .18s ease}
+.mood-card-roomy{padding:40px 28px 28px!important;min-height:400px;justify-content:center}
+.mood-card-roomy .mood-quick-entry{min-height:56px;margin-top:8px}
+body.layout-mobile .mood-card-roomy{min-height:0;padding:32px 20px 24px!important}
+.mood-quick-entry:hover{border-color:rgba(98,139,219,.35)}
+.mood-quick-entry:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(98,139,219,.25)}
+.mood-inline-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-shrink:0;min-height:36px}
+.mood-inline-add-face{width:36px;height:36px;border-radius:50%;border:1.5px dashed #AEB3C4;background:transparent;color:#6B7085;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;box-sizing:border-box}
+.mood-inline-add-face:hover,.mood-inline-add-face[aria-expanded="true"]{border-color:#6B7085;color:#191919;background:rgba(255,255,255,.6)}
+.mood-inline-add-face[aria-expanded="true"] .mood-inline-add-face-v{display:none}
+.mood-inline-face{width:36px;height:36px;border-radius:50%;border:none;background:transparent;padding:0;cursor:pointer;flex-shrink:0}
+.mood-inline-face img{width:36px;height:36px;object-fit:contain;display:block}
+.mood-inline-face.is-locked{display:inline-flex;cursor:default}
+.mood-inline-chip{font-size:13px;border-radius:999px;padding:5px 12px;line-height:1.3;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.mood-inline-chip svg{flex-shrink:0}
+.mood-inline-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-shrink:0}
+.mood-inline-steps{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.mood-inline-back{width:36px;height:36px;padding:0;border-radius:50%;border:none;background:rgba(255,255,255,.7);color:#3D4258;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mood-inline-back:hover{background:#FFFFFF;color:#191919}
+.mood-inline-next{width:36px;height:36px;padding:0;border-radius:50%;border:none;background:#171D33;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mood-inline-next[aria-disabled="true"]{background:rgba(23,29,51,.18);cursor:not-allowed}
+.mood-inline-face-opt{width:44px;height:44px;border-radius:12px;border:none;background:transparent;padding:2px;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.mood-inline-face-opt:hover{background:rgba(23,29,51,.05)}
+.mood-inline-face-opt[aria-pressed="true"]{background:rgba(23,29,51,.07);transform:scale(1.06)}
+.mood-inline-face-opt img{width:40px;height:40px;object-fit:contain;display:block}
+.mood-inline-opt{font-family:inherit;height:30px;padding:0 12px;border-radius:999px;font-size:13px;line-height:1;white-space:nowrap;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px}
+.mood-inline-opt svg{flex-shrink:0}
+.mood-inline-opt-wrap{position:relative;display:inline-flex}
+.cal-filter{position:relative;display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.cal-range-btn{font-family:inherit;height:36px;padding:0 8px 0 10px;border-radius:10px;border:none;background:transparent;color:#191919;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.cal-range-btn:hover,.cal-range-btn[aria-expanded="true"]{background:#F1F2F7}
+.cal-filter-caret{color:#808080;transition:transform .15s ease;flex-shrink:0}
+.cal-range-btn[aria-expanded="true"] .cal-filter-caret{transform:rotate(180deg)}
+.cal-range-bar{display:flex;align-items:center;gap:8px;flex-shrink:0}
+body.layout-mobile .cal-range-bar{width:100%;justify-content:space-between}
+body.layout-mobile .cal-pop{left:0;right:auto}
+.cal-mode-tabs{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:#F1F2F7;flex-shrink:0}
+.cal-week-dows{display:grid;grid-template-columns:repeat(7,1fr);padding:0 4px}
+.cal-weeks{display:flex;flex-direction:column;gap:2px}
+.cal-week{font-family:inherit;display:grid;grid-template-columns:repeat(7,1fr);align-items:center;height:38px;padding:0 4px;border:none;border-radius:10px;background:transparent;cursor:pointer;color:#191919}
+.cal-week:hover{background:#F1F2F7}
+.cal-week.is-on{background:#DDE1EC;color:#171D33}
+.cal-week.is-on:hover{background:#D2D7E5}
+.cal-week.is-future{cursor:default;color:#C9CEDD;background:transparent}
+.cal-week-day{position:relative;font-size:14px;text-align:center;line-height:30px}
+.cal-week-day.is-out{opacity:.4}
+.cal-week-day.is-today{font-weight:700}
+.cal-week-day.is-today::before{content:'';position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;box-shadow:inset 0 0 0 1px #C9CEDD}
+.cal-week.is-on .cal-week-day.is-today::before{box-shadow:inset 0 0 0 1.5px #171D33}
+.cal-week-day.has-entry::after{content:'';position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#E59097}
+.cal-week.is-on .cal-week-day.has-entry::after{background:#E59097}
+.cal-months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cal-month{position:relative;font-family:inherit;height:44px;border-radius:10px;border:none;background:transparent;color:#191919;font-size:14px;cursor:pointer}
+.cal-month:hover{background:#F1F2F7}
+.cal-month.is-today{box-shadow:inset 0 0 0 1px #C9CEDD;font-weight:600}
+.cal-month.has-entry::after{content:'';position:absolute;left:50%;bottom:7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#E59097}
+.cal-month.is-on{background:#DDE1EC;color:#171D33;font-weight:600}
+.cal-month.is-on::after{background:#E59097}
+.cal-month.is-future{color:#C9CEDD;cursor:default;background:transparent}
+.cal-filter-mask{position:fixed;inset:0;z-index:39;background:transparent}
+.cal-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:296px;box-sizing:border-box;padding:14px 14px 12px;border-radius:16px;background:#FFFFFF;border:1px solid #ECEEF4;box-shadow:0 14px 36px rgba(23,29,51,.14)}
+.cal-pop-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-pop-title{font-size:15px;font-weight:600;color:#191919}
+.cal-pop-nav{width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:#3D4258;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cal-pop-nav:hover{background:#F1F2F7}
+.cal-pop-nav[aria-disabled="true"]{color:#C9CEDD;cursor:default;background:transparent}
+.cal-pop-dow{font-size:12px;color:#9AA0B4;text-align:center;line-height:28px}
+.cal-pop-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid #F1F2F7}
+.cal-pop-legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9AA0B4}
+.cal-pop-legend i{width:6px;height:6px;border-radius:50%;background:#E59097;display:inline-block}.mood-inline-custom{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(23,29,51,.10);background:#FFFFFF;color:#808080;font-size:13px;cursor:text;box-sizing:border-box}
+.mood-inline-custom:focus-within{border-color:rgba(98,139,219,.45);box-shadow:0 0 0 2px rgba(98,139,219,.18)}
+.mood-inline-custom input{border:none;outline:none;background:transparent;font:inherit;color:#191919;width:4.5em;padding:0;margin:0}
+.mood-inline-custom input::placeholder{color:#808080;opacity:1}
+.mood-inline-custom svg{flex-shrink:0}
+.mood-inline-custom .mood-inline-custom-enter{display:none}
+.mood-inline-custom:focus-within .mood-inline-custom-pencil,.mood-inline-custom.is-draft .mood-inline-custom-pencil{display:none}
+.mood-inline-custom.is-draft .mood-inline-custom-enter{display:block}
 .mood-chip{position:relative;overflow:hidden}
 .mood-chip-wrap{position:relative;display:block;min-width:0}
 .mood-chip-wrap .mood-chip{width:100%}
@@ -405,7 +507,8 @@ body.side-nav-collapsed .side-nav{flex:0 0 72px!important;max-width:72px!importa
 body.side-nav-collapsed .side-nav>a,
 body.side-nav-collapsed .side-nav>.side-nav-item{justify-content:center!important;align-items:center!important;padding:0!important;gap:0!important;width:40px!important;height:40px!important;min-height:40px!important;margin-left:auto;margin-right:auto;box-sizing:border-box}
 body.side-nav-collapsed .side-nav>a.side-nav-write,
-body.side-nav-collapsed .side-nav>a.side-nav-mood{width:40px!important;height:40px!important;border-radius:12px;margin-bottom:8px!important}
+body.side-nav-collapsed .side-nav>a.side-nav-mood,
+body.side-nav-collapsed .side-nav>a.side-nav-new-diary{width:40px!important;height:40px!important;border-radius:12px;margin-bottom:8px!important}
 body.side-nav-collapsed .side-nav>a svg,
 body.side-nav-collapsed .side-nav>.side-nav-item svg{display:block;margin:0;flex-shrink:0}
 body.side-nav-collapsed .side-nav .side-nav-label,
@@ -438,6 +541,7 @@ body.side-nav-expanding .side-nav-card .side-nav-card-desc{display:none!importan
 .mood-compose-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .mood-compose-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;min-width:0;flex-wrap:nowrap}
 .mood-compose-mark,.mood-compose-done{flex-shrink:0;white-space:nowrap}
+.mood-compose-done[aria-disabled="true"]{background:rgba(23,29,51,.18)!important;color:#FFFFFF!important;cursor:not-allowed}
 .diary-list-wrap{overflow-x:hidden;width:100%;min-width:0}
 .diary-table{min-width:0;width:100%;display:flex;flex-direction:column;gap:0}
 .diary-table-head{display:none}
@@ -493,11 +597,23 @@ body.prefer-center .page-body{
   -webkit-overflow-scrolling:touch
 }
 body.prefer-center .page-body>.side-nav{
-  height:auto!important;
+  height:100%!important;
   max-height:none!important;
   align-self:flex-start;
-  overflow:visible
+  position:sticky;
+  top:0;
+  overflow-x:hidden;
+  overflow-y:auto
 }
+body.prefer-center .page-body:has(>.journal-center){overflow:hidden;align-items:stretch}
+body.prefer-center .page-center.journal-center{
+  align-self:stretch;
+  height:100%!important;
+  max-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important
+}
+body.prefer-center .page-center.journal-center.is-compose-fill{overflow:hidden!important}
 body.prefer-center .page-center{
   flex:1 1 0%!important;
   min-width:min(100%,280px)!important;
@@ -573,6 +689,15 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     top:max(10px,env(safe-area-inset-top));
     width:40px;height:40px;z-index:75
   }
+  #proto-versions,
+  body.proto-ver-write #proto-versions{
+    top:calc(max(10px,env(safe-area-inset-top)) + 48px);
+    left:50%;
+    transform:translateX(-50%)
+  }
+  body.proto-ver-write #proto-versions{
+    top:calc(max(10px,env(safe-area-inset-top)) + 84px)
+  }
   .page-topbar{
     padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(56px,calc(12px + env(safe-area-inset-left) + 44px));
     height:auto;min-height:calc(40px + max(10px,env(safe-area-inset-top)));
@@ -588,10 +713,13 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   .page-topbar .topbar-consult svg{width:18px;height:18px;flex-shrink:0;display:block}
   .page-topbar .topbar-consult .topbar-consult-label{display:none!important}
   .page-topbar .topbar-account{width:40px!important;height:40px!important}
+  body.proto-ver-1-1-1 .page-topbar #anna-summon{
+    width:auto;max-width:min(46vw,168px);height:40px;padding:0 12px 0 6px
+  }
 
   .page-body{position:relative}
   .page-center{
-    padding:calc(56px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))!important;
+    padding:calc(96px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))!important;
     width:100%;
   }
 
@@ -632,7 +760,8 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   body.layout-mobile.side-nav-collapsed .side-nav>a,
   body.layout-mobile.side-nav-collapsed .side-nav>.side-nav-item,
   body.layout-mobile.side-nav-collapsed .side-nav>a.side-nav-write,
-  body.layout-mobile.side-nav-collapsed .side-nav>a.side-nav-mood{
+  body.layout-mobile.side-nav-collapsed .side-nav>a.side-nav-mood,
+  body.layout-mobile.side-nav-collapsed .side-nav>a.side-nav-new-diary{
     width:auto!important;height:auto!important;min-height:44px!important;
     padding:0 12px!important;gap:12px!important;
     margin-left:0;margin-right:0;
@@ -663,6 +792,9 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   body.layout-mobile.side-nav-expanding .side-nav-card .side-nav-card-title,
   body.layout-mobile.side-nav-expanding .side-nav-card .side-nav-card-desc{display:block!important}
   body.layout-mobile.side-nav-collapsed .side-nav>a.side-nav-trash .side-nav-trash-copy{display:inline!important}
+  body.proto-ver-1-1-1.layout-mobile .side-nav .proto-only-110,
+  body.proto-ver-1-1-1.layout-mobile.side-nav-collapsed .side-nav .proto-only-110,
+  body.proto-ver-1-1-1.layout-mobile.side-nav-expanding .side-nav .proto-only-110{display:none!important}
   body.mobile-nav-open .side-nav{transform:translateX(0)}
 
   /* Anna 右侧抽屉：高于汉堡(75)/顶栏，避免被覆盖 */
@@ -858,7 +990,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   }
   .lw-toolbar>span[style*="width: 1px"]{align-self:center}
   .write-shell .write-center{
-    padding:8px 12px 24px!important;
+    padding:52px 12px 24px!important;
     display:flex;flex-direction:column;align-items:stretch;height:100%;min-height:0;box-sizing:border-box;overflow:hidden
   }
   .write-shell .lw-write-stack{
@@ -909,6 +1041,10 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
 <button type="button" id="side-menu-toggle" aria-label="展开或收起菜单" aria-expanded="true" aria-controls="side-nav">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
 </button>
+<div id="proto-versions" role="tablist" aria-label="原型版本">
+  <button type="button" role="tab" data-ver="1.1.0" aria-pressed="false">1.1.0</button>
+  <button type="button" role="tab" data-ver="1.1.1" aria-pressed="true">1.1.1</button>
+</div>
 <button type="button" id="layout-scrim" hidden aria-label="关闭浮层"></button>
 <div id="app"></div>
 <div id="nav-center">
@@ -945,16 +1081,18 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
 </div>
 <template id="tpl-SideNav">
 <nav id="side-nav" class="side-nav" aria-label="主导航">
-  <a href="NewJournal.dc.html" class="side-nav-write js-new-write" title="写长日记" style="text-decoration: none; height: 52px; border-radius: 12px; background: var(--jd-db01); color: var(--jd-bk08); font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;">
+  <a href="NewJournal.dc.html" class="side-nav-write js-new-write proto-only-110" title="写长日记" style="text-decoration: none; height: 52px; border-radius: 12px; background: var(--jd-db01); color: var(--jd-bk08); font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span class="side-nav-label">写长日记</span></a>
-  <a href="Journal.dc.html" class="side-nav-mood js-write-mood" title="写下心情" style="text-decoration: none; height: 48px; border-radius: 12px; border: 1.5px solid #EDB4C0; background: linear-gradient(135deg, #FCEEF2 0%, #EDEDF7 100%); color: #191919; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; box-sizing: border-box;">
+  <a href="Journal.dc.html" class="side-nav-mood js-write-mood proto-only-110" title="写下心情" style="text-decoration: none; height: 48px; border-radius: 12px; border: 1.5px solid #EDB4C0; background: linear-gradient(135deg, #FCEEF2 0%, #EDEDF7 100%); color: #191919; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; box-sizing: border-box;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 10.5h.01M15.5 10.5h.01M8.5 14.5s1.5 2 3.5 2 3.5-2 3.5-2"></path></svg><span class="side-nav-label">写下心情</span></a>
-  <a href="Journal.dc.html" class="js-marked-list" title="想带进咨询室" style="text-decoration: none; color: var(--jd-bk01); height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
+  <a href="Journal.dc.html" class="side-nav-new-diary js-write-mood proto-only-111" title="写新日记" style="text-decoration: none; height: 52px; border-radius: 12px; background: var(--jd-db01); color: var(--jd-bk08); font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span class="side-nav-label">写新日记</span></a>
+  <a href="Journal.dc.html" class="js-marked-list proto-only-110" title="想带进咨询室" style="text-decoration: none; color: var(--jd-bk01); height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg><span class="side-nav-label" style="flex-grow: 1;">想带进咨询室</span><span class="side-nav-label" style="font-size: 12px; color: var(--jd-bk02);">{{markedCount}}</span></a>
   <a href="Journal.dc.html" class="js-anna-list" title="Anna 的留言" style="text-decoration: none; color: var(--jd-bk01); height: 44px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-size: 15px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"></path></svg><span class="side-nav-label" style="flex-grow: 1;">Anna 的留言</span><sc-if value="{{hasAnnaNew}}" hint-placeholder-val="{{ true }}"><span class="side-nav-label" style="font-size: 11px; color: #FFFFFF; background: var(--jd-pk01); border-radius: 999px; padding: 1px 7px;">{{annaNewLabel}}</span></sc-if></a>
-  <div class="side-nav-divider" style="height: 1px; background: var(--jd-bk00-08); margin: 10px 4px;"></div>
-  <div class="side-nav-pair">
+  <div class="side-nav-divider proto-only-110" style="height: 1px; background: var(--jd-bk00-08); margin: 10px 4px;"></div>
+  <div class="side-nav-pair proto-only-110">
     <a href="Insight.dc.html" class="side-nav-card" data-nav="Insight" title="日日变更好">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V11"></path><path d="M12 11c-3.2 0-5.5 2.2-5.5 4.5"></path><path d="M12 11c3.2 0 5.5 2.2 5.5 4.5"></path><path d="M12 8.5C10.2 6.2 9.5 4 12 2c2.5 2 1.8 4.2 0 6.5Z"></path><path d="M7 22h10"></path></svg>
       <span class="side-nav-label side-nav-card-title">日日变更好</span>
@@ -999,10 +1137,10 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   <div data-page-topbar></div>
   <div class="page-body">
     <div data-side-nav-slot></div>
-    <div class="page-center" style="{{qCenterStyle}}">
+    <div class="page-center {{qCenterClass}}" style="{{qCenterStyle}}">
        <sc-if value="{{listMode}}" hint-placeholder-val="{{ true }}">
         <sc-if value="{{showMoodCard}}" hint-placeholder-val="{{ true }}">
-        <section aria-label="心情日记" style="background: {{qCardBg}}; border: 1.5px solid {{qCardBorder}}; border-radius: 20px; padding: 28px 24px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 18px rgba(23,29,51,0.06); transition: background .2s ease, border-color .2s ease, flex .2s ease, min-height .2s ease; position: relative; {{qCardStyle}}">
+        <section aria-label="心情日记" class="{{qCardClass}}" style="background: {{qCardBg}}; border: 1.5px solid {{qCardBorder}}; border-radius: 20px; padding: 28px 24px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 18px rgba(23,29,51,0.06); transition: background .2s ease, border-color .2s ease, flex .2s ease, min-height .2s ease; position: relative; {{qCardStyle}}">
           <sc-if value="{{qShowBack}}" hint-placeholder-val="{{ false }}">
             <button type="button" onClick="{{qBack}}" style="position: absolute; top: 14px; left: 14px; z-index: 1; font-family: inherit; height: 36px; padding: 0 10px 0 6px; border-radius: 999px; border: none; background: rgba(255,255,255,0.7); color: #3D4258; font-size: 13px; display: flex; align-items: center; gap: 2px; cursor: pointer;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>上一步</button>
@@ -1026,6 +1164,9 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                   </button>
                 </sc-for>
               </div>
+              <sc-if value="{{qShowQuickEntry}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="mood-quick-entry" onClick="{{qOpenCompose}}" aria-label="记录当时发生了什么">记录当时发生了什么……</button>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -1094,6 +1235,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
           <sc-if value="{{qIs3}}" hint-placeholder-val="{{ false }}">
             <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px;">
               <h3 style="margin: 0; font-size: 17px; font-weight: 700; text-align: center; flex-shrink: 0;">当时发生了什么？</h3>
+              <sc-if value="{{qClassicTags}}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0;">
                 <sc-if value="{{qHasFace}}" hint-placeholder-val="{{ true }}">
                   <img src="{{qFaceSrc}}" alt="{{qFaceLabel}}" width="32" height="32" style="width: 32px; height: 32px; object-fit: contain; display: block;" decoding="async">
@@ -1102,10 +1244,97 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                   <span style="font-size: 13px; background: {{s.bg}}; color: {{s.fg}}; border-radius: 999px; padding: 4px 12px;">{{s.label}}</span>
                 </sc-for>
               </div>
+              </sc-if>
+              <sc-if value="{{qInlineTags}}" hint-placeholder-val="{{ false }}">
+                <div class="mood-inline-tags">
+                  <sc-if value="{{qHasFace}}" hint-placeholder-val="{{ false }}">
+                    <sc-if value="{{qFaceEditable}}" hint-placeholder-val="{{ true }}">
+                      <button type="button" class="mood-inline-face" onClick="{{qToggleFacePicker}}" aria-expanded="{{qFacePickerOpen}}" aria-label="更换表情，当前：{{qFaceLabel}}" title="更换表情">
+                        <img src="{{qFaceSrc}}" alt="" width="36" height="36" decoding="async"></button>
+                    </sc-if>
+                    <sc-if value="{{qFaceLocked}}" hint-placeholder-val="{{ false }}">
+                      <span class="mood-inline-face is-locked" role="img" aria-label="表情：{{qFaceLabel}}">
+                        <img src="{{qFaceSrc}}" alt="" width="36" height="36" decoding="async"></span>
+                    </sc-if>
+                  </sc-if>
+                  <sc-if value="{{qNoFace}}" hint-placeholder-val="{{ true }}">
+                    <button type="button" class="mood-inline-add-face" onClick="{{qToggleFacePicker}}" aria-expanded="{{qFacePickerOpen}}" aria-label="选择表情" title="选择表情">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="mood-inline-add-face-v" d="M12 5v14"></path><path d="M5 12h14"></path></svg></button>
+                  </sc-if>
+                  <sc-for list="{{qSummaryWords}}" as="s" hint-placeholder-count="2">
+                    <span class="mood-inline-chip" style="background: {{s.bg}}; color: {{s.fg}};">{{s.label}}</span>
+                  </sc-for>
+                  <sc-for list="{{qSummaryTopics}}" as="s" hint-placeholder-count="1">
+                    <span class="mood-inline-chip" style="background: {{s.bg}}; color: {{s.fg}};">
+                      <sc-if value="{{s.hasIcon}}" hint-placeholder-val="{{ true }}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
+                      </sc-if>{{s.label}}</span>
+                  </sc-for>
+                </div>
+                <sc-if value="{{qPickerFaces}}" hint-placeholder-val="{{ false }}">
+                  <div class="mood-inline-picker" role="group" aria-label="选择表情">
+                    <sc-for list="{{qFaces}}" as="f" hint-placeholder-count="6">
+                      <button type="button" class="mood-inline-face-opt" onClick="{{f.pickInline}}" aria-pressed="{{f.pressed}}" aria-label="{{f.label}}" title="{{f.label}}">
+                        <img src="{{f.src}}" alt="" width="40" height="40" decoding="async"></button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{qPickerWords}}" hint-placeholder-val="{{ false }}">
+                  <div class="mood-inline-picker" role="group" aria-label="选择情绪描述">
+                    <sc-for list="{{qWordOptions}}" as="w" hint-placeholder-count="10">
+                      <button type="button" class="mood-inline-opt" onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}};">{{w.label}}</button>
+                    </sc-for>
+                    <sc-for list="{{qSavedWordOptions}}" as="w" hint-placeholder-count="1">
+                      <span class="mood-inline-opt-wrap">
+                        <button type="button" class="mood-inline-opt" onClick="{{w.pick}}" aria-pressed="{{w.pressed}}" style="border: 1px solid {{w.border}}; background: {{w.bg}}; color: {{w.fg}};">{{w.label}}</button>
+                        <button type="button" class="mood-chip-del" onClick="{{w.remove}}" aria-label="删除自定义情绪描述" title="删除">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+                      </span>
+                    </sc-for>
+                    <label class="mood-inline-custom {{qWordDraftClass}}">
+                      <svg class="mood-inline-custom-pencil" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                      <input id="mood-inline-custom-word" type="text" maxlength="16" value="{{qCustomWord}}" onChange="{{qOnCustomWord}}" onCompositionEnd="{{qOnCustomWord}}" onKeyDown="{{qOnCustomWordKey}}" placeholder="自定义" aria-label="自定义情绪描述，回车创建标签" autocomplete="off">
+                      <svg class="mood-inline-custom-enter" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v6a2 2 0 0 1-2 2H7.8l2.7 2.7-1.4 1.4L4 13l5.1-5.1 1.4 1.4L7.8 12H18V6h2Z"></path></svg>
+                    </label>
+                  </div>
+                  <div class="mood-inline-steps">
+                    <button type="button" class="mood-inline-back" onClick="{{qInlineBackToFace}}" aria-label="上一步" title="上一步">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+                    <button type="button" class="mood-inline-next" onClick="{{qInlineToTopics}}" aria-disabled="{{qInlineWordsOff}}" aria-label="下一步" title="下一步">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{qPickerTopics}}" hint-placeholder-val="{{ false }}">
+                  <div class="mood-inline-picker" role="group" aria-label="选择事件">
+                    <sc-for list="{{qTopicOptions}}" as="t" hint-placeholder-count="10">
+                      <button type="button" class="mood-inline-opt" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}};">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>{{t.label}}</button>
+                    </sc-for>
+                    <sc-for list="{{qSavedTopicOptions}}" as="t" hint-placeholder-count="1">
+                      <span class="mood-inline-opt-wrap">
+                        <button type="button" class="mood-inline-opt" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}};">{{t.label}}</button>
+                        <button type="button" class="mood-chip-del" onClick="{{t.remove}}" aria-label="删除自定义事件" title="删除">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+                      </span>
+                    </sc-for>
+                    <label class="mood-inline-custom {{qTopicDraftClass}}">
+                      <svg class="mood-inline-custom-pencil" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                      <input id="mood-inline-custom-topic" type="text" maxlength="16" value="{{qCustomTopic}}" onChange="{{qOnCustomTopic}}" onCompositionEnd="{{qOnCustomTopic}}" onKeyDown="{{qOnCustomTopicKey}}" placeholder="自定义" aria-label="自定义事件，回车创建标签" autocomplete="off">
+                      <svg class="mood-inline-custom-enter" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v6a2 2 0 0 1-2 2H7.8l2.7 2.7-1.4 1.4L4 13l5.1-5.1 1.4 1.4L7.8 12H18V6h2Z"></path></svg>
+                    </label>
+                  </div>
+                  <div class="mood-inline-steps">
+                    <button type="button" class="mood-inline-back" onClick="{{qInlineBackToWords}}" aria-label="上一步" title="上一步">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+                    <button type="button" class="mood-inline-next" onClick="{{qInlineConfirm}}" aria-disabled="{{qInlineTopicsOff}}" aria-label="确认标签" title="确认">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  </div>
+                </sc-if>
+              </sc-if>
               <div style="flex: 1; min-height: 160px; background: #FFFFFF; border: 1px solid #ECEEF4; border-radius: 16px; padding: 16px 18px 10px; display: flex; flex-direction: column; gap: 6px;">
                 <label for="web-quick" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">当时发生了什么</label>
-                <textarea id="web-quick" rows="6" maxlength="800" value="{{qText}}" onChange="{{qOnText}}" placeholder="记录一些事情的细节和你的感受" style="flex: 1; min-height: 120px; resize: none; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; line-height: 1.8; color: #191919; padding: 0;"></textarea>
-                <span style="align-self: flex-end; font-size: 12px; color: #9AA0B4;"><span data-q-count style="color: #191919;">{{qCount}}</span>/800</span>
+                <textarea id="web-quick" rows="6" maxlength="{{qTextMax}}" value="{{qText}}" onChange="{{qOnText}}" placeholder="记录一些事情的细节和你的感受" style="flex: 1; min-height: 120px; resize: none; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; line-height: 1.8; color: #191919; padding: 0;"></textarea>
+                <span style="align-self: flex-end; font-size: 12px; color: #9AA0B4;"><span data-q-count style="color: #191919;">{{qCount}}</span>{{qCountSuffix}}</span>
               </div>
               <sc-if value="{{qHasPhoto}}" hint-placeholder-val="{{ false }}">
                 <div class="mood-photo-preview">
@@ -1146,7 +1375,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                 <div class="mood-compose-actions">
           <button type="button" class="mood-compose-mark" onClick="{{qToggleMark}}" aria-pressed="{{qMarkPressed}}" style="font-family: inherit; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{qMarkBorder}}; background: {{qMarkBg}}; color: {{qMarkFg}}; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="{{qMarkFill}}" stroke="var(--jd-pk01)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"></path></svg>想带进咨询室</button>
-          <button type="button" class="mood-compose-done" onClick="{{qFinish}}" style="font-family: inherit; height: 44px; padding: 0 28px; border-radius: 12px; border: none; background: var(--jd-db01); color: var(--jd-bk08); font-size: 15px; font-weight: 500;">完成</button>
+          <button type="button" class="mood-compose-done" onClick="{{qFinish}}" aria-disabled="{{qFinishOff}}" style="font-family: inherit; height: 44px; padding: 0 28px; border-radius: 12px; border: none; background: var(--jd-db01); color: var(--jd-bk08); font-size: 15px; font-weight: 500;">完成</button>
                 </div>
               </div>
             </div>
@@ -1190,6 +1419,71 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                 </sc-for>
               </div>
               </sc-if>
+              <sc-if value="{{showCalFilter}}" hint-placeholder-val="{{ false }}">
+              <div class="cal-range-bar">
+              <div class="cal-filter">
+                <button type="button" class="cal-range-btn" onClick="{{calToggle}}" aria-expanded="{{calExpanded}}" aria-haspopup="dialog" aria-label="当前时间范围：{{rangeLabel}}，点击切换">
+                  <span>{{rangeLabel}}</span>
+                  <svg class="cal-filter-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+                <sc-if value="{{calOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="cal-filter-mask" onClick="{{calClose}}" aria-hidden="true"></div>
+                  <sc-if value="{{rangeIsWeek}}" hint-placeholder-val="{{ true }}">
+                    <div class="cal-pop" role="dialog" aria-label="选择一周">
+                      <div class="cal-pop-head">
+                        <button type="button" class="cal-pop-nav" onClick="{{calPrev}}" aria-label="上个月">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                        <span class="cal-pop-title">{{calMonthLabel}}</span>
+                        <button type="button" class="cal-pop-nav" onClick="{{calNext}}" aria-disabled="{{calCanNext}}" aria-label="下个月">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+                      </div>
+                      <div class="cal-week-dows">
+                        <sc-for list="{{calWeekdays}}" as="w" hint-placeholder-count="7">
+                          <span class="cal-pop-dow">{{w.label}}</span>
+                        </sc-for>
+                      </div>
+                      <div class="cal-weeks">
+                        <sc-for list="{{calWeeks}}" as="wk" hint-placeholder-count="5">
+                          <button type="button" class="cal-week {{wk.cls}}" onClick="{{wk.pick}}" aria-disabled="{{wk.disabled}}">
+                            <sc-for list="{{wk.days}}" as="d" hint-placeholder-count="7">
+                              <span class="cal-week-day {{d.cls}}">{{d.label}}</span>
+                            </sc-for>
+                          </button>
+                        </sc-for>
+                      </div>
+                      <div class="cal-pop-foot">
+                        <span class="cal-pop-legend"><i></i>有日记</span>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{rangeIsMonth}}" hint-placeholder-val="{{ false }}">
+                    <div class="cal-pop" role="dialog" aria-label="选择月份">
+                      <div class="cal-pop-head">
+                        <button type="button" class="cal-pop-nav" onClick="{{calPrevYear}}" aria-label="上一年">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                        <span class="cal-pop-title">{{calYearLabel}}</span>
+                        <button type="button" class="cal-pop-nav" onClick="{{calNextYear}}" aria-disabled="{{calCanNextYear}}" aria-label="下一年">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+                      </div>
+                      <div class="cal-months">
+                        <sc-for list="{{calMonths}}" as="m" hint-placeholder-count="12">
+                          <button type="button" class="cal-month {{m.cls}}" onClick="{{m.pick}}" aria-disabled="{{m.disabled}}">{{m.label}}</button>
+                        </sc-for>
+                      </div>
+                      <div class="cal-pop-foot">
+                        <span class="cal-pop-legend"><i></i>有日记</span>
+                      </div>
+                    </div>
+                  </sc-if>
+                </sc-if>
+              </div>
+              <div role="tablist" aria-label="时间视图" class="cal-mode-tabs">
+                <sc-for list="{{rangeTabs}}" as="t" hint-placeholder-count="2">
+                  <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="font-family: inherit; height: 30px; min-width: 36px; padding: 0 12px; border: none; border-radius: 8px; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px; font-weight: {{t.weight}}; box-shadow: {{t.shadow}}; cursor: pointer;">{{t.label}}</button>
+                </sc-for>
+              </div>
+              </div>
+              </sc-if>
             </div>
           </div>
           <sc-if value="{{showDiaryTable}}" hint-placeholder-val="{{ true }}">
@@ -1216,7 +1510,9 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                     <sc-if value="{{e.isWrite}}" hint-placeholder-val="{{ false }}">
                       <span style="font-size: 14px; font-weight: 500; color: {{e.titleColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.titleLine}}</span>
                     </sc-if>
-                    <span style="font-size: 13px; color: {{e.bodyColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.bodyLine}}</span>
+                    <sc-if value="{{e.showBody}}" hint-placeholder-val="{{ true }}">
+                      <span style="font-size: {{e.bodySize}}; font-weight: {{e.bodyWeight}}; color: {{e.bodyColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.bodyLine}}</span>
+                    </sc-if>
                   </span>
                   <span class="diary-row-words">{{e.words}}</span>
                   <span class="diary-row-mark">
@@ -1415,7 +1711,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               <aside class="anna-session-rail" aria-label="历史对话">
                 <button type="button" class="anna-session-item anna-session-create {{newSessionClass}}" onClick="{{newAnnaSession}}" aria-label="新对话">
                   <span class="anna-session-plus" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                    <sc-if value="{{showAnnaPlusIcon}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if><sc-if value="{{showAnnaPencilIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg></sc-if>
                   </span>
                   <span class="anna-session-title">新对话</span>
                 </button>
@@ -1447,7 +1743,13 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               </sc-if>
               <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
               <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <sc-if value="{{showAnnaRole}}" hint-placeholder-val="{{ false }}"><span class="anna-im-role">写作助手</span></sc-if>
               <span style="flex-grow: 1;"></span>
+              <sc-if value="{{showAnnaHeaderPencil}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="anna-im-new anna-im-pencil" onClick="{{newAnnaSessionHeader}}" aria-label="新对话" title="新对话">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                </button>
+              </sc-if>
               <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
             </div>
@@ -1487,6 +1789,12 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
             </div>
           </sc-if>
 
+          <sc-if value="{{showAnnaGuide}}" hint-placeholder-val="{{ false }}">
+            <div class="anna-guide">
+              <p class="anna-guide-hello">你好，我是 Anna</p>
+              <p class="anna-guide-body">我可以帮你搜索日记、回顾过去的记录、整理重要时刻，以及将你的想法转化为文字。</p>
+            </div>
+          </sc-if>
           <sc-if value="{{showAnnaPrompts}}" hint-placeholder-val="{{ true }}">
           <div style="flex-grow: 1;"></div>
           <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 6px;">
@@ -1679,7 +1987,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               <aside class="anna-session-rail" aria-label="历史对话">
                 <button type="button" class="anna-session-item anna-session-create {{newSessionClass}}" onClick="{{newAnnaSession}}" aria-label="新对话">
                   <span class="anna-session-plus" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                    <sc-if value="{{showAnnaPlusIcon}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if><sc-if value="{{showAnnaPencilIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg></sc-if>
                   </span>
                   <span class="anna-session-title">新对话</span>
                 </button>
@@ -1711,7 +2019,13 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               </sc-if>
               <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
               <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <sc-if value="{{showAnnaRole}}" hint-placeholder-val="{{ false }}"><span class="anna-im-role">写作助手</span></sc-if>
               <span style="flex-grow: 1;"></span>
+              <sc-if value="{{showAnnaHeaderPencil}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="anna-im-new anna-im-pencil" onClick="{{newAnnaSessionHeader}}" aria-label="新对话" title="新对话">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                </button>
+              </sc-if>
               <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
             </div>
@@ -1747,6 +2061,12 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                   </div>
                 </div>
               </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{showAnnaGuide}}" hint-placeholder-val="{{ false }}">
+            <div class="anna-guide">
+              <p class="anna-guide-hello">你好，我是 Anna</p>
+              <p class="anna-guide-body">我可以帮你搜索日记、回顾过去的记录、整理重要时刻，以及将你的想法转化为文字。</p>
             </div>
           </sc-if>
           <sc-if value="{{showAnnaPrompts}}" hint-placeholder-val="{{ true }}">
@@ -1894,7 +2214,13 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               </sc-if>
               <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
               <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <sc-if value="{{showAnnaRole}}" hint-placeholder-val="{{ false }}"><span class="anna-im-role">写作助手</span></sc-if>
               <span style="flex-grow: 1;"></span>
+              <sc-if value="{{showAnnaHeaderPencil}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="anna-im-new anna-im-pencil" onClick="{{newAnnaSessionHeader}}" aria-label="新对话" title="新对话">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                </button>
+              </sc-if>
               <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
             </div>
@@ -2155,7 +2481,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                 <aside class="anna-session-rail" aria-label="历史对话">
                   <button type="button" class="anna-session-item anna-session-create {{newSessionClass}}" onClick="{{newAnnaSession}}" aria-label="新对话">
                     <span class="anna-session-plus" aria-hidden="true">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                      <sc-if value="{{showAnnaPlusIcon}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if><sc-if value="{{showAnnaPencilIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg></sc-if>
                     </span>
                     <span class="anna-session-title">新对话</span>
                   </button>
@@ -2188,7 +2514,13 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                   </sc-if>
                   <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
                   <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+                  <sc-if value="{{showAnnaRole}}" hint-placeholder-val="{{ false }}"><span class="anna-im-role">写作助手</span></sc-if>
                   <span style="flex-grow: 1;"></span>
+                  <sc-if value="{{showAnnaHeaderPencil}}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="anna-im-new anna-im-pencil" onClick="{{newAnnaSessionHeader}}" aria-label="新对话" title="新对话">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                    </button>
+                  </sc-if>
                   <button type="button" onClick="{{toggleChatExpand}}" aria-expanded="true" aria-label="收起对话" title="收起对话" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F6F7FB; color: #3D4258; display: flex; align-items: center; justify-content: center; cursor: pointer;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
                 </div>
@@ -2226,7 +2558,13 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
                   </sc-for>
                 </div>
               </sc-if>
-              <sc-if value="{{showAnnaPrompts}}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{showAnnaGuide}}" hint-placeholder-val="{{ false }}">
+                <div class="anna-guide">
+                  <p class="anna-guide-hello">你好，我是 Anna</p>
+                  <p class="anna-guide-body">我可以帮你搜索日记、回顾过去的记录、整理重要时刻，以及将你的想法转化为文字。</p>
+                </div>
+              </sc-if>
+          <sc-if value="{{showAnnaPrompts}}" hint-placeholder-val="{{ true }}">
                 <div style="flex-grow: 1;"></div>
                 <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 6px;">
                   <p style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.35; background: linear-gradient(90deg, #E07A9A, #6F86D9); -webkit-background-clip: text; background-clip: text; color: transparent;">问我</p>
@@ -2289,7 +2627,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               <aside class="anna-session-rail" aria-label="历史对话">
                 <button type="button" class="anna-session-item anna-session-create {{newSessionClass}}" onClick="{{newAnnaSession}}" aria-label="新对话">
                   <span class="anna-session-plus" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                    <sc-if value="{{showAnnaPlusIcon}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if><sc-if value="{{showAnnaPencilIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg></sc-if>
                   </span>
                   <span class="anna-session-title">新对话</span>
                 </button>
@@ -2321,7 +2659,13 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
               </sc-if>
               <img class="anna-avatar" src="assets/anna-avatar.png?v=3" alt="" aria-hidden="true">
               <h2 style="margin: 0; font-size: 17px; font-weight: 700;">Anna</h2>
+              <sc-if value="{{showAnnaRole}}" hint-placeholder-val="{{ false }}"><span class="anna-im-role">写作助手</span></sc-if>
               <span style="flex-grow: 1;"></span>
+              <sc-if value="{{showAnnaHeaderPencil}}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="anna-im-new anna-im-pencil" onClick="{{newAnnaSessionHeader}}" aria-label="新对话" title="新对话">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M14.5 4.5a2 2 0 0 1 3 3L9 16l-4 1 1-4Z"></path></svg>
+                </button>
+              </sc-if>
               <button type="button" onClick="{{toggleAnna}}" aria-label="收起 Anna" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: #3D4258; display: flex; align-items: center; justify-content: center;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
             </div>
@@ -2361,6 +2705,12 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
             </div>
           </sc-if>
 
+          <sc-if value="{{showAnnaGuide}}" hint-placeholder-val="{{ false }}">
+            <div class="anna-guide">
+              <p class="anna-guide-hello">你好，我是 Anna</p>
+              <p class="anna-guide-body">我可以帮你搜索日记、回顾过去的记录、整理重要时刻，以及将你的想法转化为文字。</p>
+            </div>
+          </sc-if>
           <sc-if value="{{showAnnaPrompts}}" hint-placeholder-val="{{ true }}">
           <div style="flex-grow: 1;"></div>
           <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 6px;">
@@ -3095,6 +3445,12 @@ function resolveEntryFace(entry) {
   var meta = FACE_META[label] || FACE_META['一般'];
   return { label: label, src: meta.src, soft: meta.soft, color: meta.color };
 }
+function entryContentText(entry) {
+  var raw = String((entry && entry.text) || '');
+  var bits = [].concat((entry && entry.words) || [], (entry && entry.topics) || []);
+  if (bits.length && raw.trim() === bits.join(' · ')) return '';
+  return raw;
+}
 function entryTagChips(entry, face) {
   var soft = face.soft;
   var color = face.color;
@@ -3125,6 +3481,41 @@ function nowStamp(date) {
     day: (d.getMonth() + 1) + '月' + d.getDate() + '日 周' + weeks[d.getDay()],
     time: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')
   };
+}
+function pad2(n) { return String(n).padStart(2, '0'); }
+function dateKeyOf(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function entryDateKey(entry) {
+  var m = /(\d+)月(\d+)日/.exec((entry && entry.day) || '');
+  if (!m) {
+    var c = entry && entry.createdAt ? new Date(entry.createdAt) : null;
+    return c && !isNaN(c.getTime()) ? dateKeyOf(c) : '';
+  }
+  var month = Number(m[1]), day = Number(m[2]);
+  var now = new Date();
+  var year = now.getFullYear();
+  if (new Date(year, month - 1, day) > now) year -= 1;
+  return year + '-' + pad2(month) + '-' + pad2(day);
+}
+function parseDateKey(k) {
+  var p = String(k || '').split('-');
+  return new Date(Number(p[0]), Number(p[1] || 1) - 1, Number(p[2] || 1));
+}
+function weekStartKey(d) {
+  var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - (x.getDay() + 6) % 7);
+  return dateKeyOf(x);
+}
+function journalRange(state) {
+  var now = new Date();
+  if (state && state.rangeMode === 'month') {
+    var ym = state.rangeMonth || dateKeyOf(now).slice(0, 7);
+    var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
+    return { mode: 'month', ym: ym, start: ym + '-01', end: ym + '-' + pad2(new Date(y, m, 0).getDate()) };
+  }
+  var ws = (state && state.rangeWeek) || weekStartKey(now);
+  var e = parseDateKey(ws);
+  e.setDate(e.getDate() + 6);
+  return { mode: 'week', start: ws, end: dateKeyOf(e) };
 }
 function formatDiaryTime(date) {
   var s = nowStamp(date);
@@ -3840,7 +4231,7 @@ DC_PAGES["Journal"] = class extends DCLogic {
 constructor(props) {
   super(props);
   var mobileFirst = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-  this.state = { anna: !mobileFirst, annaChat: AnnaIM.getActiveMessages('diary'), annaDraft: '', annaSessionsOpen: false, annaSessionTick: 0, sel: 0, mode: 'list', listFilter: 'all', listVisible: 10, listLoading: false, editDraftText: null, editDraftSel: null, qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, sendCounselorOpen: false, voiceMode: 'idle' };
+  this.state = { anna: !mobileFirst, annaChat: AnnaIM.getActiveMessages('diary'), annaDraft: '', annaSessionsOpen: false, annaSessionTick: 0, sel: 0, mode: 'list', listFilter: 'all', rangeMode: 'week', rangeWeek: '', rangeMonth: '', calOpen: false, calMonth: '', calYear: 0, listVisible: 10, listLoading: false, editDraftText: null, editDraftSel: null, qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, qInline: false, qPicker: '', qTagsLocked: false, sendCounselorOpen: false, voiceMode: 'idle' };
 }
 countListTotal() {
   var filter = this.state.listFilter || 'all';
@@ -3850,11 +4241,18 @@ countListTotal() {
   if (filter === 'trash') {
     return ProtoStore.getDeleted().length;
   }
+  var v111 = typeof window.isProtoVersion === 'function' && window.isProtoVersion('1.1.1');
+  var range = journalRange(this.state);
   return ProtoStore.getEntries().filter(function (r) {
     var src = r.source === 'write' ? 'write' : 'mood';
     if (filter === 'mood' && src !== 'mood') return false;
     if (filter === 'write' && src !== 'write') return false;
     if (filter === 'marked' && (!r.marked || r.sentToCounselor)) return false;
+    if (v111 && filter === 'all') {
+      if (src === 'write') return false;
+      var k = entryDateKey(r);
+      if (k < range.start || k > range.end) return false;
+    }
     return true;
   }).length;
 }
@@ -3943,6 +4341,46 @@ var wordsNow = (st.qWords || []).slice();
 var topicsNow = (st.qTopics || []).slice();
 var canNext = step === 0 ? fi >= 0 : step === 1 ? wordsNow.length > 0 : step === 2 ? topicsNow.length > 0 : false;
 var summary = wordsNow.map(function (w) { return { label: w, bg: moodSoft, fg: '#191919' }; }).concat(topicsNow.map(function (t) { return { label: t, bg: moodSoft, fg: moodColor }; }));
+var inlineWords = wordsNow.map(function (w) { return { label: w, bg: '#FFFFFF', fg: '#191919' }; });
+var inlineTopics = topicsNow.map(function (t) {
+  var hit = TOPICS.filter(function (x) { return x[0] === t; })[0];
+  return { label: t, bg: '#FFFFFF', fg: moodColor, icon: hit ? hit[1] : '', hasIcon: !!hit };
+});
+var v111 = typeof window.isProtoVersion === 'function' && window.isProtoVersion('1.1.1');
+var inlineTags = v111 && !!st.qInline && step === 3;
+var picker = inlineTags ? (st.qPicker || '') : '';
+var canFinish = !v111 || !!String(st.qText || '').trim() || (fi >= 0 && wordsNow.length > 0 && topicsNow.length > 0);
+function togglePicker(name) {
+  if (self.state.qTagsLocked) return;
+  self.setState({ qPicker: self.state.qPicker === name ? '' : name });
+}
+function finishQuick() {
+  if (!canFinish) return;
+  var face = fi >= 0 ? FACES[fi] : null;
+  var mood = face ? (FACE_TO_MOOD[face.label] || face.label) : '平静';
+  var words = (st.qWords || []).slice();
+  var topics = (st.qTopics || []).slice();
+  var bits = [].concat(words, topics);
+  var text = st.qText || '';
+  if (!text && bits.length && !v111) text = bits.join(' · ');
+  var stamp = nowStamp();
+  ProtoStore.addEntry({
+    id: uid('mood'), source: 'mood', day: stamp.day, time: stamp.time, mood: mood,
+    face: face ? face.label : '',
+    title: '', text: text, marked: !!st.qMarked, photo: !!st.qPhoto, photoSrc: st.qPhoto || '', anna: '', people: [],
+    words: words, topics: topics
+  });
+  if (typeof VoiceRec !== 'undefined') VoiceRec.abort();
+  self.setState({ qStep: 4, sel: 0, mode: 'list', rangeWeek: '', rangeMonth: '', calOpen: false, qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, qInline: false, qPicker: '', qTagsLocked: false, voiceMode: 'idle' });
+}
+function optionStyle(on, accentFg) {
+  return {
+    pressed: on ? 'true' : 'false',
+    bg: on ? moodSoft : '#FFFFFF',
+    fg: on ? (accentFg || '#191919') : '#3D4258',
+    border: on ? moodColor : 'rgba(23,29,51,0.10)'
+  };
+}
 return {
   qIs0: step === 0, qIs1: step === 1, qIs2: step === 2, qIs3: step === 3, qIs4: step === 4,
   qStepLabel: step < 4 ? '第 ' + (step + 1) + ' 步，共 4 步' : '已完成',
@@ -3955,8 +4393,79 @@ return {
   },
   qReset: function () {
     if (typeof VoiceRec !== 'undefined') VoiceRec.abort();
-    self.setState({ qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, voiceMode: 'idle' });
+    self.setState({ qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, qInline: false, qPicker: '', qTagsLocked: false, voiceMode: 'idle' });
   },
+  qShowQuickEntry: v111 && step === 0,
+  qOpenCompose: function () {
+    self.setState({ qStep: 3, qFace: -1, qWords: [], qTopics: [], qExpanded: true, qInline: true, qPicker: '', qTagsLocked: false, qCustomWord: '', qCustomTopic: '' });
+    setTimeout(function () {
+      var ta = document.getElementById('web-quick');
+      if (ta && ta.focus) ta.focus({ preventScroll: true });
+    }, 30);
+  },
+  qClassicTags: !inlineTags,
+  qInlineTags: inlineTags,
+  qNoFace: !f,
+  qSummaryWords: inlineWords,
+  qSummaryTopics: inlineTopics,
+  qPickerFaces: picker === 'face',
+  qPickerWords: picker === 'words' && !!f,
+  qPickerTopics: picker === 'topics' && wordsNow.length > 0,
+  qFacePickerOpen: picker === 'face' ? 'true' : 'false',
+  qFaceEditable: !st.qTagsLocked,
+  qFaceLocked: !!st.qTagsLocked,
+  qToggleFacePicker: function () { togglePicker('face'); },
+  qInlineWordsOff: wordsNow.length || customWord ? 'false' : 'true',
+  qInlineTopicsOff: topicsNow.length || customTopic ? 'false' : 'true',
+  qInlineBackToFace: function () { self.setState({ qPicker: 'face' }); },
+  qInlineToTopics: function () {
+    var patch = commitWordPatch(self.state, self.state.qCustomWord);
+    var words = patch.qWords || self.state.qWords || [];
+    if (words.length) patch.qPicker = 'topics';
+    self.setState(patch);
+  },
+  qInlineBackToWords: function () { self.setState({ qPicker: 'words' }); },
+  qInlineConfirm: function () {
+    var patch = commitTopicPatch(self.state, self.state.qCustomTopic);
+    var topics = patch.qTopics || self.state.qTopics || [];
+    if (topics.length) { patch.qPicker = ''; patch.qTagsLocked = true; }
+    self.setState(patch);
+    if (!topics.length) return;
+    setTimeout(function () {
+      var ta = document.getElementById('web-quick');
+      if (ta && ta.focus) ta.focus({ preventScroll: true });
+    }, 30);
+  },
+  qWordOptions: presetWords.map(function (w) {
+    return Object.assign({ label: w, pick: function () { toggle('qWords', w); } }, optionStyle(wordsNow.indexOf(w) >= 0));
+  }),
+  qSavedWordOptions: savedWords.map(function (w) {
+    return Object.assign({
+      label: w,
+      pick: function () { toggle('qWords', w); },
+      remove: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        ProtoStore.removeCustomMoodTag('words', w);
+        self.setState({ qWords: self.state.qWords.filter(function (x) { return x !== w; }) });
+      }
+    }, optionStyle(wordsNow.indexOf(w) >= 0));
+  }),
+  qTopicOptions: TOPICS.map(function (t) {
+    return Object.assign({ label: t[0], icon: t[1], pick: function () { toggle('qTopics', t[0]); } }, optionStyle(topicsNow.indexOf(t[0]) >= 0, moodColor));
+  }),
+  qSavedTopicOptions: savedTopics.map(function (t) {
+    return Object.assign({
+      label: t,
+      pick: function () { toggle('qTopics', t); },
+      remove: function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        ProtoStore.removeCustomMoodTag('topics', t);
+        self.setState({ qTopics: self.state.qTopics.filter(function (x) { return x !== t; }) });
+      }
+    }, optionStyle(topicsNow.indexOf(t) >= 0, moodColor));
+  }),
   qHasPhoto: !!st.qPhoto,
   qPhoto: st.qPhoto || '',
   qPhotoBtnBg: st.qPhoto ? 'rgba(98,139,219,0.12)' : 'transparent',
@@ -3990,7 +4499,23 @@ return {
   qMarkBorder: st.qMarked ? '#F3B7B5' : 'var(--jd-bk00-08)',
   qMarkFill: st.qMarked ? '#E59097' : 'none',
   qToggleMark: function () { self.setState({ qMarked: !self.state.qMarked }); },
-  qFaces: FACES.map(function (x, i) { var on = i === fi; return { label: x.label, color: x.color, src: x.src, pressed: on ? 'true' : 'false', pick: function () { self.setState({ qFace: i, qWords: [], qCustomWord: '' }); } }; }),
+  qFaces: FACES.map(function (x, i) {
+    var on = i === fi;
+    return {
+      label: x.label, color: x.color, src: x.src, pressed: on ? 'true' : 'false',
+      pick: function () {
+        if (v111) {
+          self.setState({ qFace: i, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qStep: 1, qExpanded: true, qInline: false, qPicker: '', qTagsLocked: false });
+          return;
+        }
+        self.setState({ qFace: i, qWords: [], qCustomWord: '' });
+      },
+      pickInline: function () {
+        if (self.state.qFace === i) { self.setState({ qPicker: 'words' }); return; }
+        self.setState({ qFace: i, qWords: [], qTopics: [], qCustomWord: '', qPicker: 'words' });
+      }
+    };
+  }),
   qHasFace: !!f, qFaceSrc: f ? f.src : '', qFaceLabel: f ? f.label : '',
   qWordsPrompt: !f ? '怎么描述你的心情呢？' : f.v > 0 ? '不错哦，怎么描述你的心情呢？' : f.v < 0 ? '辛苦了，怎么描述你的心情呢？' : '嗯，怎么描述你此刻的心情呢？',
   qWords: presetWords.map(function (w) {
@@ -4060,25 +4585,14 @@ return {
   qCtBorder: customTopic ? moodColor : 'rgba(0,0,0,0.08)',
   qSummary: summary,
   qText: st.qText, qCount: st.qText.length,
-  qOnText: function (e) { self.setState({ qText: String(e.target.value).slice(0, 800) }); },
-  qFinish: function () {
-    var face = fi >= 0 ? FACES[fi] : null;
-    var mood = face ? (FACE_TO_MOOD[face.label] || face.label) : '平静';
-    var words = (st.qWords || []).slice();
-    var topics = (st.qTopics || []).slice();
-    var bits = [].concat(words, topics);
-    var text = st.qText || '';
-    if (!text && bits.length) text = bits.join(' · ');
-    var stamp = nowStamp();
-    ProtoStore.addEntry({
-      id: uid('mood'), source: 'mood', day: stamp.day, time: stamp.time, mood: mood,
-      face: face ? face.label : '',
-      title: '', text: text, marked: !!st.qMarked, photo: !!st.qPhoto, photoSrc: st.qPhoto || '', anna: '', people: [],
-      words: words, topics: topics
-    });
-    if (typeof VoiceRec !== 'undefined') VoiceRec.abort();
-    self.setState({ qStep: 4, sel: 0, mode: 'list', qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, voiceMode: 'idle' });
+  qTextMax: v111 ? '' : '800',
+  qCountSuffix: v111 ? ' 字' : '/800',
+  qOnText: function (e) {
+    var val = String(e.target.value);
+    self.setState({ qText: v111 ? val : val.slice(0, 800) });
   },
+  qFinish: finishQuick,
+  qFinishOff: canFinish ? 'false' : 'true',
   voiceIdle: (st.voiceMode || 'idle') === 'idle',
   voiceRecording: (st.voiceMode || 'idle') === 'recording',
   voiceReview: (st.voiceMode || 'idle') === 'review',
@@ -4111,21 +4625,31 @@ return {
     }
     var cur = String(self.state.qText || '');
     var next = cur ? (cur.replace(/\s+$/, '') + '\n' + text) : text;
-    if (next.length > 800) next = next.slice(0, 800);
+    if (!v111 && next.length > 800) next = next.slice(0, 800);
     self.setState({ qText: next, voiceMode: 'idle' });
   },
-  qShowNav: step < 3, qShowBack: step > 0 && step < 3,
+  qShowNav: v111 ? (step > 0 && step < 3) : step < 3, qShowBack: step > 0 && step < 3,
   qNextDisabled: canNext ? 'false' : 'true', qNextBg: canNext ? '#171D33' : 'rgba(153,153,153,0.3)',
   qNext: function () {
     if (!canNext) return;
-    self.setState({ qStep: step + 1, qExpanded: true, qCustomWord: '', qCustomTopic: '' });
+    self.setState({ qStep: step + 1, qExpanded: true, qInline: false, qPicker: '', qCustomWord: '', qCustomTopic: '' });
   },
-  qBack: function () { self.setState({ qStep: Math.max(0, step - 1) }); },
+  qBack: function () {
+    var prev = Math.max(0, step - 1);
+    if (v111 && prev === 0) {
+      if (typeof VoiceRec !== 'undefined') VoiceRec.abort();
+      self.setState({ qStep: 0, qFace: -1, qWords: [], qTopics: [], qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false, qExpanded: false, qInline: false, qPicker: '', qTagsLocked: false, voiceMode: 'idle' });
+      return;
+    }
+    self.setState({ qStep: prev });
+  },
   qFlowActive: !!st.qExpanded && step < 4,
   showDiaryList: !(!!st.qExpanded && step < 4),
-  qStep0Gap: !!st.qExpanded ? '40px' : '8px',
+  qStep0Gap: !!st.qExpanded ? '40px' : (v111 ? '20px' : '8px'),
+  qCardClass: v111 && step === 0 && !st.qExpanded ? 'mood-card-roomy' : '',
   // 仅心情录入全屏态锁 page-center；编辑详情需由 page-center 滚动（Anna 开着时也不能 hidden）
-  qCenterStyle: (!!st.qExpanded && step < 4) ? 'overflow: hidden;' : '',
+  qCenterClass: 'journal-center' + ((!!st.qExpanded && step < 4) ? ' is-compose-fill' : ''),
+  qCenterStyle: '',
   qCardStyle: !!st.qExpanded && step < 4
     ? 'flex: 1; min-height: 0; height: 100%; overflow: auto; box-sizing: border-box;'
     : 'flex: 0 0 auto;'
@@ -4136,6 +4660,8 @@ var M = MOOD_STYLE;
 var raw = ProtoStore.getEntries();
 var self = this;
 var filter = this.state.listFilter || 'all';
+var v111 = typeof window.isProtoVersion === 'function' && window.isProtoVersion('1.1.1');
+var range = journalRange(this.state);
 var sel = Math.min(this.state.sel, Math.max(0, raw.length - 1));
 if (sel !== this.state.sel && raw.length) this.state.sel = sel;
 var entries = raw.map(function (r, i) {
@@ -4144,18 +4670,26 @@ var entries = raw.map(function (r, i) {
   if (filter === 'write' && src !== 'write') return null;
   if (filter === 'marked' && (!r.marked || r.sentToCounselor)) return null;
   if (filter === 'anna' || filter === 'trash') return null;
+  if (v111 && filter === 'all') {
+    if (src === 'write') return null;
+    var dk = entryDateKey(r);
+    if (dk < range.start || dk > range.end) return null;
+  }
   var m = moodMeta(r.mood);
-  var body = r.text || '';
   var face = resolveEntryFace(r);
+  var showFace = src === 'mood' && (!v111 || !!r.face);
+  var body = (v111 && src === 'mood') ? entryContentText(r) : (r.text || '');
   var titleText = String(r.title || '').trim();
   var bodyText = htmlToPlain(body).replace(/\s+/g, ' ').trim();
   var hasTitle = !!titleText;
   if (!titleText) titleText = '无标题';
   var len = bodyText.replace(/\s/g, '').length;
   if (src === 'write' && hasTitle) len = Math.max(len, String(r.title).replace(/\s/g, '').length);
+  var contentOnly = v111 && src === 'mood' && !showFace;
   return {
     day: r.day, time: r.time, mood: r.mood, bg: m.bg, fg: m.fg,
-    isMood: src === 'mood',
+    isMood: showFace,
+    showBody: !v111 || src === 'write' || !!bodyText,
     isWrite: src === 'write',
     faceSrc: face.src,
     faceLabel: face.label,
@@ -4163,7 +4697,9 @@ var entries = raw.map(function (r, i) {
     titleLine: titleText,
     titleColor: hasTitle ? '#191919' : '#9AA0B4',
     bodyLine: bodyText || (src === 'mood' ? '只记了心情' : '暂无正文'),
-    bodyColor: bodyText ? '#808080' : '#9AA0B4',
+    bodyColor: contentOnly ? '#191919' : (bodyText ? '#808080' : '#9AA0B4'),
+    bodySize: contentOnly ? '14px' : '13px',
+    bodyWeight: contentOnly ? '500' : '400',
     words: len ? len + ' 字' : '—',
     marked: !!r.marked && !r.sentToCounselor,
     showMarked: !!r.marked && !r.sentToCounselor,
@@ -4198,7 +4734,7 @@ var entries = raw.map(function (r, i) {
         location.hash = 'NewJournal';
         return;
       }
-      self.setState({ sel: i, mode: 'edit', editDraftText: r.text || '', editDraftSel: i });
+      self.setState({ sel: i, mode: 'edit', editDraftText: (v111 && src === 'mood') ? entryContentText(r) : (r.text || ''), editDraftSel: i });
     }
   };
 }).filter(Boolean);
@@ -4206,9 +4742,10 @@ var empty = { day: '暂无日记', time: '', mood: '平静', text: '', title: ''
 var s = raw[sel] || empty; var sm = moodMeta(s.mood);
 var selFace = resolveEntryFace(s);
 var selTags = entryTagChips(s, selFace);
+var selTextRaw = (v111 && s.source !== 'write') ? entryContentText(s) : (s.text || '');
 var edText = (this.state.mode === 'edit' && this.state.editDraftSel === sel && this.state.editDraftText != null)
   ? String(this.state.editDraftText)
-  : (s.text || '');
+  : selTextRaw;
 var ed = {
   listMode: this.state.mode !== 'edit' || !raw.length, editMode: this.state.mode === 'edit' && !!raw.length,
   backToList: function () {
@@ -4222,7 +4759,7 @@ var ed = {
     }
     var text = self.state.editDraftSel === sel && self.state.editDraftText != null
       ? String(self.state.editDraftText)
-      : String(s.text || '');
+      : selTextRaw;
     ProtoStore.updateEntryAt(sel, { text: text });
     if (s.source === 'write') ProtoStore.setWriteDraft({ body: text });
     self.setState({ mode: 'list', editDraftText: null, editDraftSel: null });
@@ -4233,7 +4770,7 @@ var ed = {
     self.setState({ mode: 'list', sel: 0, listFilter: 'all', editDraftText: null, editDraftSel: null });
   },
   selDay: s.day, selTime: s.time,
-  selIsMood: s.source !== 'write',
+  selIsMood: s.source !== 'write' && (!v111 || !!s.face),
   selFaceSrc: selFace.src,
   selFaceLabel: selFace.label,
   selTags: selTags,
@@ -4263,6 +4800,122 @@ var filterTabs = [
     pick: function () { selfJournal.setState({ listFilter: t.key, mode: 'list', listVisible: 10, listLoading: false }); }
   };
 });
+var entryDays = {};
+raw.forEach(function (r) {
+  if (r.source === 'write') return;
+  var k = entryDateKey(r);
+  if (k) entryDays[k] = true;
+});
+var entryMonths = {};
+Object.keys(entryDays).forEach(function (k) { entryMonths[k.slice(0, 7)] = true; });
+var now = new Date();
+var todayKey = dateKeyOf(now);
+var thisWeek = weekStartKey(now);
+var thisMonth = todayKey.slice(0, 7);
+var isMonthMode = range.mode === 'month';
+function mdLabel(key) { return Number(key.slice(5, 7)) + '月' + Number(key.slice(8, 10)) + '日'; }
+var rangeLabel = isMonthMode
+  ? Number(range.ym.slice(0, 4)) + '年' + Number(range.ym.slice(5, 7)) + '月'
+  : (range.start.slice(0, 4) !== todayKey.slice(0, 4) ? range.start.slice(0, 4) + '年' : '') + mdLabel(range.start) + ' – ' + mdLabel(range.end);
+function applyRange(patch) {
+  selfJournal.setState(Object.assign({ calOpen: false, mode: 'list', listVisible: 10, listLoading: false }, patch));
+}
+var calMonth = this.state.calMonth || range.start.slice(0, 7);
+var calY = Number(calMonth.slice(0, 4)), calM = Number(calMonth.slice(5, 7));
+var calWeeks = [];
+var cursor = parseDateKey(weekStartKey(new Date(calY, calM - 1, 1)));
+var monthEnd = new Date(calY, calM, 0);
+while (cursor <= monthEnd) {
+  (function (ws) {
+    var days = [];
+    var d = parseDateKey(ws);
+    for (var i = 0; i < 7; i++) {
+      var key = dateKeyOf(d);
+      days.push({
+        label: String(d.getDate()),
+        cls: (d.getMonth() + 1 !== calM ? 'is-out ' : '') + (key === todayKey ? 'is-today ' : '') + (entryDays[key] ? 'has-entry' : '')
+      });
+      d.setDate(d.getDate() + 1);
+    }
+    var future = ws > thisWeek;
+    calWeeks.push({
+      days: days,
+      cls: (!isMonthMode && ws === range.start ? 'is-on ' : '') + (future ? 'is-future' : ''),
+      disabled: future ? 'true' : 'false',
+      pick: function () { if (!future) applyRange({ rangeWeek: ws }); }
+    });
+  })(dateKeyOf(cursor));
+  cursor.setDate(cursor.getDate() + 7);
+}
+var calYear = this.state.calYear || Number(range.start.slice(0, 4));
+var calMonths = [];
+for (var mi = 1; mi <= 12; mi++) {
+  (function (m) {
+    var ym = calYear + '-' + pad2(m);
+    var future = ym > thisMonth;
+    calMonths.push({
+      label: m + '月',
+      cls: (isMonthMode && ym === range.ym ? 'is-on ' : '') + (ym === thisMonth ? 'is-today ' : '') + (entryMonths[ym] ? 'has-entry ' : '') + (future ? 'is-future' : ''),
+      disabled: future ? 'true' : 'false',
+      pick: function () { if (!future) applyRange({ rangeMonth: ym }); }
+    });
+  })(mi);
+}
+function setRangeMode(mode) {
+  if (mode === range.mode) return;
+  if (mode === 'month') {
+    applyRange({ rangeMode: 'month', rangeMonth: thisMonth, calMonth: thisMonth, calYear: now.getFullYear() });
+    return;
+  }
+  applyRange({ rangeMode: 'week', rangeWeek: thisWeek, calMonth: thisMonth, calYear: now.getFullYear() });
+}
+var calVals = {
+  calOpen: !!this.state.calOpen,
+  calExpanded: this.state.calOpen ? 'true' : 'false',
+  rangeLabel: rangeLabel,
+  rangeIsWeek: !isMonthMode,
+  rangeIsMonth: isMonthMode,
+  rangeTabs: [{ key: 'week', label: '周' }, { key: 'month', label: '月' }].map(function (t) {
+    var on = range.mode === t.key;
+    return {
+      label: t.label,
+      on: on ? 'true' : 'false',
+      bg: on ? '#FFFFFF' : 'transparent',
+      fg: on ? '#191919' : '#808080',
+      weight: on ? '600' : '400',
+      shadow: on ? '0 1px 3px rgba(23,29,51,0.10)' : 'none',
+      pick: function () { setRangeMode(t.key); }
+    };
+  }),
+  calMonthLabel: calY + '年' + calM + '月',
+  calYearLabel: calYear + '年',
+  calCanNext: calMonth < thisMonth ? 'false' : 'true',
+  calCanNextYear: calYear < now.getFullYear() ? 'false' : 'true',
+  calWeekdays: ['一', '二', '三', '四', '五', '六', '日'].map(function (w) { return { label: w }; }),
+  calWeeks: calWeeks,
+  calMonths: calMonths,
+  calToggle: function () {
+    var open = !selfJournal.state.calOpen;
+    var patch = { calOpen: open };
+    if (open) {
+      patch.calMonth = range.start.slice(0, 7);
+      patch.calYear = Number(range.start.slice(0, 4));
+    }
+    selfJournal.setState(patch);
+  },
+  calClose: function () { selfJournal.setState({ calOpen: false }); },
+  calPrev: function () {
+    var d = new Date(calY, calM - 2, 1);
+    selfJournal.setState({ calMonth: d.getFullYear() + '-' + pad2(d.getMonth() + 1) });
+  },
+  calNext: function () {
+    if (calMonth >= thisMonth) return;
+    var d = new Date(calY, calM, 1);
+    selfJournal.setState({ calMonth: d.getFullYear() + '-' + pad2(d.getMonth() + 1) });
+  },
+  calPrevYear: function () { selfJournal.setState({ calYear: calYear - 1 }); },
+  calNextYear: function () { if (calYear < now.getFullYear()) selfJournal.setState({ calYear: calYear + 1 }); }
+};
 var isMarkedList = filter === 'marked';
 var isAnnaList = filter === 'anna';
 var isTrashList = filter === 'trash';
@@ -4369,7 +5022,7 @@ if (isAnnaList) {
 }
 var showAnnaReadDivider = annaUnreadNotes.length > 0 && annaReadNotes.length > 0;
 var visibleTrashItems = isTrashList ? visibleList : trashItems;
-return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
+return Object.assign(this.quickVals(), ed, stats, calVals, annaPanelVals(selfJournal, [
   '这周我写过哪些和工作有关的事？',
   '马克吐温最早的作品是什么？',
   '又委屈又生气的感觉，可以怎么形容？',
@@ -4428,7 +5081,8 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   isTrashList: isTrashList,
   showListBack: isMarkedList || isAnnaList || isTrashList,
   showMoodCard: !isMarkedList && !isAnnaList && !isTrashList,
-  showFilterTabs: !isMarkedList && !isAnnaList && !isTrashList,
+  showFilterTabs: !v111 && !isMarkedList && !isAnnaList && !isTrashList,
+  showCalFilter: v111 && !isMarkedList && !isAnnaList && !isTrashList,
   showDiaryTable: !isAnnaList && !isTrashList,
   listTitle: isTrashList ? '最近删除' : (isAnnaList ? 'Anna 的留言' : (isMarkedList ? '想带进咨询室' : '全部日记')),
   showListFooter: listTotal > 0,
@@ -4437,8 +5091,8 @@ return Object.assign(this.quickVals(), ed, stats, annaPanelVals(selfJournal, [
   listLoadingBusy: this.state.listLoading ? 'true' : 'false',
   listHasMoreAttr: hasMoreEntries ? 'true' : 'false',
   listMoreLabel: this.state.listLoading ? '加载中' : (hasMoreEntries ? '上拉加载更多' : '已经到底啦'),
-  listEmptyTitle: isTrashList ? '回收站是空的' : (isAnnaList ? '还没有 Anna 的留言' : (isMarkedList ? '还没有想带进咨询室的日记' : '这里还没有你的记录')),
-  listEmptyDesc: isTrashList ? '删除的日记会在这里保留 7 天，之后自动清除。' : (isAnnaList ? 'Anna 读过你的日记后，留言会出现在这里。' : (isMarkedList ? '在写日记时点亮书签，它们会出现在这里，方便你带去咨询。' : '记下此刻的心情，或写一篇长日记，关于你的故事就会从这里慢慢展开。')),
+  listEmptyTitle: isTrashList ? '回收站是空的' : (isAnnaList ? '还没有 Anna 的留言' : (isMarkedList ? '还没有想带进咨询室的日记' : (v111 ? (isMonthMode ? '这个月还没有日记' : '这一周还没有日记') : '这里还没有你的记录'))),
+  listEmptyDesc: isTrashList ? '删除的日记会在这里保留 7 天，之后自动清除。' : (isAnnaList ? 'Anna 读过你的日记后，留言会出现在这里。' : (isMarkedList ? '在写日记时点亮书签，它们会出现在这里，方便你带去咨询。' : (v111 ? '换个时间范围看看，或者记下此刻的心情。' : '记下此刻的心情，或写一篇长日记，关于你的故事就会从这里慢慢展开。'))),
   showSendCounselor: isMarkedList,
   sendCounselorOpen: !!this.state.sendCounselorOpen,
   sendCounselorDisabled: !entries.length ? 'true' : 'false',
@@ -4719,21 +5373,25 @@ function annaPanelVals(self, prompts, lane) {
     };
   });
   var annaMessages = mapAnnaMessages(chat);
-  var followQ = '';
-  for (var fi = chat.length - 1; fi >= 0; fi--) {
-    if (chat[fi] && chat[fi].role === 'user' && chat[fi].text) { followQ = chat[fi].text; break; }
-  }
-  for (var mi = annaMessages.length - 1; mi >= 0; mi--) {
-    if (!annaMessages[mi].isBubble || !annaMessages[mi].isAnna || !annaMessages[mi].text) continue;
-    annaMessages[mi].showFollow = true;
-    annaMessages[mi].follows = annaFollowUps(followQ, lane).map(function (label) {
-      return { label: label, pick: function () { send(label); } };
-    });
-    break;
+  var annaV111 = typeof window.isProtoVersion === 'function' && window.isProtoVersion('1.1.1');
+  if (!annaV111) {
+    var followQ = '';
+    for (var fi = chat.length - 1; fi >= 0; fi--) {
+      if (chat[fi] && chat[fi].role === 'user' && chat[fi].text) { followQ = chat[fi].text; break; }
+    }
+    for (var mi = annaMessages.length - 1; mi >= 0; mi--) {
+      if (!annaMessages[mi].isBubble || !annaMessages[mi].isAnna || !annaMessages[mi].text) continue;
+      annaMessages[mi].showFollow = true;
+      annaMessages[mi].follows = annaFollowUps(followQ, lane).map(function (label) {
+        return { label: label, pick: function () { send(label); } };
+      });
+      break;
+    }
   }
   return {
     hasAnnaChat: chat.length > 0,
-    showAnnaPrompts: chat.length === 0,
+    showAnnaPrompts: chat.length === 0 && !annaV111,
+    showAnnaGuide: chat.length === 0 && annaV111,
     annaMessages: annaMessages,
     annaAsks: (prompts || []).map(function (label) {
       return { label: label, pick: function () { send(label); } };
@@ -4750,7 +5408,11 @@ function annaPanelVals(self, prompts, lane) {
     annaSendBg: canSend ? 'url("assets/send-btn-bg.png?v=1") center / cover no-repeat' : '#E4E6EE',
     annaSendFg: canSend ? '#191919' : '#808080',
     annaSessionsOpen: sessionsOpen,
-    showAnnaHeaderNew: !sessionsOpen,
+    showAnnaHeaderNew: !sessionsOpen && !annaV111,
+    showAnnaHeaderPencil: !sessionsOpen && annaV111,
+    showAnnaRole: annaV111,
+    showAnnaPlusIcon: !annaV111,
+    showAnnaPencilIcon: annaV111,
     annaSessionsExpanded: sessionsOpen ? 'true' : 'false',
     annaPanelMod: sessionsOpen ? 'is-sessions-open' : '',
     annaShellMod: sessionsOpen ? 'is-sessions-open' : '',
@@ -6123,6 +6785,57 @@ return Object.assign({}, stats, {
 };
 
 (function () {
+  var PROTO_VER_KEY = 'proto-version';
+  var PROTO_VERS = ['1.1.0', '1.1.1'];
+  function readProtoVersion() {
+    try {
+      var q = new URLSearchParams(location.search).get('v');
+      if (PROTO_VERS.indexOf(q) >= 0) return q;
+      var stored = localStorage.getItem(PROTO_VER_KEY);
+      if (PROTO_VERS.indexOf(stored) >= 0) return stored;
+    } catch (e) {}
+    return '1.1.1';
+  }
+  var protoVersion = readProtoVersion();
+  function isProtoVersion(v) { return protoVersion === v; }
+  window.protoVersion = function () { return protoVersion; };
+  window.isProtoVersion = isProtoVersion;
+  function syncProtoVersionUi() {
+    document.body.setAttribute('data-proto-ver', protoVersion);
+    document.body.classList.toggle('proto-ver-1-1-0', protoVersion === '1.1.0');
+    document.body.classList.toggle('proto-ver-1-1-1', protoVersion === '1.1.1');
+    var tabs = document.querySelectorAll('#proto-versions button');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-pressed', tabs[i].dataset.ver === protoVersion ? 'true' : 'false');
+    }
+  }
+  function applyProtoVersion(ver, silent) {
+    protoVersion = PROTO_VERS.indexOf(ver) >= 0 ? ver : '1.1.1';
+    try { localStorage.setItem(PROTO_VER_KEY, protoVersion); } catch (e) {}
+    syncProtoVersionUi();
+    if (!silent && current) dcRender();
+  }
+  function syncProtoVersionPos() {
+    var el = document.getElementById('proto-versions');
+    if (!el) return;
+    var isWrite = current === 'NewJournal' || current === 'NewJournalAnna';
+    var mobile = window.matchMedia('(max-width: 767px)').matches;
+    document.body.classList.toggle('proto-ver-write', !!isWrite);
+    if (isWrite || mobile) {
+      el.style.left = '';
+      el.style.top = '';
+      el.style.transform = '';
+      return;
+    }
+    var toggle = document.getElementById('side-menu-toggle');
+    var left = 16;
+    if (toggle && !toggle.hidden) left = Math.round(toggle.getBoundingClientRect().right + 8);
+    else if (window.matchMedia('(max-width: 767px)').matches) left = 12;
+    el.style.left = left + 'px';
+    el.style.top = '';
+    el.style.transform = 'none';
+  }
+  syncProtoVersionUi();
   var NAMES = [["Journal", "全部日记"], ["NewJournal", "写长日记"], ["Insight", "日日变更好"], ["Lifescript", "人生脚本"]];
   var PAGE_LABELS = { Journal: '全部日记', NewJournal: '写长日记', Insight: '日日变更好', Lifescript: '人生脚本' };
   var ROUTE_ALIASES = {
@@ -6241,6 +6954,25 @@ return Object.assign({}, stats, {
   }
 
   var PRIMARY_PAGES = { Journal: 1, Insight: 1, Lifescript: 1 };
+  function parkAnnaSummon() {
+    var btn = document.getElementById('anna-summon');
+    var nc = document.getElementById('nav-center');
+    if (btn && nc && btn.parentNode !== nc) nc.appendChild(btn);
+  }
+  function placeAnnaSummon() {
+    var btn = document.getElementById('anna-summon');
+    var nc = document.getElementById('nav-center');
+    if (!btn || !nc) return;
+    if (isProtoVersion('1.1.1')) {
+      var topbar = mount.querySelector('.page-topbar');
+      var consult = topbar && topbar.querySelector('.topbar-consult');
+      if (topbar && consult) {
+        if (btn.parentNode !== topbar || btn.nextElementSibling !== consult) topbar.insertBefore(btn, consult);
+        return;
+      }
+    }
+    if (btn.parentNode !== nc) nc.appendChild(btn);
+  }
   function mountSharedChrome(vals) {
     if (!PRIMARY_PAGES[current]) return;
     var topSlot = mount.querySelector('[data-page-topbar]');
@@ -6302,8 +7034,10 @@ return Object.assign({}, stats, {
     var scrollY = scroller ? scroller.scrollTop : (window.scrollY || 0);
     var frag = document.createDocumentFragment();
     renderChildren(document.getElementById('tpl-' + current).content, frag, {}, vals);
+    parkAnnaSummon();
     mount.replaceChildren(frag);
     mountSharedChrome(vals);
+    placeAnnaSummon();
     if (path || activeId) {
       var again = (activeId && mount.querySelector('#' + activeId)) || (path ? byPath(mount, path) : null);
       if (again && again.focus) {
@@ -6322,6 +7056,7 @@ return Object.assign({}, stats, {
     document.body.classList.toggle('layout-stack-side', isMobileLayout() && current === 'Insight');
     syncAnnaSummon(inst);
     syncSideNavToggle();
+    syncProtoVersionPos();
     syncLayoutScrim();
     requestAnimationFrame(function () {
       if (syncPreferCenter()) return;
@@ -6394,7 +7129,7 @@ return Object.assign({}, stats, {
       mode: 'list', listFilter: 'all',
       qStep: 0, qFace: -1, qWords: [], qTopics: [],
       qCustomWord: '', qCustomTopic: '', qText: '', qPhoto: '', qMarked: false,
-      qExpanded: true
+      qExpanded: true, qInline: false, qPicker: '', qTagsLocked: false
     }, { silent: true });
     if (location.hash.slice(1) === 'Journal') dcRender();
     else location.hash = 'Journal';
@@ -6472,6 +7207,14 @@ return Object.assign({}, stats, {
   });
   window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
 
+  var verBox = document.getElementById('proto-versions');
+  if (verBox) {
+    verBox.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-ver]') : null;
+      if (!btn || !verBox.contains(btn)) return;
+      applyProtoVersion(btn.dataset.ver);
+    });
+  }
   var sw = document.getElementById('switcher');
   NAMES.forEach(function (n) {
     var b = document.createElement('button');
@@ -6619,7 +7362,7 @@ return Object.assign({}, stats, {
     var nc = document.getElementById('nav-center');
     if (!switcher || !nc) return;
     var isWrite = current === 'NewJournal' || current === 'NewJournalAnna';
-    if (isWrite || isMobileLayout()) {
+    if (isWrite || isMobileLayout() || isProtoVersion('1.1.1')) {
       switcher.hidden = true;
       return;
     }
@@ -6629,6 +7372,8 @@ return Object.assign({}, stats, {
     var rightPad = 24;
     var toggle = document.getElementById('side-menu-toggle');
     if (toggle && !toggle.hidden) leftPad = Math.max(leftPad, toggle.getBoundingClientRect().right + 12);
+    var verTabs = document.getElementById('proto-versions');
+    if (verTabs) leftPad = Math.max(leftPad, verTabs.getBoundingClientRect().right + 12);
     var annaBtn = document.getElementById('anna-summon');
     if (annaBtn && !annaBtn.hidden) {
       rightPad = Math.max(rightPad, window.innerWidth - annaBtn.getBoundingClientRect().left + 12);
@@ -6701,6 +7446,7 @@ return Object.assign({}, stats, {
       clearSideNavExpanding();
     }
     syncSideNavToggle();
+    syncProtoVersionPos();
     syncLayoutScrim();
     syncPreferCenter();
     syncSwitcherFit();
@@ -6713,9 +7459,10 @@ return Object.assign({}, stats, {
     var switcher = document.getElementById('switcher');
     var isWrite = current === 'NewJournal' || current === 'NewJournalAnna';
     var mobile = isMobileLayout();
-    if (switcher) switcher.hidden = isWrite || mobile;
+    if (switcher) switcher.hidden = isWrite || mobile || isProtoVersion('1.1.1');
     var nc = document.getElementById('nav-center');
-    if (nc) nc.hidden = isWrite;
+    if (nc) nc.hidden = isWrite || isProtoVersion('1.1.1');
+    placeAnnaSummon();
     if (!annaBtn) {
       syncSwitcherFit();
       return;
@@ -6801,8 +7548,9 @@ return Object.assign({}, stats, {
     var switcher = document.getElementById('switcher');
     var tabBarHidden = !switcher || switcher.hidden || getComputedStyle(switcher).display === 'none';
     var alreadyIcon = document.body.classList.contains('side-nav-collapsed');
-    // tab bar 已收起且侧栏已是 icon：保持收起/隐藏，不要先展开再收起
-    if (tabBarHidden && alreadyIcon) {
+    // 仅在 1.1.0 因空间不够收起顶部 tab 时，保持侧栏 icon，避免先展开再收起。
+    // 1.1.1 本身不显示顶部页面 tab，不能把这次隐藏当成“空间不够”。
+    if (!isProtoVersion('1.1.1') && tabBarHidden && alreadyIcon) {
       clearSideNavExpanding();
       localStorage.setItem(SIDE_NAV_KEY, '1');
       syncSideNavToggle();
@@ -7096,8 +7844,10 @@ return Object.assign({}, stats, {
       else {
         syncPreferCenter();
         syncSideNavToggle();
+        syncProtoVersionPos();
         syncLayoutScrim();
       }
+      syncProtoVersionPos();
       syncSwitcherFit();
       syncRecCardNarrow();
       syncLayoutScrim();
@@ -7252,6 +8002,7 @@ return Object.assign({}, stats, {
   });
 
   show(location.hash.slice(1) || NAMES[0][0]);
+  syncProtoVersionPos();
 })();
 
 </script>
