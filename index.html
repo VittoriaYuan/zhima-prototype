@@ -689,15 +689,6 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
     top:max(10px,env(safe-area-inset-top));
     width:40px;height:40px;z-index:75
   }
-  #proto-versions,
-  body.proto-ver-write #proto-versions{
-    top:calc(max(10px,env(safe-area-inset-top)) + 48px);
-    left:50%;
-    transform:translateX(-50%)
-  }
-  body.proto-ver-write #proto-versions{
-    top:calc(max(10px,env(safe-area-inset-top)) + 84px)
-  }
   .page-topbar{
     padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(56px,calc(12px + env(safe-area-inset-left) + 44px));
     height:auto;min-height:calc(40px + max(10px,env(safe-area-inset-top)));
@@ -719,7 +710,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
 
   .page-body{position:relative}
   .page-center{
-    padding:calc(96px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))!important;
+    padding:calc(56px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))!important;
     width:100%;
   }
 
@@ -990,7 +981,7 @@ body.prefer-center:not(.layout-mobile) .anna-panel>section{
   }
   .lw-toolbar>span[style*="width: 1px"]{align-self:center}
   .write-shell .write-center{
-    padding:52px 12px 24px!important;
+    padding:8px 12px 24px!important;
     display:flex;flex-direction:column;align-items:stretch;height:100%;min-height:0;box-sizing:border-box;overflow:hidden
   }
   .write-shell .lw-write-stack{
@@ -6821,19 +6812,71 @@ return Object.assign({}, stats, {
     var isWrite = current === 'NewJournal' || current === 'NewJournalAnna';
     var mobile = window.matchMedia('(max-width: 767px)').matches;
     document.body.classList.toggle('proto-ver-write', !!isWrite);
-    if (isWrite || mobile) {
-      el.style.left = '';
-      el.style.top = '';
-      el.style.transform = '';
+    el.style.left = '';
+    el.style.top = '';
+    el.style.right = '';
+    el.style.bottom = '';
+    el.style.transform = '';
+    if (!mobile && !isWrite) {
+      var deskToggle = document.getElementById('side-menu-toggle');
+      var deskLeft = 16;
+      if (deskToggle && !deskToggle.hidden) deskLeft = Math.round(deskToggle.getBoundingClientRect().right + 8);
+      el.style.left = deskLeft + 'px';
+      el.style.transform = 'none';
       return;
     }
+    var tabW = el.offsetWidth || 108;
+    var tabH = el.offsetHeight || 36;
+    var leftMin = 12;
+    var rightMax = window.innerWidth - 12;
+    var top = 12;
     var toggle = document.getElementById('side-menu-toggle');
-    var left = 16;
-    if (toggle && !toggle.hidden) left = Math.round(toggle.getBoundingClientRect().right + 8);
-    else if (window.matchMedia('(max-width: 767px)').matches) left = 12;
-    el.style.left = left + 'px';
-    el.style.top = '';
-    el.style.transform = 'none';
+    if (mobile && toggle && !toggle.hidden) {
+      var toggleBox = toggle.getBoundingClientRect();
+      leftMin = Math.round(toggleBox.right + 8);
+      top = Math.round(toggleBox.top + (toggleBox.height - tabH) / 2);
+    }
+    var bars = [document.querySelector(isWrite ? '.write-topbar' : '.page-topbar'), document.getElementById('nav-center')];
+    for (var b = 0; b < bars.length; b++) {
+      var bar = bars[b];
+      if (!bar || bar.hidden) continue;
+      var nodes = bar.querySelectorAll('button, a');
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].hidden) continue;
+        var box = nodes[i].getBoundingClientRect();
+        if (!box.width || !box.height) continue;
+        if (box.left > leftMin) rightMax = Math.min(rightMax, Math.round(box.left - 8));
+        else leftMin = Math.max(leftMin, Math.round(box.right + 8));
+      }
+    }
+    if (rightMax - leftMin >= tabW) {
+      el.style.left = Math.round(leftMin + (rightMax - leftMin - tabW) / 2) + 'px';
+      el.style.top = Math.max(8, top) + 'px';
+      el.style.transform = 'none';
+      return;
+    }
+    if (isWrite && mobile) {
+      var sync = document.getElementById('lw-sync-status');
+      if (sync) {
+        var syncBox = sync.getBoundingClientRect();
+        var textRight = syncBox.left;
+        if (sync.firstChild) {
+          var range = document.createRange();
+          range.selectNodeContents(sync);
+          textRight = range.getBoundingClientRect().right;
+        }
+        if (window.innerWidth - 12 - tabW >= textRight + 8) {
+          el.style.left = Math.round(window.innerWidth - 12 - tabW) + 'px';
+          el.style.top = Math.round(syncBox.top + (syncBox.height - tabH) / 2) + 'px';
+          el.style.transform = 'none';
+          return;
+        }
+      }
+    }
+    el.style.left = '50%';
+    el.style.top = 'auto';
+    el.style.bottom = 'calc(16px + env(safe-area-inset-bottom))';
+    el.style.transform = 'translateX(-50%)';
   }
   syncProtoVersionUi();
   var NAMES = [["Journal", "全部日记"], ["NewJournal", "写长日记"], ["Insight", "日日变更好"], ["Lifescript", "人生脚本"]];
@@ -7060,6 +7103,7 @@ return Object.assign({}, stats, {
     syncLayoutScrim();
     requestAnimationFrame(function () {
       if (syncPreferCenter()) return;
+      syncProtoVersionPos();
       syncSwitcherFit();
       syncRecCardNarrow();
       syncLayoutScrim();
